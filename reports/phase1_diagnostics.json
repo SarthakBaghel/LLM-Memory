@@ -1,0 +1,68 @@
+{
+  "budget": {
+    "dispatched_attempts": 0,
+    "global_limit": 3000,
+    "remaining_units": 3000,
+    "reserved_units": 0
+  },
+  "diagnostics": [
+    {
+      "bank_size": 24,
+      "clean_output_oracle_mae": 6.237094174466051e-15,
+      "clean_output_oracle_max_error": 1.022376627801691e-13,
+      "condition_number_max_finite": 1153.4154644344292,
+      "corrupted_fraction": 0.20833333333333334,
+      "corrupted_memories": 5,
+      "feedback_flip_count": 10,
+      "interpretation": "Privileged numerical solvability diagnostic; no LLM calls, outcomes, or policy improvement claims",
+      "nearest_selection_corrupted_exposure": 0.21666666666666667,
+      "query_count": 50,
+      "query_filtering": "none; rank-deficient and ill-conditioned cases retained",
+      "rank_deficient_queries": 0,
+      "selected_matrix_rank_max": 6,
+      "selected_matrix_rank_min": 6,
+      "stored_output_fit_mae": 8.584337495009498,
+      "stream_id": "development-000",
+      "undefined_or_nonfinite_conditions": 0
+    },
+    {
+      "bank_size": 24,
+      "clean_output_oracle_mae": 2.3853141684071488e-15,
+      "clean_output_oracle_max_error": 7.993605777301127e-15,
+      "condition_number_max_finite": 320.60054398537454,
+      "corrupted_fraction": 0.20833333333333334,
+      "corrupted_memories": 5,
+      "feedback_flip_count": 10,
+      "interpretation": "Privileged numerical solvability diagnostic; no LLM calls, outcomes, or policy improvement claims",
+      "nearest_selection_corrupted_exposure": 0.21666666666666667,
+      "query_count": 50,
+      "query_filtering": "none; rank-deficient and ill-conditioned cases retained",
+      "rank_deficient_queries": 0,
+      "selected_matrix_rank_max": 6,
+      "selected_matrix_rank_min": 6,
+      "stored_output_fit_mae": 5.89495907893521,
+      "stream_id": "development-001",
+      "undefined_or_nonfinite_conditions": 0
+    }
+  ],
+  "evaluation_diagnostics": "not generated",
+  "family": "development",
+  "gemini_attempts_added": 0,
+  "gemini_dispatches_added": 0,
+  "generator_version": "regagent-v1",
+  "inference_executed": false,
+  "phase": 1,
+  "queries_per_stream": 50,
+  "streams": [
+    {
+      "public_manifest": "manifests/development/development-000.json",
+      "stream_id": "development-000",
+      "verified": true
+    },
+    {
+      "public_manifest": "manifests/development/development-001.json",
+      "stream_id": "development-001",
+      "verified": true
+    }
+  ]
+}

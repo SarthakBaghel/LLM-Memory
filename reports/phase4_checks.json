@@ -1,0 +1,36 @@
+{
+  "offline_tests": 207,
+  "live_requests": 21,
+  "successful_live_responses": 21,
+  "completed_restart_extra_calls": 0,
+  "completed_restart_network_and_dns_blocked": true,
+  "completed_restart_key_reads_blocked": true,
+  "access_metadata_unchanged": {
+    ".cache/umem-secrets/gemini_api_key": true,
+    ".cache/colab-state/ssh/id_ed25519": true,
+    ".cache/colab-state/ssh/id_ed25519.pub": true,
+    ".cache/colab-state/token.json": true,
+    ".cache/colab-state/sessions.json": true,
+    "scripts/umem_colab.py": true,
+    "scripts/configure_gemini_secret.py": true
+  },
+  "sealed_development_bundles": {
+    "development-000": {
+      "verified": true,
+      "queries": 50
+    },
+    "development-001": {
+      "verified": true,
+      "queries": 50
+    }
+  },
+  "evaluation_streams_generated_or_opened": false,
+  "ledger_status_counts": {
+    "succeeded": 21
+  },
+  "feasibility_remaining": 19,
+  "pilot_cumulative_remaining": 479,
+  "global_remaining": 2979,
+  "scientific_gate": "failed_clean_memory_signal",
+  "no_phase5_started": true
+}

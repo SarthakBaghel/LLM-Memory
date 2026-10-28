@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "after_provider_return": {
+      "committed_steps": 1,
+      "mock_dispatches": 2,
+      "passed": true,
+      "simulated_reservations": 2
+    },
+    "after_reservation": {
+      "committed_steps": 1,
+      "mock_dispatches": 1,
+      "passed": true,
+      "simulated_reservations": 1
+    },
+    "after_response_persist": {
+      "committed_steps": 1,
+      "mock_dispatches": 1,
+      "passed": true,
+      "simulated_reservations": 1
+    },
+    "after_state_commit": {
+      "committed_steps": 1,
+      "mock_dispatches": 1,
+      "passed": true,
+      "simulated_reservations": 1
+    },
+    "before_dispatch": {
+      "committed_steps": 1,
+      "mock_dispatches": 1,
+      "passed": true,
+      "simulated_reservations": 1
+    },
+    "complete_and_cached_replay": {
+      "cached_replay_steps": 4,
+      "completed_steps_each": 4,
+      "mock_dispatches": 4,
+      "passed": true,
+      "simulated_reservations": 4
+    },
+    "during_state_commit": {
+      "committed_steps": 1,
+      "mock_dispatches": 1,
+      "passed": true,
+      "simulated_reservations": 1
+    }
+  },
+  "gemini_attempts_added": 0,
+  "gemini_dispatches_added": 0,
+  "inference_executed": false,
+  "mode": "offline-mock-verification",
+  "phase": 3,
+  "production_budget_after": {
+    "dispatched_attempts": 0,
+    "global_limit": 3000,
+    "remaining_units": 3000,
+    "reserved_units": 0
+  },
+  "production_budget_before": {
+    "dispatched_attempts": 0,
+    "global_limit": 3000,
+    "remaining_units": 3000,
+    "reserved_units": 0
+  },
+  "real_credential_contents_read": false,
+  "scientific_performance_claims": false
+}

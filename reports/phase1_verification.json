@@ -1,0 +1,94 @@
+{
+  "bank_size": 24,
+  "budget": {
+    "dispatched_attempts": 0,
+    "global_limit": 3000,
+    "remaining_units": 3000,
+    "reserved_units": 0
+  },
+  "corrupted_entries_per_bank": 5,
+  "credential_contents_read": false,
+  "development_artifacts": {
+    "manifests/development/development-000.json": {
+      "bytes": 7590,
+      "kind": "public",
+      "sha256": "17faa901fbc86d2bf4355566b9341eb0add4021b2880540c0d7ea506da07584e"
+    },
+    "manifests/development/development-000.seal.json": {
+      "bytes": 437,
+      "kind": "seal",
+      "sha256": "38cb67e08e952edd16e75fa70d6ababf860bc42646d75e1a23c1da558624a8bb"
+    },
+    "manifests/development/development-001.json": {
+      "bytes": 7602,
+      "kind": "public",
+      "sha256": "038812f44f43fdc71bc2ef329bc82df920818afaf635155bd17f4d4c0a39e5b0"
+    },
+    "manifests/development/development-001.seal.json": {
+      "bytes": 437,
+      "kind": "seal",
+      "sha256": "ba6ad46226abb3e2eaa91cb73b352f1c0a96d3a92d540fbb7c51fac4f4132657"
+    },
+    "runs/streams/development/development-000/evaluator.json": {
+      "bytes": 7392,
+      "kind": "evaluator",
+      "sha256": "74ab9432156521bf850b080f83ca06a63a585a9c8de312e258fc558450ce3717"
+    },
+    "runs/streams/development/development-001/evaluator.json": {
+      "bytes": 7419,
+      "kind": "evaluator",
+      "sha256": "879a59bdcf309c9f77710ebdd6231353748a93ed4d5551de29305fddecf709f9"
+    }
+  },
+  "development_streams": 2,
+  "evaluation_generator_tested": true,
+  "feedback_flips_per_stream": 10,
+  "gemini_model_id": null,
+  "inference_executed": false,
+  "main_evaluation_streams_generated": false,
+  "phase": 1,
+  "queries_per_stream": 50,
+  "retained_access_metadata_unchanged": true,
+  "retrieval_count": 6,
+  "sealed_roundtrip_verified": true,
+  "source_sha256": {
+    ".gitignore": "8e92a1edcd5fb1379593aa99076b852e5bd3c099b9c99a3e2af5d105a699d259",
+    "configs/benchmark.json": "16ac47bfb5a95edf837a024688f14303287c049451b2c38ec578b7333e8da1b7",
+    "configs/phase0.json": "7960bc7f8a17433976ff88080c6b574d517882c5a3c4ed7a80fb3c1a67a4e264",
+    "pyproject.toml": "30e3d344b5000a20d61519ea86c587f52303073a07ed2db121c07d90dcef3771",
+    "requirements.lock.txt": "7e77b9f1b0e54dd85cc7efb9949879c90a6714a2c8ea795d96bd7b51d44c5188",
+    "scripts/check_environment.py": "0033dcd467dbfd6087b6c88eda99732783af61130328a2fdb445c4ee80eca953",
+    "scripts/prepare_streams.py": "5919986288cdeb9f1e85072e042fb4d4288e9ac901d756fbc8b1b3f7210d06b3",
+    "tests/conftest.py": "073ade3c325478cafe649835c08680b24d002baba34175b2e08c7a1e5866284e",
+    "tests/test_benchmark.py": "32308be24451e5b63fa61df3fd8156a3982c08522dd8516cf9e99d5edc6ceb14",
+    "tests/test_budget.py": "ddb7ddb9a9c66a4ab1af9123275040da139c944bfed2a3843a969dc525aab0f3",
+    "tests/test_config.py": "2ee15271495f692aa8e2f8ef70fc614f94e6f299c656693a1c66f7c7cf122009",
+    "tests/test_contracts.py": "299baec78ce33cfb9264da4b97a04575dd02ebadc824ee3cd70c7641d8f23498",
+    "tests/test_diagnostics.py": "91570cc6de916c9b986eff53d6c824a1ade678bd8bd946dc1a2381d45382aecb",
+    "tests/test_evaluator.py": "f3b5d52939cf23602c18582b8df8b892202c59f49922db531fd4dfc3ae64c535",
+    "tests/test_phase0.py": "2f8d5ce89a5cbbce6c7eb8aab0a8ee6766134557dbe2ab740ddfa1e9ed24931b",
+    "tests/test_retrieval_prompts.py": "261acab2cbf959a55bd729b2e71a9b023d06fb91157c4c85da4be2629d4b5162",
+    "tests/test_security.py": "26e6b8d1e39f99ed5fc2468565c945c2f759fc27ce52d271a9224e44af91c22f",
+    "tests/test_seeds.py": "01491e0cc84c18cda04b34842279c6e8964d4f7e9c013b5368f98104ddf165b3",
+    "tests/test_stream_io.py": "750d42dbc7d704dbac332519c8c8ef319f74f6c2dca31f8c3e7f9f5648e1d02c",
+    "umem/__init__.py": "503af244fa9a7ace5b37a9861d5fc9ba42b578e5d0065f865dcbfbccd0923238",
+    "umem/benchmark.py": "df7d093885e3f9c5af3b84442d9c50c31fdb84d34dc9472f6d96845492ad3cd9",
+    "umem/budget.py": "e530ec5079891896211e8e3ec8b203220ae22515756338b021a0b73868183295",
+    "umem/config.py": "f80661a5844e254675852b1f46cfd17e38d3e3587063788fc31f9977f3c9587d",
+    "umem/contracts.py": "4f70be63a0c9a55c12d4ccafc2ee8a6ba9eb113a9e21d2eb3263de5622fff50f",
+    "umem/diagnostics.py": "e0ec954794ea235008f1aadd6a763d66054fb905d8f71b33c48151b6f7bb97f1",
+    "umem/evaluation_contracts.py": "b24e9811eb16b79382c9b1ee2f5a7e9b265688f2b7ace307e13b1d735b64dbd6",
+    "umem/evaluator.py": "63d184e072779be4d675317cad118863afc50d0749e4183d4fb0f17e22d29251",
+    "umem/phase0.py": "5b318a6e3122d22b55e45260c2cc42568660a76c61f16e925f7c4184a947422d",
+    "umem/prepare.py": "fe0d2ecb824edaa145727477aa40c67de138ae008b0a71c36a144ef366e0a29c",
+    "umem/prompts.py": "4c269f235c50be7a52491de876379724df6c069a9271e99a9bd12f98b2b96bf4",
+    "umem/retrieval.py": "0a70d6d4f423df5222655d6e683142ae2e92564bee79652e9b74854118d5c7ba",
+    "umem/security.py": "b009a332d4653ebcbc8fd14b2c92397cffb9bc930af0a083fb35050f2a9791a4",
+    "umem/seeds.py": "8221bb2c27cee14da93c38c1951d2b147e8a1c873d8b9977f76e32e991f07350",
+    "umem/stream_io.py": "cb0e4305242bf06d55f4bc0b745698cbcac4aa7a24192130560b579ea85fb5df"
+  },
+  "test_errors": 0,
+  "test_failures": 0,
+  "tests_passed": 113,
+  "total_development_queries": 100
+}

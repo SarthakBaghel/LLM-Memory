@@ -1,0 +1,25 @@
+{
+  "verified_at_utc": "2026-10-28T08:18:13.727682+00:00",
+  "source": "AI Studio rate-limit table and masked API-key project association, read through authenticated browser UI",
+  "project_display_name": "Default Gemini Project",
+  "project_id": "gen-lang-client-0362470645",
+  "retained_key_masked_identifier_matches": true,
+  "billing_tier": "Free tier",
+  "model_display_name": "Gemini 3.5 Flash Lite",
+  "model_id": "gemini-3.5-flash-lite",
+  "displayed_limits": {
+    "rpm": 15,
+    "input_tpm": 250000,
+    "rpd": 500
+  },
+  "displayed_peak_usage_last_28_days": {
+    "rpm": 3,
+    "input_tpm": 10640,
+    "rpd": 23
+  },
+  "display_notice": "Usage data may take up to 15 minutes to update. Peak usage over 28 days is not current remaining daily quota.",
+  "quota_url": "https://aistudio.google.com/rate-limit?timeRange=last-28-days",
+  "key_project_association_url": "https://aistudio.google.com/api-keys",
+  "credential_material_recorded": false,
+  "billing_or_account_changes": false
+}

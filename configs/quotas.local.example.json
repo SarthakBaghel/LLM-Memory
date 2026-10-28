@@ -1,0 +1,9 @@
+{
+  "verified_model_id": null,
+  "verified_at_utc": null,
+  "requests_per_minute": null,
+  "input_tokens_per_minute": null,
+  "requests_per_day": null,
+  "free_tier_confirmed": false,
+  "source": "unverified"
+}

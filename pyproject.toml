@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "umem-study"
+version = "0.1.0"
+description = "Offline foundations for the U-Mem noisy-feedback study"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.5.4", "google-genai==2.33.0", "matplotlib==3.11.2", "httpx==0.28.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+include = ["umem*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["."]

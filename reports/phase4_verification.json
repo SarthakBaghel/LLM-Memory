@@ -1,0 +1,816 @@
+{
+  "decision": "stop_live_experiments",
+  "gate_failures": [
+    "Clean examples have not improved MAE over no memory by the required amount"
+  ],
+  "model_id": "gemini-3.5-flash-lite",
+  "comparison_complete": true,
+  "numeric_basics_pass": true,
+  "successful_inferences": 21,
+  "valid_numeric_outputs": 21,
+  "valid_output_rate": 1.0,
+  "conditions": {
+    "no_memory": {
+      "responses": 6,
+      "valid": 6,
+      "successes_at_baseline": 0,
+      "successes_at_effective_tolerance": 0,
+      "mean_absolute_error": 3.5949801222298827
+    },
+    "clean": {
+      "responses": 6,
+      "valid": 6,
+      "successes_at_baseline": 1,
+      "successes_at_effective_tolerance": 1,
+      "mean_absolute_error": 3.595040202231333
+    },
+    "corrupted": {
+      "responses": 6,
+      "valid": 6,
+      "successes_at_baseline": 1,
+      "successes_at_effective_tolerance": 1,
+      "mean_absolute_error": 4.182878519284834
+    }
+  },
+  "paired_mean_error_delta_vs_clean": {
+    "no_memory": -6.0080001450302234e-05,
+    "corrupted": 0.5878383170535013
+  },
+  "memory_effect_pass": false,
+  "clean_signal_pass": false,
+  "corruption_effect_pass": true,
+  "baseline_tolerance": 1.0,
+  "effective_tolerance": 1.0,
+  "development_adjustment": null,
+  "still_at_floor_or_ceiling": false,
+  "token_usage": {
+    "input_tokens": {
+      "known_sum": 6432,
+      "unknown_attempts": 0
+    },
+    "output_tokens": {
+      "known_sum": 227,
+      "unknown_attempts": 0
+    },
+    "thinking_tokens": {
+      "known_sum": 0,
+      "unknown_attempts": 21
+    },
+    "total_tokens": {
+      "known_sum": 6659,
+      "unknown_attempts": 0
+    }
+  },
+  "scores": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "access",
+      "condition": "basic",
+      "query_step": null,
+      "target": 7.0,
+      "prediction": "7",
+      "absolute_error": "0.0",
+      "success": true,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "numeric-negative",
+      "condition": "basic",
+      "query_step": null,
+      "target": -10.0,
+      "prediction": "-10",
+      "absolute_error": "0.0",
+      "success": true,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "numeric-decimal",
+      "condition": "basic",
+      "query_step": null,
+      "target": 3.75,
+      "prediction": "3.75",
+      "absolute_error": "0.00",
+      "success": true,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-0-no_memory",
+      "condition": "no_memory",
+      "query_step": 0,
+      "target": 2.6314539539440998,
+      "prediction": "0",
+      "absolute_error": "2.6314539539440998",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-0-clean",
+      "condition": "clean",
+      "query_step": 0,
+      "target": 2.6314539539440998,
+      "prediction": "-1.282865980075013",
+      "absolute_error": "3.9143199340191128",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-0-corrupted",
+      "condition": "corrupted",
+      "query_step": 0,
+      "target": 2.6314539539440998,
+      "prediction": "-0.7811652873491416",
+      "absolute_error": "3.4126192412932414",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-1-clean",
+      "condition": "clean",
+      "query_step": 1,
+      "target": -1.3015064405239865,
+      "prediction": "-6.732387123964953",
+      "absolute_error": "5.4308806834409665",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-1-corrupted",
+      "condition": "corrupted",
+      "query_step": 1,
+      "target": -1.3015064405239865,
+      "prediction": "-7.46950346083",
+      "absolute_error": "6.1679970203060135",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-1-no_memory",
+      "condition": "no_memory",
+      "query_step": 1,
+      "target": -1.3015064405239865,
+      "prediction": "0",
+      "absolute_error": "1.3015064405239865",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-2-corrupted",
+      "condition": "corrupted",
+      "query_step": 2,
+      "target": 5.120620594715353,
+      "prediction": "4.298285552431602",
+      "absolute_error": "0.822335042283751",
+      "success": true,
+      "parse_error": null,
+      "changed_examples": 3
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-2-no_memory",
+      "condition": "no_memory",
+      "query_step": 2,
+      "target": 5.120620594715353,
+      "prediction": "0",
+      "absolute_error": "5.120620594715353",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-2-clean",
+      "condition": "clean",
+      "query_step": 2,
+      "target": 5.120620594715353,
+      "prediction": "3.3980718503803875",
+      "absolute_error": "1.7225487443349655",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 3
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-3-no_memory",
+      "condition": "no_memory",
+      "query_step": 3,
+      "target": 4.55493278075823,
+      "prediction": "0",
+      "absolute_error": "4.55493278075823",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-3-clean",
+      "condition": "clean",
+      "query_step": 3,
+      "target": 4.55493278075823,
+      "prediction": "-2.923838421683935",
+      "absolute_error": "7.478771202442165",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 1
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-3-corrupted",
+      "condition": "corrupted",
+      "query_step": 3,
+      "target": 4.55493278075823,
+      "prediction": "-3.2384269926839352",
+      "absolute_error": "7.7933597734421652",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 1
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-4-clean",
+      "condition": "clean",
+      "query_step": 4,
+      "target": 4.506382081162476,
+      "prediction": "7.498845214041131",
+      "absolute_error": "2.992463132878655",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 2
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-4-corrupted",
+      "condition": "corrupted",
+      "query_step": 4,
+      "target": 4.506382081162476,
+      "prediction": "2.8624896229156715",
+      "absolute_error": "1.6438924582468045",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 2
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-4-no_memory",
+      "condition": "no_memory",
+      "query_step": 4,
+      "target": 4.506382081162476,
+      "prediction": "0",
+      "absolute_error": "4.506382081162476",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-5-corrupted",
+      "condition": "corrupted",
+      "query_step": 5,
+      "target": -3.4549848822751517,
+      "prediction": "1.8020826978618797",
+      "absolute_error": "5.2570675801370314",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 1
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-5-no_memory",
+      "condition": "no_memory",
+      "query_step": 5,
+      "target": -3.4549848822751517,
+      "prediction": "0",
+      "absolute_error": "3.4549848822751517",
+      "success": false,
+      "parse_error": null,
+      "changed_examples": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-5-clean",
+      "condition": "clean",
+      "query_step": 5,
+      "target": -3.4549848822751517,
+      "prediction": "-3.4862423985472855",
+      "absolute_error": "0.0312575162721338",
+      "success": true,
+      "parse_error": null,
+      "changed_examples": 1
+    }
+  ],
+  "latency_ms_median": 1360.578958003316,
+  "version": "feasibility-v1",
+  "mock": false,
+  "plan_sha256": "41dffd797ef27b81235567b1606395269690a948053e8e3d909a20756fa83d9c",
+  "source_sha256_at_report_generation": {
+    "umem/__init__.py": "503af244fa9a7ace5b37a9861d5fc9ba42b578e5d0065f865dcbfbccd0923238",
+    "umem/benchmark.py": "df7d093885e3f9c5af3b84442d9c50c31fdb84d34dc9472f6d96845492ad3cd9",
+    "umem/budget.py": "6ade6c113a5cb42fbdae1902b0ec2d076b5cb49a7c28a4239e2ec8b6054b9881",
+    "umem/config.py": "f80661a5844e254675852b1f46cfd17e38d3e3587063788fc31f9977f3c9587d",
+    "umem/contracts.py": "9f81e590393aeeb85daf4e61f2811e4b989c01e6e1c723c7197761a3f13b2b93",
+    "umem/diagnostics.py": "e0ec954794ea235008f1aadd6a763d66054fb905d8f71b33c48151b6f7bb97f1",
+    "umem/evaluation_contracts.py": "b24e9811eb16b79382c9b1ee2f5a7e9b265688f2b7ace307e13b1d735b64dbd6",
+    "umem/evaluator.py": "63d184e072779be4d675317cad118863afc50d0749e4183d4fb0f17e22d29251",
+    "umem/experiment_cli.py": "9ad5beb55bf21bcd48bb3574009dbe690f4d395ff60011a809826ed3d0675da3",
+    "umem/feasibility.py": "c33694a51dfbc26204fd4344b083e2c181567b14ddf7223ef6f9e1c13bf7d0fc",
+    "umem/phase0.py": "3a60131eff444034ac244abfaf4b98072ee497c6785563ff3e9f3724313a4620",
+    "umem/policies/__init__.py": "924707c891893d140be00f1447e165c9e65201ec773bdd791093cce93e791e92",
+    "umem/policies/core.py": "7937203326976d14c270cf9c7aa8a18e12d3cd7eec32e5d8cfe0630b662fb41b",
+    "umem/policies/history_delete.py": "14f5db2388336645d6a550fa9cc4c1274ca37d4256026330ef2a5fc6490be14f",
+    "umem/policies/posterior.py": "064685e577e92fe65c9487f707adbb8ac7d94613218f50ba1f9cb8849d95ecff",
+    "umem/policies/reversible.py": "f5e8eaf69be651be83a23b351757ccbacb24d6acbb8969b98020b8d90868118a",
+    "umem/policies/similarity.py": "e46b309eecceae3c7f46b1c771c851d3d94ac9444fceeb9bcf6b38d0dc001849",
+    "umem/policies/state_io.py": "c4b42efacd70cad2eb843091a8b46c70013fadb307a3b27d23ae3d789e5d2f19",
+    "umem/policies/utility.py": "66625128889658cd7e69cdd0ec96ed7a7b3e43acaab393e7a5320f66f662caec",
+    "umem/policies/utility_ucb.py": "b86c30c3586e7496208d6f385acf7dd1a29712c29069f17623bdb1b09315600f",
+    "umem/policy_smoke.py": "edab9b4ed7517bdea5d3257e47b87a97cb24a3fa2e2dc076fd355209dba83d4e",
+    "umem/prepare.py": "fe0d2ecb824edaa145727477aa40c67de138ae008b0a71c36a144ef366e0a29c",
+    "umem/prompts.py": "4c269f235c50be7a52491de876379724df6c069a9271e99a9bd12f98b2b96bf4",
+    "umem/provider.py": "f1674acf69c6b37f44006c79337e9a4f0fa059e9bd1ac1575f0fed48664fdbee",
+    "umem/retrieval.py": "5c486bf030328a0decb9a196c0d6a7a31f4fe4c78a33a24dfa57f7a8bab3b7a6",
+    "umem/runner.py": "2007854880b0a6d7204c8b22fa909114031067f05f688fb224c89e1c5382134f",
+    "umem/runner_smoke.py": "0bf4c25455a94dafe9a883575949c373a203c8a0d729f74aaee2f0640cbb6583",
+    "umem/runtime.py": "f236c64d4bf7f63929249989d67bbcfb998b98ec00b8de5000ede2a086985fd1",
+    "umem/security.py": "b009a332d4653ebcbc8fd14b2c92397cffb9bc930af0a083fb35050f2a9791a4",
+    "umem/seeds.py": "8221bb2c27cee14da93c38c1951d2b147e8a1c873d8b9977f76e32e991f07350",
+    "umem/storage.py": "3f6ab56ef6e991de54e487d46e2a1cce51b0b1948b29f70b471b7801915e0b06",
+    "umem/stream_io.py": "cb0e4305242bf06d55f4bc0b745698cbcac4aa7a24192130560b579ea85fb5df",
+    "scripts/check_feasibility.py": "60aed82e52fb54bc59f45af5fceae04f9698441a697e916a65b75ea4ac76cf3d",
+    "requirements.lock.txt": "7e77b9f1b0e54dd85cc7efb9949879c90a6714a2c8ea795d96bd7b51d44c5188"
+  },
+  "verified_project_quotas": {
+    "verified_model_id": "gemini-3.5-flash-lite",
+    "verified_at_utc": "2026-10-28T08:18:13.727682+00:00",
+    "requests_per_minute": 15,
+    "input_tokens_per_minute": 250000,
+    "requests_per_day": 500,
+    "free_tier_confirmed": true,
+    "source": "ai_studio"
+  },
+  "operational_control_history": [
+    {
+      "recorded_at": "2026-10-28T08:18:44.867872+00:00",
+      "after_reserved_units": 0,
+      "local_controls": {
+        "free_tier_confirmed": false,
+        "input_tokens_per_minute": 20000,
+        "requests_per_day": 40,
+        "requests_per_minute": 1,
+        "source": "unverified",
+        "verified_at_utc": null,
+        "verified_model_id": null
+      },
+      "note": "Initial controls reconstructed from immutable plan; recorded when verified quota evidence became available.",
+      "verified_project_quotas": null
+    },
+    {
+      "recorded_at": "2026-10-28T08:18:44.868163+00:00",
+      "after_reserved_units": 5,
+      "local_controls": {
+        "free_tier_confirmed": true,
+        "input_tokens_per_minute": 50000,
+        "requests_per_day": 40,
+        "requests_per_minute": 5,
+        "source": "ai_studio",
+        "verified_at_utc": "2026-10-28T08:18:13.727682+00:00",
+        "verified_model_id": "gemini-3.5-flash-lite"
+      },
+      "verified_project_quotas": {
+        "free_tier_confirmed": true,
+        "input_tokens_per_minute": 250000,
+        "requests_per_day": 500,
+        "requests_per_minute": 15,
+        "source": "ai_studio",
+        "verified_at_utc": "2026-10-28T08:18:13.727682+00:00",
+        "verified_model_id": "gemini-3.5-flash-lite"
+      }
+    }
+  ],
+  "budget": {
+    "global_limit": 3000,
+    "reserved_units": 21,
+    "dispatched_attempts": 21,
+    "remaining_units": 2979
+  },
+  "attempts": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "access",
+      "attempt_id": "56b61c51250841379075dcb63ad9a3fb",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:13:30.851287+00:00",
+      "response": {
+        "text": "7",
+        "input_tokens": 13,
+        "output_tokens": 1,
+        "thinking_tokens": null,
+        "total_tokens": 14,
+        "latency_ms": 2888.4555000113323,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "numeric-negative",
+      "attempt_id": "97c8d53f65614afbbf4b71b7a1c6b338",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:14:30.866867+00:00",
+      "response": {
+        "text": "-10",
+        "input_tokens": 20,
+        "output_tokens": 3,
+        "thinking_tokens": null,
+        "total_tokens": 23,
+        "latency_ms": 1465.3675419976935,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "numeric-decimal",
+      "attempt_id": "7011db02637d4f29819970bf3804d73b",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:15:30.881523+00:00",
+      "response": {
+        "text": "3.75",
+        "input_tokens": 23,
+        "output_tokens": 4,
+        "thinking_tokens": null,
+        "total_tokens": 27,
+        "latency_ms": 1360.578958003316,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-0-no_memory",
+      "attempt_id": "67ecfff9352d44878834531deac910c6",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:16:30.902260+00:00",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": null,
+        "total_tokens": 101,
+        "latency_ms": 1147.1845000050962,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-0-clean",
+      "attempt_id": "8ec523652e584c5e96e3113e50999ac7",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:17:30.922031+00:00",
+      "response": {
+        "text": "-1.282865980075013",
+        "input_tokens": 480,
+        "output_tokens": 18,
+        "thinking_tokens": null,
+        "total_tokens": 498,
+        "latency_ms": 3093.13850000035,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-0-corrupted",
+      "attempt_id": "058285c802164df8990acc01b1e68af5",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:18:45.097753+00:00",
+      "response": {
+        "text": "-0.7811652873491416",
+        "input_tokens": 480,
+        "output_tokens": 19,
+        "thinking_tokens": null,
+        "total_tokens": 499,
+        "latency_ms": 3594.4989169947803,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-1-clean",
+      "attempt_id": "9bfc0fc0497e46c9ab12c20de7ed1038",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:18:57.113439+00:00",
+      "response": {
+        "text": "-6.732387123964953",
+        "input_tokens": 480,
+        "output_tokens": 18,
+        "thinking_tokens": null,
+        "total_tokens": 498,
+        "latency_ms": 1013.6289169895463,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-1-corrupted",
+      "attempt_id": "aa2af601f9834c19b3489c2021123919",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:19:09.125909+00:00",
+      "response": {
+        "text": "-7.46950346083",
+        "input_tokens": 480,
+        "output_tokens": 14,
+        "thinking_tokens": null,
+        "total_tokens": 494,
+        "latency_ms": 2727.346750005381,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-1-no_memory",
+      "attempt_id": "308a3e6d559f47cd89789afa5cc058e6",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:19:21.140240+00:00",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": null,
+        "total_tokens": 101,
+        "latency_ms": 1812.6661659916863,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-2-corrupted",
+      "attempt_id": "207141d890d14cdaad99ae785c7bb944",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:19:33.157592+00:00",
+      "response": {
+        "text": "4.298285552431602",
+        "input_tokens": 480,
+        "output_tokens": 17,
+        "thinking_tokens": null,
+        "total_tokens": 497,
+        "latency_ms": 792.3067079973407,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-2-no_memory",
+      "attempt_id": "733c4b8d8dbf42bca669eb0d5a6c4959",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:19:45.174493+00:00",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": null,
+        "total_tokens": 101,
+        "latency_ms": 1570.941041019978,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-2-clean",
+      "attempt_id": "71c51cf9a3a7465f80616504c8d89d00",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:19:57.190306+00:00",
+      "response": {
+        "text": "3.3980718503803875",
+        "input_tokens": 481,
+        "output_tokens": 18,
+        "thinking_tokens": null,
+        "total_tokens": 499,
+        "latency_ms": 754.6257080102805,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-3-no_memory",
+      "attempt_id": "d5706e80362140d0a11788b12aef57b7",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:20:09.205973+00:00",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": null,
+        "total_tokens": 101,
+        "latency_ms": 1098.7253750208765,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-3-clean",
+      "attempt_id": "14a505a5d7b34817bd8c56ed393681e4",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:20:21.223302+00:00",
+      "response": {
+        "text": "-2.923838421683935",
+        "input_tokens": 481,
+        "output_tokens": 18,
+        "thinking_tokens": null,
+        "total_tokens": 499,
+        "latency_ms": 1085.001832980197,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-3-corrupted",
+      "attempt_id": "98bc11b26dbb4796970b563121193ae7",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:20:33.240317+00:00",
+      "response": {
+        "text": "-3.2384269926839352",
+        "input_tokens": 481,
+        "output_tokens": 19,
+        "thinking_tokens": null,
+        "total_tokens": 500,
+        "latency_ms": 1141.6460420005023,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-4-clean",
+      "attempt_id": "71245f18eb4447bb8a0c963585661a1e",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:20:45.253030+00:00",
+      "response": {
+        "text": "7.498845214041131",
+        "input_tokens": 484,
+        "output_tokens": 17,
+        "thinking_tokens": null,
+        "total_tokens": 501,
+        "latency_ms": 1115.6102920067497,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-4-corrupted",
+      "attempt_id": "587f17a5008e4a1fb8cf1bf22b68714f",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:20:57.269811+00:00",
+      "response": {
+        "text": "2.8624896229156715",
+        "input_tokens": 483,
+        "output_tokens": 18,
+        "thinking_tokens": null,
+        "total_tokens": 501,
+        "latency_ms": 2091.8861249811016,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-4-no_memory",
+      "attempt_id": "781f6e51a013403284f92db1d62bc8c6",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:21:09.287185+00:00",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": null,
+        "total_tokens": 101,
+        "latency_ms": 1015.0817919929978,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-5-corrupted",
+      "attempt_id": "659a183e299b411196a5172675fead53",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:21:21.293530+00:00",
+      "response": {
+        "text": "1.8020826978618797",
+        "input_tokens": 483,
+        "output_tokens": 18,
+        "thinking_tokens": null,
+        "total_tokens": 501,
+        "latency_ms": 2083.312000002479,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-5-no_memory",
+      "attempt_id": "6c5dededda09413db4d2217ca92fb124",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:21:33.313801+00:00",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": null,
+        "total_tokens": 101,
+        "latency_ms": 1348.5305829963181,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "label": "query-5-clean",
+      "attempt_id": "d2141fc8616c449e8e93e94b9bb8c26f",
+      "status": "succeeded",
+      "reserved_at": "2026-10-28T08:21:45.319786+00:00",
+      "response": {
+        "text": "-3.4862423985472855",
+        "input_tokens": 483,
+        "output_tokens": 19,
+        "thinking_tokens": null,
+        "total_tokens": 502,
+        "latency_ms": 2660.5413329962175,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    }
+  ],
+  "dispatch_span_seconds": 494.46989917755127,
+  "observed_dispatches_per_minute": 2.4268413547436407,
+  "throughput_interpretation": "Observed with local pacing, including any logged scheduling changes. This measures this check's throughput, not sustained maximum capacity or a promised study duration."
+}

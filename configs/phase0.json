@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "stage": "offline",
+  "benchmark": {
+    "dimension": 6,
+    "bank_size": 24,
+    "retrieval_count": 6,
+    "corrupted_count": 5,
+    "feedback_flip_rate": 0.2,
+    "success_tolerance": 1.0,
+    "input_decimals": 3
+  },
+  "decoding": {"model_id": null, "temperature": 0.0, "max_output_tokens": 128},
+  "policy": {
+    "candidate_pool_size": 24,
+    "utility_weight": 0.2,
+    "ucb_weight": 1.0,
+    "history_min_exposures": 3,
+    "history_threshold": 0.5,
+    "suppression_min_exposures": 4,
+    "suppression_probability": 0.95,
+    "success_probability_threshold": 0.5,
+    "reconsider_every": 5,
+    "reconsider_nearest": 12,
+    "restoration_min_exposures": 2,
+    "restoration_probability": 0.8
+  },
+  "seeds": {"mapping": 101, "bank": 202, "queries": 303, "perturbations": 404, "feedback": 505, "policy": 606},
+  "budget": {"global_limit": 3000, "feasibility_limit": 40, "pilot_limit": 500}
+}

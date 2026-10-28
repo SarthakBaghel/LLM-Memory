@@ -1,0 +1,16 @@
+{
+  "phase": 0,
+  "tests_passed": 55,
+  "test_failures": 0,
+  "test_errors": 0,
+  "locked_dependencies_match": true,
+  "source_manifest_verified": true,
+  "retained_access_metadata_unchanged": true,
+  "credential_contents_read_for_preservation_check": false,
+  "budget": {
+    "global_limit": 3000,
+    "reserved_units": 0,
+    "dispatched_attempts": 0,
+    "remaining_units": 3000
+  }
+}

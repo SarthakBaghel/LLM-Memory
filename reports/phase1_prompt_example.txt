@@ -1,0 +1,14 @@
+Predict the output of a fixed linear mapping from the numerical examples below.
+Some example outputs may be inaccurate. Infer the mapping as well as you can.
+Return exactly one finite number, with no explanation or formatting.
+
+Examples:
+input=[0.799, 1.315, -0.143, 0.086, 0.408, 0.302] output=0.71929306964360973
+input=[2.015, 0.212, -1.114, 1.000, 0.159, -0.165] output=-3.1698230897521005
+input=[1.203, 1.087, 0.536, 1.499, 0.497, -1.315] output=-3.3025988859430648
+input=[2.408, 1.232, 1.126, 0.294, 0.045, -0.031] output=-1.7166160633240828
+input=[0.613, 1.089, 0.791, -0.180, -1.066, 0.869] output=4.2483818259146187
+input=[0.291, -0.555, -0.750, 2.095, 1.150, 0.340] output=-3.356888468586205
+
+Query input=[1.231, 1.759, -0.633, 1.689, -0.345, 0.730]
+Output:
