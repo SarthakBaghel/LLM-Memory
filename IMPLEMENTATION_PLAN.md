@@ -3,7 +3,7 @@
 **Project:** Reliable Memory Retrieval under Noisy Feedback  
 **Plan date:** 28 October 2026  
 **Scope authority:** [PROJECT_SCOPE.md](PROJECT_SCOPE.md)  
-**Status:** Phases 0–4 implemented and verified; see [Phase 0 verification](reports/phase0_verification.md), [Phase 1 verification](reports/phase1_verification.md), [Phase 2 verification](reports/phase2_verification.md), [Phase 3 verification](reports/phase3_verification.md), and [Phase 4 verification](reports/phase4_verification.md). Phase 4 completed 21 live requests: access/parsing passed, but clean memories did not improve MAE over no memory. The [feasibility gate failed](reports/feasibility.md); Phase 5 and the main study have not started.
+**Status:** Phases 0–5 complete. [Phase 5](reports/phase5_verification.md) passed the predeclared engineering gates and froze the exploratory main protocol after 341 cumulative requests. Phase 6 is implemented and verified offline (262 tests), and live execution is underway in resumable quota batches. See [current coverage and integrity](reports/phase6_verification.md) and [Phase 6 execution protocol](docs/phase6_protocol.md). Its full 24 × 100 grid remains incomplete until the completion audit passes. Original Phase 4/5 result snapshots and all scientific settings are preserved; performance analysis is deferred to Phase 7.
 
 ## 1. Outcome and boundaries
 
@@ -287,6 +287,8 @@ With a mock provider, deliberately interrupt before dispatch, after reservation,
 
 **Budget: at most 40 requests, counted inside the pilot ceiling.**
 
+**Executed amendment:** After the original failure, the user authorized a separate, frozen two-model reasoning comparison on three fresh development queries with at most 19 additional attempts. The task and thresholds stayed unchanged. Gemini passed; Gemma stopped after HTTP 500/503 and the single shared retry. Total Phase 4 consumption: 32. See [recovery protocol](docs/phase4_recovery_protocol.md) and [results](reports/phase4_recovery.md). Original failed results remain unchanged.
+
 ### Actions
 
 1. Verify access to a model available under the existing free tier. Record the exact model ID and active project quota information where available. If quota information cannot be read programmatically, use AI Studio's displayed limits or a conservative configured limit; mark unverified information rather than guessing.
@@ -308,6 +310,8 @@ If parsing fails, repair the interface. If all variants are at floor or ceiling,
 ## 9. Phase 5 — development pilot and protocol freeze
 
 **Budget: at most 500 requests cumulatively.**
+
+**Completed:** See [execution protocol](docs/phase5_protocol.md), [pilot report](reports/pilot.md), [verification](reports/phase5_verification.md), and [frozen main protocol](reports/protocol_freeze.json). The implemented allocation explicitly reassigns eight unused Phase 4 planning units: 32 actual feasibility + 400 normal + 28 control first attempts + 40 shared extra attempts = 500. Actual cumulative usage is 341. Original policy parameters and scientific source hashes were preserved. The pilot supports an exploratory main comparison, with no superiority or successful-restoration claim.
 
 ### Planned allocation
 

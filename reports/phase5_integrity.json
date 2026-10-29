@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "pilot_source_hashes": true,
+    "execution_source_hashes": true,
+    "original_phase4_hashes": true,
+    "retained_access_metadata_unchanged": true,
+    "execution_ledger_record": true,
+    "development_regeneration": true,
+    "all_attempts_terminal": true,
+    "every_reservation_dispatched": true,
+    "evaluation_inference_absent": true,
+    "all_gates_pass": true,
+    "normal_complete_and_valid": true,
+    "noisy_masks_exact": true,
+    "exact_masks_disabled": true,
+    "evaluation_seals_and_regeneration": true,
+    "evaluation_counts": true,
+    "frozen_analysis_source": true,
+    "dependency_versions": true,
+    "offline_replay_identical": true,
+    "frozen_files_unchanged": true,
+    "no_additional_requests": true,
+    "no_main_inference": true
+  },
+  "cumulative_attempts": 341,
+  "access_files_checked": 7,
+  "original_phase4_files_checked": 7
+}

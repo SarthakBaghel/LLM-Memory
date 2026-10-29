@@ -19,6 +19,7 @@ class RuntimeConfig:
     input_token_overhead: int = 128
     thinking_budget: int | None = None
     feedback_mode: str = "stored"
+    thinking_level: str | None = None
 
     def __post_init__(self):
         for value in (self.timeout_seconds, self.backoff_base_seconds, self.max_backoff_seconds):
@@ -31,8 +32,16 @@ class RuntimeConfig:
             raise ValueError("Runtime retry/timeout bounds exceed initial-study controls")
         if self.thinking_budget is not None:
             integer(self.thinking_budget)
+        validate_thinking(self.thinking_budget, self.thinking_level)
         if self.feedback_mode not in {"stored", "exact"}:
             raise ValueError("Unknown feedback mode")
+
+
+def validate_thinking(budget, level):
+    if level is not None and (type(level) is not str or level not in {"minimal", "low", "medium", "high"}):
+        raise ValueError("Unknown thinking level")
+    if budget is not None and level is not None:
+        raise ValueError("Thinking budget and level are mutually exclusive")
 
 
 @dataclass(frozen=True, slots=True)

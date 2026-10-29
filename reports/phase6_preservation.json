@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "main_sources_unchanged": true,
+    "original_phase4_unchanged": true,
+    "phase5_result_unchanged": true,
+    "frozen_protocol_unchanged": true,
+    "access_metadata_unchanged": true
+  },
+  "access_files_checked": 7,
+  "phase4_files_checked": 7
+}

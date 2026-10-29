@@ -16,7 +16,7 @@ from typing import Callable, Protocol
 from .budget import ErrorCategory, LedgerError
 from .config import DecodingConfig, canonical_json
 from .contracts import finite, integer
-from .runtime import RuntimeConfig
+from .runtime import RuntimeConfig, validate_thinking
 from .security import SafeFormatter
 
 
@@ -25,16 +25,24 @@ class InferenceRequest:
     prompt: str
     decoding: DecodingConfig
     thinking_budget: int | None = None
+    thinking_level: str | None = None
 
     def __post_init__(self):
         if type(self.prompt) is not str or not self.prompt or type(self.decoding) is not DecodingConfig or self.decoding.model_id is None:
             raise ValueError("Inference requires text and an explicit model")
         if self.thinking_budget is not None:
             integer(self.thinking_budget)
+        validate_thinking(self.thinking_budget, self.thinking_level)
+        if self.decoding.model_id.removeprefix("models/").startswith("gemma-") and (
+                self.thinking_budget is not None or self.thinking_level not in {None, "minimal", "high"}):
+            raise ValueError("Gemma supports only enabled/high or disabled/minimal thinking")
 
     def fingerprint(self, namespace: str) -> str:
         payload = {"provider_namespace": namespace, "prompt": self.prompt,
                    "decoding": asdict(self.decoding), "thinking_budget": self.thinking_budget}
+        # Preserve legacy fingerprints when the new optional control is absent.
+        if self.thinking_level is not None:
+            payload["thinking_level"] = self.thinking_level
         return hashlib.sha256(canonical_json(payload).encode()).hexdigest()
 
 
@@ -215,6 +223,8 @@ class GeminiProvider:
                     automatic_function_calling=self._types.AutomaticFunctionCallingConfig(disable=True))
         if request.thinking_budget is not None:
             settings.thinking_config = self._types.ThinkingConfig(thinking_budget=request.thinking_budget)
+        elif request.thinking_level is not None:
+            settings.thinking_config = self._types.ThinkingConfig(thinking_level=request.thinking_level)
         started = time.monotonic()
         try:
             response = self._client.models.generate_content(model=request.decoding.model_id, contents=request.prompt, config=settings)

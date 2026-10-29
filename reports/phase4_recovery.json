@@ -1,0 +1,450 @@
+{
+  "decision": "proceed_to_pilot",
+  "selected_model": "gemini-3.5-flash-lite",
+  "candidates": {
+    "gemini-3.5-flash-lite": {
+      "passed": true,
+      "gates": {
+        "complete": true,
+        "parse": true,
+        "clean_signal": true,
+        "corruption_effect": true,
+        "not_floor_or_ceiling": true,
+        "manageable_usage_latency": true,
+        "no_operational_stop": true
+      },
+      "requests": 9,
+      "valid_numeric_rate": 1.0,
+      "conditions": {
+        "no_memory": {
+          "responses": 3,
+          "valid": 3,
+          "successes": 1,
+          "mae": 1.4255077814669792
+        },
+        "clean": {
+          "responses": 3,
+          "valid": 3,
+          "successes": 2,
+          "mae": 0.5566364185330208
+        },
+        "corrupted": {
+          "responses": 3,
+          "valid": 3,
+          "successes": 2,
+          "mae": 0.9837915955668473
+        }
+      },
+      "clean_mae_improvement": 0.8688713629339584,
+      "corrupted_minus_clean_mae": 0.42715517703382644,
+      "token_usage": {
+        "input_tokens": {
+          "known_sum": 3178,
+          "unknown_attempts": 0
+        },
+        "output_tokens": {
+          "known_sum": 71,
+          "unknown_attempts": 0
+        },
+        "thinking_tokens": {
+          "known_sum": 21819,
+          "unknown_attempts": 0
+        },
+        "total_tokens": {
+          "known_sum": 25068,
+          "unknown_attempts": 0
+        }
+      },
+      "scores": [
+        {
+          "probe_id": "q0-no_memory-gemini-3.5-flash-lite",
+          "condition": "no_memory",
+          "query_step": 0,
+          "target": -0.0956020633801124,
+          "prediction": "0",
+          "absolute_error": "0.0956020633801124",
+          "success": true,
+          "parse_error": null,
+          "changed_examples": 0
+        },
+        {
+          "probe_id": "q0-clean-gemini-3.5-flash-lite",
+          "condition": "clean",
+          "query_step": 0,
+          "target": -0.0956020633801124,
+          "prediction": "-1.2458326",
+          "absolute_error": "1.1502305366198876",
+          "success": false,
+          "parse_error": null,
+          "changed_examples": 1
+        },
+        {
+          "probe_id": "q0-corrupted-gemini-3.5-flash-lite",
+          "condition": "corrupted",
+          "query_step": 0,
+          "target": -0.0956020633801124,
+          "prediction": "-1.2584392039182745",
+          "absolute_error": "1.1628371405381621",
+          "success": false,
+          "parse_error": null,
+          "changed_examples": 1
+        },
+        {
+          "probe_id": "q1-clean-gemini-3.5-flash-lite",
+          "condition": "clean",
+          "query_step": 1,
+          "target": -2.179946792118907,
+          "prediction": "-2.5483",
+          "absolute_error": "0.368353207881093",
+          "success": true,
+          "parse_error": null,
+          "changed_examples": 2
+        },
+        {
+          "probe_id": "q1-corrupted-gemini-3.5-flash-lite",
+          "condition": "corrupted",
+          "query_step": 1,
+          "target": -2.179946792118907,
+          "prediction": "-3.1124589271832045",
+          "absolute_error": "0.9325121350642975",
+          "success": true,
+          "parse_error": null,
+          "changed_examples": 2
+        },
+        {
+          "probe_id": "q1-no_memory-gemini-3.5-flash-lite",
+          "condition": "no_memory",
+          "query_step": 1,
+          "target": -2.179946792118907,
+          "prediction": "0",
+          "absolute_error": "2.179946792118907",
+          "success": false,
+          "parse_error": null,
+          "changed_examples": 0
+        },
+        {
+          "probe_id": "q2-corrupted-gemini-3.5-flash-lite",
+          "condition": "corrupted",
+          "query_step": 2,
+          "target": -2.000974488901918,
+          "prediction": "-2.857",
+          "absolute_error": "0.856025511098082",
+          "success": true,
+          "parse_error": null,
+          "changed_examples": 2
+        },
+        {
+          "probe_id": "q2-no_memory-gemini-3.5-flash-lite",
+          "condition": "no_memory",
+          "query_step": 2,
+          "target": -2.000974488901918,
+          "prediction": "0",
+          "absolute_error": "2.000974488901918",
+          "success": false,
+          "parse_error": null,
+          "changed_examples": 0
+        },
+        {
+          "probe_id": "q2-clean-gemini-3.5-flash-lite",
+          "condition": "clean",
+          "query_step": 2,
+          "target": -2.000974488901918,
+          "prediction": "-2.1523",
+          "absolute_error": "0.151325511098082",
+          "success": true,
+          "parse_error": null,
+          "changed_examples": 2
+        }
+      ],
+      "median_latency_ms": 22102.875709009822
+    },
+    "gemma-4-31b-it": {
+      "passed": false,
+      "gates": {
+        "complete": false,
+        "parse": false,
+        "clean_signal": false,
+        "corruption_effect": false,
+        "not_floor_or_ceiling": false,
+        "manageable_usage_latency": false,
+        "no_operational_stop": false
+      },
+      "requests": 2,
+      "valid_numeric_rate": null,
+      "conditions": {
+        "no_memory": {
+          "responses": 0,
+          "valid": 0,
+          "successes": 0,
+          "mae": null
+        },
+        "clean": {
+          "responses": 0,
+          "valid": 0,
+          "successes": 0,
+          "mae": null
+        },
+        "corrupted": {
+          "responses": 0,
+          "valid": 0,
+          "successes": 0,
+          "mae": null
+        }
+      },
+      "clean_mae_improvement": null,
+      "corrupted_minus_clean_mae": null,
+      "token_usage": {
+        "input_tokens": {
+          "known_sum": 0,
+          "unknown_attempts": 2
+        },
+        "output_tokens": {
+          "known_sum": 0,
+          "unknown_attempts": 2
+        },
+        "thinking_tokens": {
+          "known_sum": 0,
+          "unknown_attempts": 2
+        },
+        "total_tokens": {
+          "known_sum": 0,
+          "unknown_attempts": 2
+        }
+      },
+      "scores": [],
+      "median_latency_ms": null
+    }
+  },
+  "normal_requests": 18,
+  "actual_attempts": 11,
+  "stops": [
+    {
+      "model": "gemma-4-31b-it",
+      "reason": "transient"
+    }
+  ],
+  "interpretation": "Three paired development queries per model; engineering feasibility and development selection only, no significance or superiority claim.",
+  "protocol_sha256": "cfe484399d1df801b4bcf4b0cd7af9a673e038d9b10c8ebbf762887e1dc51850",
+  "mock": false,
+  "budget": {
+    "global_limit": 3000,
+    "reserved_units": 32,
+    "dispatched_attempts": 32,
+    "remaining_units": 2968
+  },
+  "attempts": [
+    {
+      "probe_id": "q0-no_memory-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "no_memory",
+      "query_step": 0,
+      "attempt_id": "67860fbca3b546cea79411609ae13d8a",
+      "status": "succeeded",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": 351,
+        "total_tokens": 452,
+        "latency_ms": 17597.874083003262,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "probe_id": "q0-no_memory-gemma-4-31b-it",
+      "model": "gemma-4-31b-it",
+      "condition": "no_memory",
+      "query_step": 0,
+      "attempt_id": "e5ac399501d14e39ba03fb07c0bdd897",
+      "status": "failed",
+      "response": null,
+      "failure": {
+        "category": "transient",
+        "quota_evidence": [],
+        "retry_after": null,
+        "status_code": 500,
+        "wake_at": 1793207101.87518
+      }
+    },
+    {
+      "probe_id": "q0-no_memory-gemma-4-31b-it",
+      "model": "gemma-4-31b-it",
+      "condition": "no_memory",
+      "query_step": 0,
+      "attempt_id": "fe481e3f437841e9932178a0d032c617",
+      "status": "failed",
+      "response": null,
+      "failure": {
+        "category": "transient",
+        "quota_evidence": [],
+        "retry_after": null,
+        "status_code": 503,
+        "wake_at": 1793207156.923318
+      }
+    },
+    {
+      "probe_id": "q0-clean-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "clean",
+      "query_step": 0,
+      "attempt_id": "61d74ae226914548875c04b69f2cabaa",
+      "status": "succeeded",
+      "response": {
+        "text": "-1.2458326\n",
+        "input_tokens": 482,
+        "output_tokens": 11,
+        "thinking_tokens": 3787,
+        "total_tokens": 4280,
+        "latency_ms": 26993.39670900372,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "probe_id": "q0-corrupted-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "corrupted",
+      "query_step": 0,
+      "attempt_id": "d9ad71f860e642ab924d9b49f324efb6",
+      "status": "succeeded",
+      "response": {
+        "text": "-1.2584392039182745",
+        "input_tokens": 480,
+        "output_tokens": 19,
+        "thinking_tokens": 2706,
+        "total_tokens": 3205,
+        "latency_ms": 24387.61862498359,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "probe_id": "q1-clean-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "clean",
+      "query_step": 1,
+      "attempt_id": "6386804df5cd49c0b42f2ed771c92e26",
+      "status": "succeeded",
+      "response": {
+        "text": "-2.5483",
+        "input_tokens": 479,
+        "output_tokens": 7,
+        "thinking_tokens": 3300,
+        "total_tokens": 3786,
+        "latency_ms": 22102.875709009822,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "probe_id": "q1-corrupted-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "corrupted",
+      "query_step": 1,
+      "attempt_id": "a2d5e7b4cce74acfbc0aa9501388e6ab",
+      "status": "succeeded",
+      "response": {
+        "text": "-3.1124589271832045",
+        "input_tokens": 479,
+        "output_tokens": 19,
+        "thinking_tokens": 3105,
+        "total_tokens": 3603,
+        "latency_ms": 22814.384291996248,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "probe_id": "q1-no_memory-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "no_memory",
+      "query_step": 1,
+      "attempt_id": "aa1cfa3ca3df4ec6896fd0a9abcbab2b",
+      "status": "succeeded",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": 704,
+        "total_tokens": 805,
+        "latency_ms": 14109.285915998043,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "probe_id": "q2-corrupted-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "corrupted",
+      "query_step": 2,
+      "attempt_id": "f0a25e07ab6d4421b350259cdcf71c97",
+      "status": "succeeded",
+      "response": {
+        "text": "-2.857",
+        "input_tokens": 479,
+        "output_tokens": 6,
+        "thinking_tokens": 3639,
+        "total_tokens": 4124,
+        "latency_ms": 20663.127624982735,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "probe_id": "q2-no_memory-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "no_memory",
+      "query_step": 2,
+      "attempt_id": "428c1d6809ac4d2680a00de94990a746",
+      "status": "succeeded",
+      "response": {
+        "text": "0",
+        "input_tokens": 100,
+        "output_tokens": 1,
+        "thinking_tokens": 266,
+        "total_tokens": 367,
+        "latency_ms": 16083.873208001023,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    },
+    {
+      "probe_id": "q2-clean-gemini-3.5-flash-lite",
+      "model": "gemini-3.5-flash-lite",
+      "condition": "clean",
+      "query_step": 2,
+      "attempt_id": "fa1b3d3dba8544eca253b6696f145a47",
+      "status": "succeeded",
+      "response": {
+        "text": "-2.1523",
+        "input_tokens": 479,
+        "output_tokens": 6,
+        "thinking_tokens": 3961,
+        "total_tokens": 4446,
+        "latency_ms": 23550.054166000336,
+        "finish_reason": "FinishReason.STOP",
+        "cached_input_tokens": null,
+        "tool_input_tokens": null
+      },
+      "failure": null
+    }
+  ],
+  "original_results_preserved": true
+}

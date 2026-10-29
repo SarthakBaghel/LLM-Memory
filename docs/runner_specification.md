@@ -1,7 +1,7 @@
 # Experiment runner and Gemini boundary
 
 **Implementation:** Phase 3, runner/response schema 1.  
-**Validation:** Offline mocks, real process termination, and the installed SDK using mocked HTTP. Phase 4 subsequently verified live access and quotas; its [task-validity gate failed](../reports/feasibility.md).
+**Validation:** Offline mocks, real process termination, and the installed SDK using mocked HTTP. Initial Phase 4 [failed its task-validity gate](../reports/feasibility.md); the separate [reasoning-enabled recovery passed](../reports/phase4_recovery_verification.md), and the four-policy pilot has started.
 
 ## Commands and state locations
 
@@ -17,7 +17,7 @@ The default runner is an offline mock. It installs a network/DNS guard and uses 
 
 Mock data lives under `runs/mock-experiments/experiment-ledger.sqlite3`. Its reservation/dispatch numbers are **simulated**, not Gemini use. The verification command uses disposable simulation workspaces and records production budget before/after in `reports/phase3_offline.json`.
 
-Live mode requires explicit `--live`, a live-stage experiment configuration with an explicit model, and `configs/quotas.local.json` containing model-matched limits, a timestamp, `source: ai_studio`, and `free_tier_confirmed: true`. The default configuration remains offline with `model_id: null`, so it refuses live execution before reading credentials. Phase 4 saved verified AI Studio limits for `gemini-3.5-flash-lite`; its failed task-validity gate blocks the pilot. Its separately capped access-probe path is documented in [feasibility specification](feasibility_specification.md).
+Live mode requires explicit `--live`, a live-stage experiment configuration with an explicit model, and local quota metadata containing model-matched limits, a timestamp, `source: ai_studio`, and `free_tier_confirmed: true`. The default configuration remains offline with `model_id: null`, so it refuses live execution before reading credentials. Phase 4 saved verified AI Studio limits and its recovery selected `gemini-3.5-flash-lite` with medium thinking. The pilot-start command recomputes the recovery gates before constructing a provider. The original access-probe path is documented in [feasibility specification](feasibility_specification.md); the separate recovery is in [recovery protocol](phase4_recovery_protocol.md).
 
 Live execution always uses the canonical `runs/experiment-ledger.sqlite3`; there is no CLI argument to replace its path. The runtime controls live in `configs/runtime.json`; the local quota example remains explicitly unverified. All runtime and quota records use strict schemas.
 
@@ -64,7 +64,7 @@ The implementation does not promise exactly-once external inference. A server ma
 
 ## Exact-response cache
 
-Cache identity includes provider/adapter/SDK namespace, exact prompt bytes, model identifier, temperature, maximum output tokens, and optional thinking budget. Different selected examples or generation settings therefore require different requests. A changed scientific run can reuse a completed response only when its wire-generation inputs are identical.
+Cache identity includes provider/adapter/SDK namespace, exact prompt bytes, model identifier, temperature, maximum output tokens, and optional thinking budget or explicit thinking level. A non-null level changes the fingerprint; omitted levels retain legacy fingerprints. Different selected examples or generation settings therefore require different requests. A changed scientific run can reuse a completed response only when its wire-generation inputs are identical.
 
 Cached episodes reference the original attempt; they do not create a new request reservation or quota dispatch. The response is evaluated using the current run's truth/feedback condition. A malformed but completed answer is also a completed response: it is not silently repaired through another generation call.
 
@@ -78,7 +78,7 @@ The adapter fixes the Developer API endpoint and API version, explicitly disable
 
 The installed SDK's retry options define attempts as including the original call; official troubleshooting documentation also describes automatic retries. This was checked in local SDK source and verified by counting actual mocked HTTP requests. [SDK documentation](https://googleapis.github.io/python-genai/), [Gemini troubleshooting](https://ai.google.dev/gemini-api/docs/troubleshooting).
 
-The adapter reads visible text rather than thought parts. It records reported input, output, thinking, total, cached-input, and tool-input token counts, latency, and finish reason. Missing counters remain `null`, not assumed zero. A short visible answer is not treated as proof of low total token use. Model support for optional thinking controls remains a Phase 4 compatibility check.
+The adapter reads visible text rather than thought parts. It records reported input, output, thinking, total, cached-input, and tool-input token counts, latency, and finish reason. Missing counters remain `null`, not assumed zero. A short visible answer is not treated as proof of low total token use. Recovery verified Gemini medium thinking with actual token metadata; Gemma high/enabled serialization was checked offline, but live Gemma returned HTTP 500/503 without task outputs. Thinking budgets and levels are mutually exclusive.
 
 SDK errors become closed error categories. Raw exception messages, response bodies, request headers, and key values are not stored or printed. Completed invalid text is recorded as a task failure with its parse category, while the HTTP attempt remains successful. Transport failures do not update policy evidence.
 

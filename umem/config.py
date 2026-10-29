@@ -30,8 +30,9 @@ def probability(value: float) -> None:
 
 
 def validate_model(value: str | None) -> None:
-    if value is not None and (not isinstance(value, str) or "AIza" in value or not re.fullmatch(r"(?:models/)?gemini-[A-Za-z0-9._-]+", value)):
-        raise ValueError("Expected a Gemini model identifier or null")
+    if value is not None and (not isinstance(value, str) or "AIza" in value or not re.fullmatch(
+            r"(?:models/)?(?:gemini-[A-Za-z0-9._-]+|gemma-4-(?:31b|26b-a4b)-it)", value)):
+        raise ValueError("Expected a supported Gemini/Gemma model identifier or null")
 
 
 @dataclass(frozen=True, slots=True)

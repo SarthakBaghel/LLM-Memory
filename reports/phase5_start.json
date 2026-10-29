@@ -1,0 +1,129 @@
+{
+  "version": "pilot-start-v1",
+  "selected_model": "gemini-3.5-flash-lite",
+  "target_steps_per_run": 1,
+  "planned_predictions": 400,
+  "committed_predictions": 8,
+  "requests_added_this_invocation": 2,
+  "budget": {
+    "global_limit": 3000,
+    "reserved_units": 34,
+    "dispatched_attempts": 34,
+    "remaining_units": 2966
+  },
+  "runs": [
+    {
+      "run_id": "pilot-v1-development-002-similarity",
+      "status": "paused",
+      "reason": "step_limit",
+      "wake_at_unix": null,
+      "committed_steps": 1,
+      "cached_episodes": 0,
+      "budget": {
+        "global_limit": 3000,
+        "reserved_units": 33,
+        "dispatched_attempts": 33,
+        "remaining_units": 2967
+      }
+    },
+    {
+      "run_id": "pilot-v1-development-002-history_delete",
+      "status": "paused",
+      "reason": "step_limit",
+      "wake_at_unix": null,
+      "committed_steps": 1,
+      "cached_episodes": 1,
+      "budget": {
+        "global_limit": 3000,
+        "reserved_units": 33,
+        "dispatched_attempts": 33,
+        "remaining_units": 2967
+      }
+    },
+    {
+      "run_id": "pilot-v1-development-002-utility_ucb",
+      "status": "paused",
+      "reason": "step_limit",
+      "wake_at_unix": null,
+      "committed_steps": 1,
+      "cached_episodes": 1,
+      "budget": {
+        "global_limit": 3000,
+        "reserved_units": 33,
+        "dispatched_attempts": 33,
+        "remaining_units": 2967
+      }
+    },
+    {
+      "run_id": "pilot-v1-development-002-reversible",
+      "status": "paused",
+      "reason": "step_limit",
+      "wake_at_unix": null,
+      "committed_steps": 1,
+      "cached_episodes": 1,
+      "budget": {
+        "global_limit": 3000,
+        "reserved_units": 33,
+        "dispatched_attempts": 33,
+        "remaining_units": 2967
+      }
+    },
+    {
+      "run_id": "pilot-v1-development-003-similarity",
+      "status": "paused",
+      "reason": "step_limit",
+      "wake_at_unix": null,
+      "committed_steps": 1,
+      "cached_episodes": 0,
+      "budget": {
+        "global_limit": 3000,
+        "reserved_units": 34,
+        "dispatched_attempts": 34,
+        "remaining_units": 2966
+      }
+    },
+    {
+      "run_id": "pilot-v1-development-003-history_delete",
+      "status": "paused",
+      "reason": "step_limit",
+      "wake_at_unix": null,
+      "committed_steps": 1,
+      "cached_episodes": 1,
+      "budget": {
+        "global_limit": 3000,
+        "reserved_units": 34,
+        "dispatched_attempts": 34,
+        "remaining_units": 2966
+      }
+    },
+    {
+      "run_id": "pilot-v1-development-003-utility_ucb",
+      "status": "paused",
+      "reason": "step_limit",
+      "wake_at_unix": null,
+      "committed_steps": 1,
+      "cached_episodes": 1,
+      "budget": {
+        "global_limit": 3000,
+        "reserved_units": 34,
+        "dispatched_attempts": 34,
+        "remaining_units": 2966
+      }
+    },
+    {
+      "run_id": "pilot-v1-development-003-reversible",
+      "status": "paused",
+      "reason": "step_limit",
+      "wake_at_unix": null,
+      "committed_steps": 1,
+      "cached_episodes": 1,
+      "budget": {
+        "global_limit": 3000,
+        "reserved_units": 34,
+        "dispatched_attempts": 34,
+        "remaining_units": 2966
+      }
+    }
+  ],
+  "interpretation": "Pilot initiation only; no policy-performance conclusion or protocol freeze for final evaluation."
+}

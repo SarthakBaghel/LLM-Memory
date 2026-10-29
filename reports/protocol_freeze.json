@@ -1,0 +1,219 @@
+{
+  "status": "frozen",
+  "phase5_execution_sha256": "9fddad4273eeb485d8c25db1c856a13a2605a7902f66dbc231ed50adf9c72d6f",
+  "selected_model": "gemini-3.5-flash-lite",
+  "config": {
+    "schema_version": 1,
+    "stage": "main",
+    "benchmark": {
+      "dimension": 6,
+      "bank_size": 24,
+      "retrieval_count": 6,
+      "corrupted_count": 5,
+      "feedback_flip_rate": 0.2,
+      "success_tolerance": 1.0,
+      "input_decimals": 3
+    },
+    "decoding": {
+      "model_id": "gemini-3.5-flash-lite",
+      "temperature": 0.0,
+      "max_output_tokens": 8192
+    },
+    "policy": {
+      "candidate_pool_size": 24,
+      "utility_weight": 0.2,
+      "ucb_weight": 1.0,
+      "history_min_exposures": 3,
+      "history_threshold": 0.5,
+      "suppression_min_exposures": 4,
+      "suppression_probability": 0.95,
+      "success_probability_threshold": 0.5,
+      "reconsider_every": 5,
+      "reconsider_nearest": 12,
+      "restoration_min_exposures": 2,
+      "restoration_probability": 0.8
+    },
+    "seeds": {
+      "mapping": 101,
+      "bank": 202,
+      "queries": 303,
+      "perturbations": 404,
+      "feedback": 505,
+      "policy": 606
+    },
+    "budget": {
+      "global_limit": 3000,
+      "feasibility_limit": 40,
+      "pilot_limit": 500
+    }
+  },
+  "runtime": {
+    "backoff_base_seconds": 1,
+    "feedback_mode": "stored",
+    "input_token_overhead": 128,
+    "max_attempts_per_episode": 3,
+    "max_backoff_seconds": 15,
+    "max_prompt_bytes": 16000,
+    "thinking_budget": null,
+    "thinking_level": "medium",
+    "timeout_seconds": 60
+  },
+  "policies": [
+    "similarity",
+    "history_delete",
+    "utility_ucb",
+    "reversible"
+  ],
+  "policy_provenance": {
+    "dependencies": {
+      "google-genai": "2.33.0",
+      "numpy": "2.5.4"
+    },
+    "python": "3.13.2",
+    "source_sha256": {
+      "requirements.lock.txt": "7e77b9f1b0e54dd85cc7efb9949879c90a6714a2c8ea795d96bd7b51d44c5188",
+      "scripts/recover_phase4.py": "4b241b46afc2c3c346d417ca350ac64980108f70d06c0df3dc187ee68dd9b2c3",
+      "scripts/run_experiment.py": "2527395c38f3bc5a76bd5466e6a3b32c13555d67b210e5d1f7a48bfeb5c1eb3c",
+      "scripts/start_pilot.py": "affa5e8bec6876ca0e5ac08536be7e9995c11b034a34f89549f9ff1eaf770e9a",
+      "umem/__init__.py": "503af244fa9a7ace5b37a9861d5fc9ba42b578e5d0065f865dcbfbccd0923238",
+      "umem/benchmark.py": "df7d093885e3f9c5af3b84442d9c50c31fdb84d34dc9472f6d96845492ad3cd9",
+      "umem/budget.py": "6ade6c113a5cb42fbdae1902b0ec2d076b5cb49a7c28a4239e2ec8b6054b9881",
+      "umem/config.py": "95261df09e2d0f58b946eef0eb20fd60f5e2d65867480f266858467476ea2324",
+      "umem/contracts.py": "9f81e590393aeeb85daf4e61f2811e4b989c01e6e1c723c7197761a3f13b2b93",
+      "umem/diagnostics.py": "e0ec954794ea235008f1aadd6a763d66054fb905d8f71b33c48151b6f7bb97f1",
+      "umem/evaluation_contracts.py": "b24e9811eb16b79382c9b1ee2f5a7e9b265688f2b7ace307e13b1d735b64dbd6",
+      "umem/evaluator.py": "63d184e072779be4d675317cad118863afc50d0749e4183d4fb0f17e22d29251",
+      "umem/experiment_cli.py": "9ad5beb55bf21bcd48bb3574009dbe690f4d395ff60011a809826ed3d0675da3",
+      "umem/feasibility.py": "c33694a51dfbc26204fd4344b083e2c181567b14ddf7223ef6f9e1c13bf7d0fc",
+      "umem/phase0.py": "3a60131eff444034ac244abfaf4b98072ee497c6785563ff3e9f3724313a4620",
+      "umem/pilot_start.py": "f5b2bddaf70016073cb7b3d5f364970e29407aaca61fdedd818a00622008edae",
+      "umem/policies/__init__.py": "924707c891893d140be00f1447e165c9e65201ec773bdd791093cce93e791e92",
+      "umem/policies/core.py": "7937203326976d14c270cf9c7aa8a18e12d3cd7eec32e5d8cfe0630b662fb41b",
+      "umem/policies/history_delete.py": "14f5db2388336645d6a550fa9cc4c1274ca37d4256026330ef2a5fc6490be14f",
+      "umem/policies/posterior.py": "064685e577e92fe65c9487f707adbb8ac7d94613218f50ba1f9cb8849d95ecff",
+      "umem/policies/reversible.py": "f5e8eaf69be651be83a23b351757ccbacb24d6acbb8969b98020b8d90868118a",
+      "umem/policies/similarity.py": "e46b309eecceae3c7f46b1c771c851d3d94ac9444fceeb9bcf6b38d0dc001849",
+      "umem/policies/state_io.py": "c4b42efacd70cad2eb843091a8b46c70013fadb307a3b27d23ae3d789e5d2f19",
+      "umem/policies/utility.py": "66625128889658cd7e69cdd0ec96ed7a7b3e43acaab393e7a5320f66f662caec",
+      "umem/policies/utility_ucb.py": "b86c30c3586e7496208d6f385acf7dd1a29712c29069f17623bdb1b09315600f",
+      "umem/policy_smoke.py": "edab9b4ed7517bdea5d3257e47b87a97cb24a3fa2e2dc076fd355209dba83d4e",
+      "umem/prepare.py": "fe0d2ecb824edaa145727477aa40c67de138ae008b0a71c36a144ef366e0a29c",
+      "umem/prompts.py": "4c269f235c50be7a52491de876379724df6c069a9271e99a9bd12f98b2b96bf4",
+      "umem/provider.py": "a6461a194b910932fe1de73938e3c5bcbd067248546494fa3a2969a83aa1669e",
+      "umem/recovery.py": "ab51f6a49a6c2796525aae686260d118a4652b24b113b1f6253fa3bb133c8b95",
+      "umem/retrieval.py": "5c486bf030328a0decb9a196c0d6a7a31f4fe4c78a33a24dfa57f7a8bab3b7a6",
+      "umem/runner.py": "ec4322c12d2cf1502ec026d4c7d58eeb2e7ea048ee6631960b70c7954ef86aea",
+      "umem/runner_smoke.py": "0bf4c25455a94dafe9a883575949c373a203c8a0d729f74aaee2f0640cbb6583",
+      "umem/runtime.py": "1cc1146ccbcb2bf407e13615daec690a2c28c67506ddbfe676528f1ec217115b",
+      "umem/security.py": "b009a332d4653ebcbc8fd14b2c92397cffb9bc930af0a083fb35050f2a9791a4",
+      "umem/seeds.py": "8221bb2c27cee14da93c38c1951d2b147e8a1c873d8b9977f76e32e991f07350",
+      "umem/storage.py": "3f6ab56ef6e991de54e487d46e2a1cce51b0b1948b29f70b471b7801915e0b06",
+      "umem/stream_io.py": "cb0e4305242bf06d55f4bc0b745698cbcac4aa7a24192130560b579ea85fb5df"
+    }
+  },
+  "configured_controls": {
+    "free_tier_confirmed": true,
+    "input_tokens_per_minute": 12000,
+    "requests_per_day": 450,
+    "requests_per_minute": 3,
+    "source": "ai_studio",
+    "verified_at_utc": "2026-10-28T17:01:44.425829+00:00",
+    "verified_model_id": "gemini-3.5-flash-lite"
+  },
+  "verified_account_quotas": {
+    "free_tier_confirmed": true,
+    "input_tokens_per_minute": 250000,
+    "requests_per_day": 500,
+    "requests_per_minute": 15,
+    "source": "ai_studio",
+    "verified_at_utc": "2026-10-28T17:01:44.425829+00:00",
+    "verified_model_id": "gemini-3.5-flash-lite"
+  },
+  "execution_provenance": {
+    "scripts/phase5_support.py": "a3d611a1d5b023d87ac75ea914143706b25d0cf66e956829ea0f75c24042e1c7",
+    "scripts/run_phase5.py": "befdd26d4dbc8ceca3b7588d77d2751570371b3b19ea1b1b8d36a7a01a2db850"
+  },
+  "analysis_source_sha256": "c222ef37dec6eb254e73a409b7f9934ae999b4d24c8544597b9b8cffced1c67e",
+  "policy_formulas": {
+    "similarity": "S=(cosine+1)/2; zero vectors use cosine 0. Stable memory-ID tie breaking.",
+    "posterior": "Beta(1+successes,1+failures); mean=(successes+1)/(exposures+2). Only observed feedback updates counters.",
+    "utility": "Q=S+lambda*(2*posterior_mean-1), lambda=0.2.",
+    "utility_ucb": "Q+lambda*kappa*sqrt(log(1+total_exposures)/max(memory_exposures,1)), kappa=1. Retrieval-only adaptation, no RL training.",
+    "history_delete": "Delete when exposures>=3 and successes/exposures<0.5, preserving six active entries. Documented scaled reconstruction.",
+    "reversible": "Normal utility ranking; suppress at exposures>=4 and posterior Pr(p<0.5)>=0.95, preserving six active entries.",
+    "reconsideration": "Every fifth task replaces one normal slot using a suppressed entry in the original nearest 12; least probation exposure first, then seeded SHA-256 tie break.",
+    "restoration": "At least two fresh probation exposures and fresh-posterior Pr(p>0.5)>=0.8; archive the old epoch and reset evidence to the prior.",
+    "credit_assignment": "One observed task outcome is associated with all six selected memories. Posterior confidence is a heuristic, not calibrated individual causal harm."
+  },
+  "feedback_conditions": {
+    "exact": "Disable every stored feedback flip; initialize fresh policy state.",
+    "noisy": "Apply the sealed 20-of-100 flip mask; initialize fresh policy state independently of exact runs."
+  },
+  "task_generator": {
+    "schema_version": 1,
+    "generator_version": "regagent-v1",
+    "mixture_centers": [
+      -0.5,
+      0.0,
+      0.5
+    ],
+    "input_std": 1.0,
+    "weight_low": -2.0,
+    "weight_high": 2.0,
+    "corruption_offset_multiplier": 3.0
+  },
+  "evaluation_seals": [
+    {
+      "evaluator_path": "runs/streams/evaluation/evaluation-000/evaluator.json",
+      "evaluator_sha256": "73dcab9122dfc0b3d2ebda357d1121eee782dce9263cea034dcd927374eef8dd",
+      "public_path": "manifests/evaluation/evaluation-000.json",
+      "public_sha256": "ccc7169b64d5ab78b6a0e8073b99213e9834a84e6fb362d3c10964293661da5f",
+      "recipe_sha256": "57144ffd9cd59b39569cf43371dd2fc627e310bc2593bb4981ab57a2f10df9ae",
+      "schema_version": 1,
+      "stream_id": "evaluation-000"
+    },
+    {
+      "evaluator_path": "runs/streams/evaluation/evaluation-001/evaluator.json",
+      "evaluator_sha256": "b5423be1aa4868d5f88de7dece7e4731e8c20ed7716e39693154a64a14e462e4",
+      "public_path": "manifests/evaluation/evaluation-001.json",
+      "public_sha256": "c7794c7b812095ce3f71f9328153da9d99058577e4f3ff4edcf1a82eb1b57d98",
+      "recipe_sha256": "58120b7b3689db7912d8a112f3485fab088b03d13dbfce5d110b3a1b6eb2e268",
+      "schema_version": 1,
+      "stream_id": "evaluation-001"
+    },
+    {
+      "evaluator_path": "runs/streams/evaluation/evaluation-002/evaluator.json",
+      "evaluator_sha256": "5935474992e749a4e9c1f8a29c5c6df7cd781f4425b31f41712f4941aaf996ea",
+      "public_path": "manifests/evaluation/evaluation-002.json",
+      "public_sha256": "e9bbdfc52089ccbd402867d38820938489919098097ae8b37304beceaca7f04a",
+      "recipe_sha256": "7382944444773b6fa487144cdfc1a32a27fbc9649158ba5ce176e19be064d974",
+      "schema_version": 1,
+      "stream_id": "evaluation-002"
+    }
+  ],
+  "main_design": {
+    "policies": 4,
+    "independent_streams": 3,
+    "queries_per_stream": 100,
+    "feedback_flip_rates": [
+      0.0,
+      0.2
+    ],
+    "normal_predictions": 2400
+  },
+  "primary_contrast": "Mean paired stream difference in true success: reversible minus utility-UCB, 20% flipped feedback",
+  "secondary": "Exact-feedback contrast, noise interaction, MAE, exposure, suppression, restoration and cost",
+  "analysis_units": "Independent streams; retain all three paired contrasts. Exploratory 95% percentile bootstrap over paired streams, 10000 resamples, seed 777; disclose n=3 and weak coverage. No task-level independent-sample tests, significance or power claim.",
+  "missing_data": "Invalid completed text counts as failure; transport errors do not update policy state. Stop/pause on infrastructure limits; incomplete unmatched coverage cannot establish a complete comparison.",
+  "denominators": "Primary success: all 100 planned tasks per completed stream/run. MAE uses valid finite predictions with parsing/coverage reported separately. Censored restoration cases retained.",
+  "retry_rules": "At most 3 physical attempts per episode; each is charged. Preserve cache references and ambiguous losses. Stop at 3000 overall; no new calls to repair completed invalid answers.",
+  "scheduling": "Balanced prefixes and rotating policy/stream/feedback order; one sequential worker with durable checkpoints",
+  "budget": {
+    "global_ceiling": 3000,
+    "pilot_ceiling": 500,
+    "main_normal_predictions": 2400,
+    "remaining_extra_main_allowance": 100
+  },
+  "parameter_selection_history": "Initial 6-D/default-thinking feasibility failed; separate 3-query reasoning recovery selected Gemini medium after Gemma HTTP 500/503. Pilot settings unchanged; no policy grid or evaluation-result tuning.",
+  "main_inference_executed": false
+}

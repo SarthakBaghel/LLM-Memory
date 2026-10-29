@@ -1,0 +1,30 @@
+{
+  "verified_at_utc": "2026-10-28T17:01:44.425829+00:00",
+  "source": "Authenticated AI Studio rate-limit table",
+  "project_id": "gen-lang-client-0362470645",
+  "billing_tier": "Free tier",
+  "retained_key_matches_masked_identifier": true,
+  "limits": {
+    "gemini-3.5-flash-lite": {
+      "verified_model_id": "gemini-3.5-flash-lite",
+      "verified_at_utc": "2026-10-28T17:01:44.425829+00:00",
+      "requests_per_minute": 15,
+      "input_tokens_per_minute": 250000,
+      "requests_per_day": 500,
+      "free_tier_confirmed": true,
+      "source": "ai_studio"
+    },
+    "gemma-4-31b-it": {
+      "verified_model_id": "gemma-4-31b-it",
+      "verified_at_utc": "2026-10-28T17:01:44.425829+00:00",
+      "requests_per_minute": 30,
+      "input_tokens_per_minute": 16000,
+      "requests_per_day": 14400,
+      "free_tier_confirmed": true,
+      "source": "ai_studio"
+    }
+  },
+  "changes_to_billing_or_credentials": false,
+  "quota_url": "https://aistudio.google.com/rate-limit?timeRange=last-28-days",
+  "caution": "Displayed 28-day peak usage is not remaining daily quota"
+}

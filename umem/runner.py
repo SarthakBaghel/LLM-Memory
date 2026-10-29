@@ -96,7 +96,7 @@ class ExperimentRunner:
                 rendered = render_prompt(query, self.stream.public.bank, self.policy.select(query, self.stream.public.bank, state),
                     input_decimals=self.stream.public.input_decimals, retrieval_count=self.policy.retrieval_count,
                     allow_no_memory=self.policy.kind is PolicyKind.NO_MEMORY)
-                request = InferenceRequest(rendered.text, self.config.decoding, self.runtime.thinking_budget)
+                request = InferenceRequest(rendered.text, self.config.decoding, self.runtime.thinking_budget, self.runtime.thinking_level)
                 key = request.fingerprint(self.provider.namespace)
                 prompt_bytes = len(rendered.text.encode())
                 if prompt_bytes > self.runtime.max_prompt_bytes:

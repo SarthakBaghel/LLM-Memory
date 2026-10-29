@@ -1,0 +1,11 @@
+{
+  "timeout_seconds": 60,
+  "max_attempts_per_episode": 3,
+  "backoff_base_seconds": 1,
+  "max_backoff_seconds": 15,
+  "max_prompt_bytes": 16000,
+  "input_token_overhead": 128,
+  "thinking_budget": null,
+  "feedback_mode": "stored",
+  "thinking_level": "medium"
+}

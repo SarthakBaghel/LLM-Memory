@@ -2,7 +2,7 @@
 
 Project documents: [final scope](PROJECT_SCOPE.md) and [phased implementation plan](IMPLEMENTATION_PLAN.md).
 
-Phases 0–4 are implemented and verified. Gemini access and numeric parsing work, but Phase 4's scientific gate failed: clean demonstrations did not improve mean absolute error over no memory. Phase 5 has not started. See the [feasibility report](reports/feasibility.md) and [Phase 4 verification](reports/phase4_verification.md).
+Phases 0–5 are complete. Phase 6 is implemented and verified offline, and the main experiment is running in quota-bounded batches. The selected model remains `gemini-3.5-flash-lite` with medium thinking. See [current Phase 6 coverage and verification](reports/phase6_verification.md), the [execution protocol](docs/phase6_protocol.md), and the [frozen scientific protocol](reports/protocol_freeze.json). Pilot-end consumption was 341 requests; current totals are in the Phase 6 report and canonical ledger. The [initial failed results](reports/feasibility.md) remain unchanged.
 
 ## Local setup and offline verification
 
@@ -62,7 +62,7 @@ The verification command runs scripted offline fixtures and writes `reports/phas
 
 The default runner uses a network-blocked mock and an isolated simulation ledger under `runs/mock-experiments/`. Repeat the same command to verify restart without extra dispatch. `--steps` is the target committed prefix; increase it to continue. Use a new run ID when source, model, settings, or data change.
 
-Live execution requires `--live`, a live-stage configuration with an explicitly selected model, and a verified, model-matched local quota/free-tier record. The current offline/null-model configuration refuses live execution before key access. Actual account evidence is recorded by Phase 4; its failed task-validity gate currently blocks the pilot.
+Live execution requires `--live`, a live-stage configuration with an explicitly selected model, and a verified, model-matched local quota/free-tier record. The default offline/null-model configuration refuses live execution before key access. The recovery passed the task-validity gate and selected explicit settings in `configs/pilot.json` and `configs/pilot-runtime.json`.
 
 See [Phase 3 verification](reports/phase3_verification.md) and [runner specification](docs/runner_specification.md). The implementation includes response caching, durable accounting, quota pauses, bounded retries, single-writer locking, and crash recovery. SDK tests use mocked HTTP and synthetic keys. These checks do not establish live Gemini availability or scientific performance.
 
@@ -75,9 +75,62 @@ See [Phase 3 verification](reports/phase3_verification.md) and [runner specifica
 
 The first command runs isolated offline tests. The second rebuilds the live report from persisted responses, with no key access or new requests. The completed `--live --run` check also reuses its saved responses without new calls. Do not delete the ledger or frozen plan to repeat an experiment.
 
-The completed check consumed 21 of its maximum 40 requests: three numeric checks and six matched queries across no memory, clean memories, and corrupted memories. All 21 responses parsed. Mean absolute errors were 3.5950, 3.5950, and 4.1829, respectively. Clean memories therefore failed the required useful-signal gate; no scale/tolerance search or pilot was started.
+The initial check consumed 21 requests: three numeric checks and six matched queries across no memory, clean memories, and corrupted memories. All 21 responses parsed. Mean absolute errors were 3.5950, 3.5950, and 4.1829, respectively. That initial setting failed the useful-signal gate; its report is preserved as a historical result.
 
-The model is `gemini-3.5-flash-lite`; AI Studio showed free-tier ceilings of 15 RPM, 250,000 input TPM, and 500 RPD. These are account limits, not guaranteed sustainable throughput or remaining daily capacity. The shared ledger has 2,979 of 3,000 units remaining, including 19 remaining within Phase 4. The API key and Colab access files remain unchanged. See [feasibility specification](docs/feasibility_specification.md) for the frozen design, gating, scheduling history, restart rules, and redacted quota verification.
+The model is `gemini-3.5-flash-lite`; AI Studio showed free-tier ceilings of 15 RPM, 250,000 input TPM, and 500 RPD. These are account limits, not guaranteed sustainable throughput or remaining daily capacity. The API key and Colab access files remain unchanged. See [feasibility specification](docs/feasibility_specification.md) for the original design, gating, scheduling history, restart rules, and redacted quota verification.
+
+## Phase 4 recovery and pilot initiation
+
+The separately frozen [recovery protocol](docs/phase4_recovery_protocol.md) compared reasoning-enabled Gemini with Gemma on the first three queries of development-001. Gemini's nine outputs parsed and passed the gates: no-memory MAE 1.4255, clean MAE 0.5566, corrupted MAE 0.9838. Gemini used medium thinking with an 8,192-token generation cap. Gemma returned HTTP 500 and then 503, exhausting the single shared retry allowance; no Gemma prediction-quality conclusion is possible.
+
+Recovery used 11 calls, so Phase 4 ended at **32/40**. The original failed reports were retained and hash-checked. This is a tiny development feasibility result, not evidence that additional reasoning caused the improvement: recovery also used a different development stream.
+
+```bash
+.venv/bin/python scripts/recover_phase4.py
+.venv/bin/python scripts/recover_phase4.py --report-only
+```
+
+The first command runs recovery tests offline; the second rebuilds its report from persisted results without reading credentials or sending requests.
+
+The pilot uses fresh development-002 and development-003 streams, each with 50 queries, and similarity, history deletion, utility-UCB, and reversible retrieval. Its initial prefix committed one step in each of eight independent runs, using two physical requests and six cached responses. At initiation, the shared ledger recorded **34 requests consumed, 2,966 remaining**; the cumulative pilot ceiling remained 500. This historical prefix established checkpoint continuity; current completion and freeze status are reported in the Phase 5 section below.
+
+```bash
+.venv/bin/python scripts/start_pilot.py --live --steps 1
+```
+
+Repeating that prefix commits no extra steps or requests. Increasing `--steps` continues all eight runs toward their 50-step targets under the persisted controls and shared ledger. Pilot settings, quotas, data seals, and source provenance are frozen in `runs/pilot-plan.json`; changing them cannot silently resume those existing runs. See [pilot initiation](reports/phase5_start.json).
+
+## Phase 5 full pilot
+
+Completed: 400/400 noisy-feedback predictions, 16/16 exact-feedback control steps, and 18/18 memory-control records; all normal predictions parsed. Reversible retrieval scored 34/100 successes, utility-UCB 33/100, similarity 35/100, and history deletion 25/100. This small pilot supports proceeding with the frozen comparison; it does not demonstrate controller superiority. There were three suppressions, five reconsiderations, and no restorations; two suppressed entries had correct stored outputs. See the [verification and limitations](reports/phase5_verification.md).
+
+The full continuation preserves the eight original run IDs, checkpoints, settings, and frozen scientific sources. It uses balanced prefixes through all 400 prediction steps, plus fixed clean-memory and small exact-feedback controls. Eight unused Phase 4 planning units are explicitly reassigned to those controls: 32 consumed feasibility + 400 normal + 28 control + 40 extra attempts = 500 maximum. Exact cache savings remain unused.
+
+```bash
+.venv/bin/python scripts/run_phase5.py --live
+.venv/bin/python scripts/analyze_phase5.py --freeze
+```
+
+The first command resumes the fixed pilot and controls. The second audits all selections, request identities, scores, feedback, policy events, and final states offline, then writes `reports/pilot.md` and `reports/protocol_freeze.json`. Fresh final-evaluation manifests are generated only if all predeclared gates pass; no final inference is part of Phase 5. A blocked or inconclusive freeze decision is reported explicitly.
+
+Progress is checkpointed in `runs/phase5-progress.json` and the canonical ledger. The original Phase 4 result files are immutable snapshots: avoid rerunning the original `check_feasibility.py` report writer after the recovery has been frozen, because rewriting those snapshots would invalidate their recorded hashes. The separate recovery and Phase 5 analyzers write their own reports.
+
+## Phase 6 main experiment
+
+The implemented grid contains 24 independent runs: four policies × three sealed evaluation streams × exact/noisy feedback, each with 100 queries. A frozen rotating schedule advances every run by one query before the next query index. The unchanged local controls allow at most 3 RPM, 12,000 bounded input TPM, and 450 requests per Pacific day. A quota pause retains the exact next slot; daily resumption preserves each policy's state and the shared cache.
+
+```bash
+.venv/bin/python scripts/run_phase6.py                         # offline preflight; no key or requests
+.venv/bin/python scripts/run_phase6.py --live                  # run/resume the current quota batch
+.venv/bin/python scripts/verify_phase6.py                      # offline current-coverage audit
+.venv/bin/python scripts/verify_phase6.py --require-complete    # requires all 2400 predictions
+```
+
+An optional `--prefix N` bounds the target balanced prefix; `--max-new-attempts N` caps new physical reservations, including retries, in one invocation. Neither resets the run or budget. Two workers cannot own the main grid concurrently. The full offline mock covers all 2,400 steps, simulated daily resets, failures, ambiguous crashes, cache replay, invalid text, allocation boundaries, and independent exact/noisy state. The expanded suite passes 262 tests; see [phase6_tests.xml](reports/phase6_tests.xml).
+
+The persisted main allocation is at most 2,400 first attempts plus 100 shared extra attempts, with three attempts per episode and the original 3,000 cumulative cap. Main performance comparisons are deferred to Phase 7; current reports expose coverage, parsing and integrity. **An integrity-passing partial batch is incomplete.** Only all 24 × 100 verified episode records complete Phase 6.
+
+Keep the earlier `reports/protocol_freeze.json` and `reports/phase5_verification.json` as historical frozen snapshots. After Phase 6 starts, use its own verifier rather than rerunning prior-phase report writers: those writers include current ledger totals and could rewrite a frozen input. The Phase 5 freeze's `main_inference_executed: false` describes its creation time; current execution status is in `runs/phase6-progress.json` and the Phase 6 verification report.
 
 ## Retained Colab SSH and Gemini access
 
