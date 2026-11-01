@@ -1,0 +1,141 @@
+{
+  "status": "interrupted",
+  "phase6_complete": false,
+  "quota_day_pacific": "2026-11-01",
+  "started_with_committed": 1655,
+  "finished_with_committed": 2200,
+  "new_committed_predictions": 545,
+  "missing_predictions": 200,
+  "quota_start": 0,
+  "quota_end": 378,
+  "quota_limit": 450,
+  "unused_daily_units": 72,
+  "new_physical_attempts": 378,
+  "new_saved_responses": 371,
+  "new_ambiguous_timeouts": 7,
+  "new_failed_attempts": 0,
+  "new_cached_predictions": 174,
+  "parse_failures": 4,
+  "new_parse_failures": 3,
+  "invalid_completed_outputs_retained_without_repair": true,
+  "cumulative_requests": 1806,
+  "global_limit": 3000,
+  "global_remaining": 1194,
+  "main_attempts": {
+    "first_attempts": 1422,
+    "extra_attempts": 43,
+    "physical_attempts": 1465,
+    "unlinked_attempts": 0
+  },
+  "attempt_statuses": {
+    "succeeded": 1421,
+    "ambiguous": 42,
+    "failed": 2
+  },
+  "checkpoint_status": "stopped",
+  "checkpoint_reason": "attempt_limit",
+  "blocked_episode": {
+    "run_id": "main-v1-evaluation-000-noisy-reversible",
+    "query_number": 92,
+    "step_id": 91,
+    "schedule_ordinal": 2200,
+    "linked_attempts": 3,
+    "attempts": [
+      {
+        "reserved_at_utc": "2026-11-01T10:24:32.054431+00:00",
+        "finished_at_utc": "2026-11-01T10:35:04.911407+00:00",
+        "wall_seconds": 632.857,
+        "status": "ambiguous",
+        "error_category": "timeout",
+        "sleep_entries_during_attempt": 7
+      },
+      {
+        "reserved_at_utc": "2026-11-01T10:35:05.963394+00:00",
+        "finished_at_utc": "2026-11-01T10:54:33.111662+00:00",
+        "wall_seconds": 1167.148,
+        "status": "ambiguous",
+        "error_category": "timeout",
+        "sleep_entries_during_attempt": 7
+      },
+      {
+        "reserved_at_utc": "2026-11-01T10:54:35.182407+00:00",
+        "finished_at_utc": "2026-11-01T11:02:26.765707+00:00",
+        "wall_seconds": 471.583,
+        "status": "ambiguous",
+        "error_category": "timeout",
+        "sleep_entries_during_attempt": 2
+      }
+    ],
+    "additional_attempt_authorized": false
+  },
+  "power_evidence": {
+    "source": "local pmset power log retained privately",
+    "sleep_entries_during_each_blocked_attempt": [
+      7,
+      7,
+      2
+    ],
+    "observed_power_source": "battery",
+    "interpretation": "System sleep overlapped all three timeout attempts and likely contributed; the audit does not attribute every timeout solely to sleep.",
+    "persistent_power_settings_changed": false
+  },
+  "recovery_amendments": [
+    {
+      "identity": "bb61177a53b3e5e555a855ea804b40d6607d80d041a0df5c772856ccd8d78b48",
+      "target": {
+        "run_id": "main-v1-evaluation-001-exact-utility_ucb",
+        "schedule_ordinal": 429,
+        "step_id": 17
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "dd2a2301871414b3de798289d2c304f4c07ef7bf4ff17fd7c8bb69e2da1b8ceb",
+      "target": {
+        "run_id": "main-v1-evaluation-000-exact-reversible",
+        "schedule_ordinal": 1009,
+        "step_id": 42
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "44d2382100c0caec642d424b0e435ea80aef17232d4890154ee66fe731ad432d",
+      "target": {
+        "run_id": "main-v1-evaluation-002-exact-reversible",
+        "schedule_ordinal": 1244,
+        "step_id": 51
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    }
+  ],
+  "daily_continuation_status": "PAUSED",
+  "checks": {
+    "final_v3_integrity_passed": true,
+    "final_audit_matches_canonical_checkpoint": true,
+    "three_linked_timeout_charges_retained": true,
+    "no_fourth_attempt_for_blocked_episode": true,
+    "all_frozen_sources_unchanged": true,
+    "frozen_source_files_checked": 53,
+    "historical_phase4_phase5_protocol_records_preserved": true,
+    "historical_public_records_checked": 19,
+    "access_metadata_unchanged": true,
+    "unresolved_main_attempts": 0,
+    "worker_exited_and_lock_released": true,
+    "automation_paused_for_review": true,
+    "performance_analysis_deferred_to_phase7": true
+  },
+  "required_review": "Resolve local machine availability and explicitly decide any further bounded recovery before resuming. Existing three exceptions do not authorize a fourth attempt for this episode.",
+  "verified_at_utc": "2026-11-01T11:04:39.871318+00:00"
+}

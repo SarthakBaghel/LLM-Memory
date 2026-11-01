@@ -2,40 +2,40 @@
 
 Status: **incomplete**; integrity checks passed: **True**.
 
-Coverage: **1655/2400** committed predictions across 24 independently initialized runs. Missing: 745. Performance analysis is deferred to Phase 7.
+Coverage: **2200/2400** committed predictions across 24 independently initialized runs. Missing: 200. Performance analysis is deferred to Phase 7.
 
 | Run | Committed / planned | Parse failures | State | Replay errors |
 |---|---:|---:|---|---|
-| main-v1-evaluation-000-exact-similarity | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-000-exact-history_delete | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-000-exact-utility_ucb | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-000-exact-reversible | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-000-noisy-similarity | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-000-noisy-history_delete | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-000-noisy-utility_ucb | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-000-noisy-reversible | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-001-exact-similarity | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-001-exact-history_delete | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-001-exact-utility_ucb | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-001-exact-reversible | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-001-noisy-similarity | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-001-noisy-history_delete | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-001-noisy-utility_ucb | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-001-noisy-reversible | 68/100 | 0 | paused | [] |
-| main-v1-evaluation-002-exact-similarity | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-002-exact-history_delete | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-002-exact-utility_ucb | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-002-exact-reversible | 69/100 | 1 | paused | [] |
-| main-v1-evaluation-002-noisy-similarity | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-002-noisy-history_delete | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-002-noisy-utility_ucb | 69/100 | 0 | paused | [] |
-| main-v1-evaluation-002-noisy-reversible | 69/100 | 0 | paused | [] |
+| main-v1-evaluation-000-exact-similarity | 91/100 | 0 | paused | [] |
+| main-v1-evaluation-000-exact-history_delete | 91/100 | 0 | paused | [] |
+| main-v1-evaluation-000-exact-utility_ucb | 91/100 | 0 | paused | [] |
+| main-v1-evaluation-000-exact-reversible | 91/100 | 1 | paused | [] |
+| main-v1-evaluation-000-noisy-similarity | 91/100 | 0 | paused | [] |
+| main-v1-evaluation-000-noisy-history_delete | 91/100 | 0 | paused | [] |
+| main-v1-evaluation-000-noisy-utility_ucb | 91/100 | 0 | paused | [] |
+| main-v1-evaluation-000-noisy-reversible | 91/100 | 0 | stopped | [] |
+| main-v1-evaluation-001-exact-similarity | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-001-exact-history_delete | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-001-exact-utility_ucb | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-001-exact-reversible | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-001-noisy-similarity | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-001-noisy-history_delete | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-001-noisy-utility_ucb | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-001-noisy-reversible | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-002-exact-similarity | 92/100 | 1 | paused | [] |
+| main-v1-evaluation-002-exact-history_delete | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-002-exact-utility_ucb | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-002-exact-reversible | 92/100 | 1 | paused | [] |
+| main-v1-evaluation-002-noisy-similarity | 92/100 | 1 | paused | [] |
+| main-v1-evaluation-002-noisy-history_delete | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-002-noisy-utility_ucb | 92/100 | 0 | paused | [] |
+| main-v1-evaluation-002-noisy-reversible | 92/100 | 0 | paused | [] |
 
 Global errors: `[]`.
 
-Cumulative requests: 1428/3000; remaining: 1572. Main first/extra/total attempts: `{'first_attempts': 1050, 'extra_attempts': 37, 'physical_attempts': 1087, 'unlinked_attempts': 0}`. States: `{'succeeded': 1050, 'ambiguous': 35, 'failed': 2}`.
+Cumulative requests: 1806/3000; remaining: 1194. Main first/extra/total attempts: `{'first_attempts': 1422, 'extra_attempts': 43, 'physical_attempts': 1465, 'unlinked_attempts': 0}`. States: `{'succeeded': 1421, 'ambiguous': 42, 'failed': 2}`.
 
-Recorded project/model daily dispatches (Pacific): `{'2026-10-29': 230, '2026-10-30': 407, '2026-10-31': 450}`.
+Recorded project/model daily dispatches (Pacific): `{'2026-10-29': 230, '2026-10-30': 407, '2026-10-31': 450, '2026-11-01': 378}`.
 
 Source/dependency checks, evaluation regeneration and seals, manifest identities, ordered schedule coverage, every saved prompt/selection/score/feedback/event and final state, attempt linkage, daily/minute quotas, and cumulative subcaps are checked offline. The policy receives public memory and observed feedback only. Invalid completed answers remain failures; failed/ambiguous requests remain charged.
 
@@ -45,11 +45,11 @@ Current checkpoint:
 
 ```json
 {
-  "status": "paused",
-  "reason": "daily_quota",
-  "wake_at_unix": 1793516400.0,
-  "balanced_prefix": 68,
-  "furthest_prefix": 69
+  "status": "stopped",
+  "reason": "attempt_limit",
+  "wake_at_unix": null,
+  "balanced_prefix": 91,
+  "furthest_prefix": 92
 }
 ```
 
