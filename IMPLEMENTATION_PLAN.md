@@ -3,7 +3,7 @@
 **Project:** Reliable Memory Retrieval under Noisy Feedback  
 **Plan date:** 28 October 2026  
 **Scope authority:** [PROJECT_SCOPE.md](PROJECT_SCOPE.md)  
-**Status:** Phases 0–5 complete. [Phase 5](reports/phase5_verification.md) passed the predeclared engineering gates and froze the exploratory main protocol after 341 cumulative requests. Phase 6 is implemented and verified offline (262 tests), and live execution is underway in resumable quota batches. See [current coverage and integrity](reports/phase6_verification.md) and [Phase 6 execution protocol](docs/phase6_protocol.md). Its full 24 × 100 grid remains incomplete until the completion audit passes. Original Phase 4/5 result snapshots and all scientific settings are preserved; performance analysis is deferred to Phase 7.
+**Status:** Phases 0–5 complete. [Phase 5](reports/phase5_verification.md) passed the predeclared engineering gates and froze the exploratory main protocol after 341 cumulative requests. Phase 6 is implemented and verified offline (295 tests including the three recoveries), and live execution is underway in resumable quota batches. Three separately authorized [query-18](docs/phase6_recovery.md), [query-43](docs/phase6_recovery2.md), and [query-52](docs/phase6_recovery3.md) retry amendments resolved timeout interruptions without changing scientific settings or broadly relaxing retry limits. See [current coverage and integrity](reports/phase6_verification.md) and [Phase 6 execution protocol](docs/phase6_protocol.md). Its full 24 × 100 grid remains incomplete until the completion audit passes. Original Phase 4/5 result snapshots and all scientific settings are preserved; performance analysis is deferred to Phase 7.
 
 ## 1. Outcome and boundaries
 

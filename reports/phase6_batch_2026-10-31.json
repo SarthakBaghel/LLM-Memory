@@ -1,0 +1,92 @@
+{
+  "quota_day_pacific": "2026-10-31",
+  "started_with_committed": 1244,
+  "finished_with_committed": 1655,
+  "new_committed_predictions": 411,
+  "quota_start": 165,
+  "quota_end": 450,
+  "quota_limit": 450,
+  "new_physical_attempts": 285,
+  "cumulative_requests": 1428,
+  "global_remaining": 1572,
+  "main_attempts": {
+    "first_attempts": 1050,
+    "extra_attempts": 37,
+    "physical_attempts": 1087,
+    "unlinked_attempts": 0
+  },
+  "attempt_statuses": {
+    "succeeded": 1050,
+    "ambiguous": 35,
+    "failed": 2
+  },
+  "parse_failures": 1,
+  "checkpoint_status": "paused",
+  "checkpoint_reason": "daily_quota",
+  "next_quota_reset_ist": "2026-11-01T12:30:00+05:30",
+  "next_scheduled_local_time": "13:35 Asia/Calcutta",
+  "phase6_complete": false,
+  "missing_predictions": 745,
+  "recovery_amendments": [
+    {
+      "identity": "bb61177a53b3e5e555a855ea804b40d6607d80d041a0df5c772856ccd8d78b48",
+      "target": {
+        "run_id": "main-v1-evaluation-001-exact-utility_ucb",
+        "schedule_ordinal": 429,
+        "step_id": 17
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "dd2a2301871414b3de798289d2c304f4c07ef7bf4ff17fd7c8bb69e2da1b8ceb",
+      "target": {
+        "run_id": "main-v1-evaluation-000-exact-reversible",
+        "schedule_ordinal": 1009,
+        "step_id": 42
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "44d2382100c0caec642d424b0e435ea80aef17232d4890154ee66fe731ad432d",
+      "target": {
+        "run_id": "main-v1-evaluation-002-exact-reversible",
+        "schedule_ordinal": 1244,
+        "step_id": 51
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    }
+  ],
+  "checks": {
+    "final_audit_passed": true,
+    "final_audit_matches_live_ledger": true,
+    "configured_daily_cap_reached": true,
+    "new_attempt_cap_met": true,
+    "all_prior_and_current_frozen_sources_unchanged": true,
+    "phase4_records_preserved": true,
+    "phase5_report_preserved": true,
+    "original_scientific_protocol_preserved": true,
+    "retained_access_metadata_unchanged": true,
+    "no_unresolved_main_attempts": true,
+    "daily_continuation_active": true,
+    "worker_exited_and_lock_released": true
+  },
+  "verified_at_utc": "2026-11-01T07:12:14.128575+00:00",
+  "attempt_status_delta": {
+    "succeeded": 285,
+    "ambiguous": 0,
+    "failed": 0
+  },
+  "new_parse_failures": 0
+}

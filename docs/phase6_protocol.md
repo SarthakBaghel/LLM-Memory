@@ -2,6 +2,8 @@
 
 Phase 6 executes the main design frozen after the Phase 5 pilot. The scientific authority remains `reports/protocol_freeze.json`; this document specifies operational scheduling and verification. No policy, task, model, tolerance, feedback mask, parsing rule, or decoding parameter changes.
 
+**Individually authorized exceptions:** [phase6_recovery.md](phase6_recovery.md), [phase6_recovery2.md](phase6_recovery2.md), and [phase6_recovery3.md](phase6_recovery3.md) grant one fourth attempt each for evaluation-001 / exact / utility-UCB query 18, evaluation-000 / exact / reversible query 43, and evaluation-002 / exact / reversible query 52. All followed three timeouts and returned valid numeric outputs without changing scientific settings or original manifests. Every other episode retains three attempts. Use `scripts/continue_phase6_v3.py --live` and `scripts/verify_phase6_recovery3.py` now; earlier commands/verifiers below remain historical. No fifth attempt or grant to any other query is authorized.
+
 ## Grid and independent state
 
 Four policies (similarity, history deletion, utility-UCB, reversible) × three fresh sealed evaluation streams × two feedback conditions × 100 queries = **2,400 logical prediction steps**, in 24 independent run IDs. Exact feedback disables the sealed flip mask; noisy feedback applies its 20-of-100 mask. Both conditions use the same initial corrupted memory bank and matched query inputs. Every run initializes its own policy state. All scoring and policy observation use the unchanged frozen runner; policies receive public records and the observed task outcome, never evaluator targets or corruption labels.
