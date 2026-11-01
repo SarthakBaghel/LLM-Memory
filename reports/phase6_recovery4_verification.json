@@ -3,8 +3,8 @@
   "integrity_passed": true,
   "status": "incomplete",
   "planned_predictions": 2400,
-  "committed_predictions": 2200,
-  "missing_predictions": 200,
+  "committed_predictions": 2201,
+  "missing_predictions": 199,
   "runs": [
     {
       "run_id": "main-v1-evaluation-000-exact-similarity",
@@ -130,15 +130,15 @@
       "stream_index": 0,
       "feedback": "noisy",
       "policy": "reversible",
-      "committed": 91,
+      "committed": 92,
       "planned": 100,
       "complete": false,
-      "replayed": 91,
+      "replayed": 92,
       "parse_failures": 0,
       "feedback_disagreements": 17,
       "cached_predictions": 15,
-      "status": "stopped",
-      "reason": "attempt_limit",
+      "status": "paused",
+      "reason": "step_limit",
       "wake_at_unix": null,
       "errors": []
     },
@@ -417,25 +417,25 @@
   ],
   "errors": [],
   "checkpoint": {
-    "active_run": "main-v1-evaluation-000-noisy-reversible",
+    "active_run": null,
     "balanced_prefix": 91,
     "budget": {
-      "dispatched_attempts": 1806,
+      "dispatched_attempts": 1807,
       "global_limit": 3000,
-      "remaining_units": 1194,
-      "reserved_units": 1806
+      "remaining_units": 1193,
+      "reserved_units": 1807
     },
-    "committed_predictions": 2200,
+    "committed_predictions": 2201,
     "furthest_prefix": 92,
     "main_attempts": {
-      "extra_attempts": 43,
+      "extra_attempts": 44,
       "first_attempts": 1422,
-      "physical_attempts": 1465,
+      "physical_attempts": 1466,
       "unlinked_attempts": 0
     },
     "performance_analysis_deferred_to_phase7": true,
     "planned_predictions": 2400,
-    "reason": "attempt_limit",
+    "reason": "one_shot_recovery_applied",
     "runs": [
       {
         "committed": 91,
@@ -501,7 +501,7 @@
         "stream_index": 0
       },
       {
-        "committed": 91,
+        "committed": 92,
         "feedback": "noisy",
         "parse_failures": 0,
         "planned": 100,
@@ -654,46 +654,46 @@
         "stream_index": 2
       }
     ],
-    "status": "stopped",
-    "updated_at_utc": "2026-11-01T11:02:30.829458+00:00",
+    "status": "batch_complete",
+    "updated_at_utc": "2026-11-01T12:31:09.753655+00:00",
     "wake_at_unix": null
   },
   "main_attempts": {
     "first_attempts": 1422,
-    "extra_attempts": 43,
-    "physical_attempts": 1465,
+    "extra_attempts": 44,
+    "physical_attempts": 1466,
     "unlinked_attempts": 0
   },
   "attempt_statuses": {
-    "succeeded": 1421,
+    "succeeded": 1422,
     "ambiguous": 42,
     "failed": 2
   },
   "unresolved_main_attempts": 0,
-  "cumulative_requests": 1806,
+  "cumulative_requests": 1807,
   "global_limit": 3000,
-  "global_remaining": 1194,
+  "global_remaining": 1193,
   "recorded_project_model_dispatches_by_pacific_day": {
     "2026-10-29": 230,
     "2026-10-30": 407,
     "2026-10-31": 450,
-    "2026-11-01": 378
+    "2026-11-01": 379
   },
   "token_usage": {
     "input_tokens": {
-      "known_sum": 683410,
+      "known_sum": 683891,
       "unknown_attempts": 44
     },
     "output_tokens": {
-      "known_sum": 16136,
+      "known_sum": 16155,
       "unknown_attempts": 44
     },
     "thinking_tokens": {
-      "known_sum": 5053750,
+      "known_sum": 5057142,
       "unknown_attempts": 44
     },
     "total_tokens": {
-      "known_sum": 5753296,
+      "known_sum": 5757188,
       "unknown_attempts": 44
     }
   },
@@ -713,8 +713,8 @@
     },
     "ordinary_attempt_limit": 3,
     "target_attempt_limit": 4,
-    "authorized_extra_attempt_present": false,
-    "outcome": "pending",
+    "authorized_extra_attempt_present": true,
+    "outcome": "completed",
     "all_other_original_checks_retained": true
   },
   "recovery_amendments": [
@@ -766,8 +766,8 @@
       },
       "ordinary_attempt_limit": 3,
       "target_attempt_limit": 4,
-      "authorized_extra_attempt_present": false,
-      "outcome": "pending",
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
       "all_other_original_checks_retained": true
     }
   ]

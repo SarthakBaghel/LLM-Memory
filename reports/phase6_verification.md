@@ -2,7 +2,7 @@
 
 Status: **incomplete**; integrity checks passed: **True**.
 
-Coverage: **2200/2400** committed predictions across 24 independently initialized runs. Missing: 200. Performance analysis is deferred to Phase 7.
+Coverage: **2201/2400** committed predictions across 24 independently initialized runs. Missing: 199. Performance analysis is deferred to Phase 7.
 
 | Run | Committed / planned | Parse failures | State | Replay errors |
 |---|---:|---:|---|---|
@@ -13,7 +13,7 @@ Coverage: **2200/2400** committed predictions across 24 independently initialize
 | main-v1-evaluation-000-noisy-similarity | 91/100 | 0 | paused | [] |
 | main-v1-evaluation-000-noisy-history_delete | 91/100 | 0 | paused | [] |
 | main-v1-evaluation-000-noisy-utility_ucb | 91/100 | 0 | paused | [] |
-| main-v1-evaluation-000-noisy-reversible | 91/100 | 0 | stopped | [] |
+| main-v1-evaluation-000-noisy-reversible | 92/100 | 0 | paused | [] |
 | main-v1-evaluation-001-exact-similarity | 92/100 | 0 | paused | [] |
 | main-v1-evaluation-001-exact-history_delete | 92/100 | 0 | paused | [] |
 | main-v1-evaluation-001-exact-utility_ucb | 92/100 | 0 | paused | [] |
@@ -33,9 +33,9 @@ Coverage: **2200/2400** committed predictions across 24 independently initialize
 
 Global errors: `[]`.
 
-Cumulative requests: 1806/3000; remaining: 1194. Main first/extra/total attempts: `{'first_attempts': 1422, 'extra_attempts': 43, 'physical_attempts': 1465, 'unlinked_attempts': 0}`. States: `{'succeeded': 1421, 'ambiguous': 42, 'failed': 2}`.
+Cumulative requests: 1807/3000; remaining: 1193. Main first/extra/total attempts: `{'first_attempts': 1422, 'extra_attempts': 44, 'physical_attempts': 1466, 'unlinked_attempts': 0}`. States: `{'succeeded': 1422, 'ambiguous': 42, 'failed': 2}`.
 
-Recorded project/model daily dispatches (Pacific): `{'2026-10-29': 230, '2026-10-30': 407, '2026-10-31': 450, '2026-11-01': 378}`.
+Recorded project/model daily dispatches (Pacific): `{'2026-10-29': 230, '2026-10-30': 407, '2026-10-31': 450, '2026-11-01': 379}`.
 
 Source/dependency checks, evaluation regeneration and seals, manifest identities, ordered schedule coverage, every saved prompt/selection/score/feedback/event and final state, attempt linkage, daily/minute quotas, and cumulative subcaps are checked offline. The policy receives public memory and observed feedback only. Invalid completed answers remain failures; failed/ambiguous requests remain charged.
 
@@ -45,8 +45,8 @@ Current checkpoint:
 
 ```json
 {
-  "status": "stopped",
-  "reason": "attempt_limit",
+  "status": "batch_complete",
+  "reason": "one_shot_recovery_applied",
   "wake_at_unix": null,
   "balanced_prefix": 91,
   "furthest_prefix": 92
@@ -63,6 +63,6 @@ The user separately authorized one fourth attempt for evaluation-001 / exact / u
 
 The original three-attempt-rule deviation is explicitly retained under `original_protocol_errors`. No other original audit check is waived. Main performance analysis remains deferred to Phase 7.
 
-Recorded controls: `[{'identity': 'bb61177a53b3e5e555a855ea804b40d6607d80d041a0df5c772856ccd8d78b48', 'target': {'run_id': 'main-v1-evaluation-001-exact-utility_ucb', 'schedule_ordinal': 429, 'step_id': 17}, 'ordinary_attempt_limit': 3, 'target_attempt_limit': 4, 'authorized_extra_attempt_present': True, 'outcome': 'completed', 'all_other_original_checks_retained': True}, {'identity': 'dd2a2301871414b3de798289d2c304f4c07ef7bf4ff17fd7c8bb69e2da1b8ceb', 'target': {'run_id': 'main-v1-evaluation-000-exact-reversible', 'schedule_ordinal': 1009, 'step_id': 42}, 'ordinary_attempt_limit': 3, 'target_attempt_limit': 4, 'authorized_extra_attempt_present': True, 'outcome': 'completed', 'all_other_original_checks_retained': True}, {'identity': '44d2382100c0caec642d424b0e435ea80aef17232d4890154ee66fe731ad432d', 'target': {'run_id': 'main-v1-evaluation-002-exact-reversible', 'schedule_ordinal': 1244, 'step_id': 51}, 'ordinary_attempt_limit': 3, 'target_attempt_limit': 4, 'authorized_extra_attempt_present': True, 'outcome': 'completed', 'all_other_original_checks_retained': True}, {'identity': 'f7d5cfe1be4163151ad76b998de7453682a150a8e8ad2c2b39c22cbf3d8ced03', 'target': {'run_id': 'main-v1-evaluation-000-noisy-reversible', 'schedule_ordinal': 2200, 'step_id': 91}, 'ordinary_attempt_limit': 3, 'target_attempt_limit': 4, 'authorized_extra_attempt_present': False, 'outcome': 'pending', 'all_other_original_checks_retained': True}]`.
+Recorded controls: `[{'identity': 'bb61177a53b3e5e555a855ea804b40d6607d80d041a0df5c772856ccd8d78b48', 'target': {'run_id': 'main-v1-evaluation-001-exact-utility_ucb', 'schedule_ordinal': 429, 'step_id': 17}, 'ordinary_attempt_limit': 3, 'target_attempt_limit': 4, 'authorized_extra_attempt_present': True, 'outcome': 'completed', 'all_other_original_checks_retained': True}, {'identity': 'dd2a2301871414b3de798289d2c304f4c07ef7bf4ff17fd7c8bb69e2da1b8ceb', 'target': {'run_id': 'main-v1-evaluation-000-exact-reversible', 'schedule_ordinal': 1009, 'step_id': 42}, 'ordinary_attempt_limit': 3, 'target_attempt_limit': 4, 'authorized_extra_attempt_present': True, 'outcome': 'completed', 'all_other_original_checks_retained': True}, {'identity': '44d2382100c0caec642d424b0e435ea80aef17232d4890154ee66fe731ad432d', 'target': {'run_id': 'main-v1-evaluation-002-exact-reversible', 'schedule_ordinal': 1244, 'step_id': 51}, 'ordinary_attempt_limit': 3, 'target_attempt_limit': 4, 'authorized_extra_attempt_present': True, 'outcome': 'completed', 'all_other_original_checks_retained': True}, {'identity': 'f7d5cfe1be4163151ad76b998de7453682a150a8e8ad2c2b39c22cbf3d8ced03', 'target': {'run_id': 'main-v1-evaluation-000-noisy-reversible', 'schedule_ordinal': 2200, 'step_id': 91}, 'ordinary_attempt_limit': 3, 'target_attempt_limit': 4, 'authorized_extra_attempt_present': True, 'outcome': 'completed', 'all_other_original_checks_retained': True}]`.
 
 Resume with `scripts/continue_phase6_v4.py --live`; audit with `scripts/verify_phase6_recovery4.py`.
