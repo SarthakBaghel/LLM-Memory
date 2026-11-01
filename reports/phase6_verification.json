@@ -1,5 +1,5 @@
 {
-  "version": "phase6-amended-integrity-v3",
+  "version": "phase6-amended-integrity-v4",
   "integrity_passed": true,
   "status": "incomplete",
   "planned_predictions": 2400,
@@ -705,16 +705,16 @@
     "episode_attempt_limit"
   ],
   "recovery_amendment": {
-    "identity": "44d2382100c0caec642d424b0e435ea80aef17232d4890154ee66fe731ad432d",
+    "identity": "f7d5cfe1be4163151ad76b998de7453682a150a8e8ad2c2b39c22cbf3d8ced03",
     "target": {
-      "run_id": "main-v1-evaluation-002-exact-reversible",
-      "schedule_ordinal": 1244,
-      "step_id": 51
+      "run_id": "main-v1-evaluation-000-noisy-reversible",
+      "schedule_ordinal": 2200,
+      "step_id": 91
     },
     "ordinary_attempt_limit": 3,
     "target_attempt_limit": 4,
-    "authorized_extra_attempt_present": true,
-    "outcome": "completed",
+    "authorized_extra_attempt_present": false,
+    "outcome": "pending",
     "all_other_original_checks_retained": true
   },
   "recovery_amendments": [
@@ -755,6 +755,19 @@
       "target_attempt_limit": 4,
       "authorized_extra_attempt_present": true,
       "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "f7d5cfe1be4163151ad76b998de7453682a150a8e8ad2c2b39c22cbf3d8ced03",
+      "target": {
+        "run_id": "main-v1-evaluation-000-noisy-reversible",
+        "schedule_ordinal": 2200,
+        "step_id": 91
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": false,
+      "outcome": "pending",
       "all_other_original_checks_retained": true
     }
   ]
