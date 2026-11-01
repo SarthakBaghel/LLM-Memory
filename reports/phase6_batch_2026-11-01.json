@@ -1,0 +1,121 @@
+{
+  "quota_day_pacific": "2026-11-01",
+  "started_with_committed": 1655,
+  "interrupted_with_committed": 2200,
+  "finished_with_committed": 2305,
+  "new_committed_predictions": 650,
+  "missing_predictions": 95,
+  "phase6_complete": false,
+  "quota_start": 0,
+  "quota_end": 450,
+  "quota_limit": 450,
+  "new_physical_attempts": 450,
+  "cumulative_requests": 1878,
+  "global_remaining": 1122,
+  "attempt_statuses": {
+    "succeeded": 1493,
+    "ambiguous": 42,
+    "failed": 2
+  },
+  "attempt_status_delta": {
+    "succeeded": 443,
+    "ambiguous": 7,
+    "failed": 0
+  },
+  "main_attempts": {
+    "first_attempts": 1493,
+    "extra_attempts": 44,
+    "physical_attempts": 1537,
+    "unlinked_attempts": 0
+  },
+  "parse_failures": 4,
+  "new_parse_failures": 3,
+  "resumed_session": {
+    "starting_committed": 2200,
+    "ending_committed": 2305,
+    "new_committed_predictions": 105,
+    "starting_requests": 1806,
+    "ending_requests": 1878,
+    "new_physical_attempts": 72,
+    "recovery_requests": 1,
+    "ordinary_requests": 71,
+    "new_ambiguous_or_failed_attempts": 0,
+    "new_cache_supplied_predictions": 33
+  },
+  "checkpoint_status": "paused",
+  "checkpoint_reason": "daily_quota",
+  "next_quota_reset_ist": "2026-11-02T13:30:00+05:30",
+  "next_scheduled_run_ist": "2026-11-02T13:35:00+05:30",
+  "recovery_amendments": [
+    {
+      "identity": "bb61177a53b3e5e555a855ea804b40d6607d80d041a0df5c772856ccd8d78b48",
+      "target": {
+        "run_id": "main-v1-evaluation-001-exact-utility_ucb",
+        "schedule_ordinal": 429,
+        "step_id": 17
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "dd2a2301871414b3de798289d2c304f4c07ef7bf4ff17fd7c8bb69e2da1b8ceb",
+      "target": {
+        "run_id": "main-v1-evaluation-000-exact-reversible",
+        "schedule_ordinal": 1009,
+        "step_id": 42
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "44d2382100c0caec642d424b0e435ea80aef17232d4890154ee66fe731ad432d",
+      "target": {
+        "run_id": "main-v1-evaluation-002-exact-reversible",
+        "schedule_ordinal": 1244,
+        "step_id": 51
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "f7d5cfe1be4163151ad76b998de7453682a150a8e8ad2c2b39c22cbf3d8ced03",
+      "target": {
+        "run_id": "main-v1-evaluation-000-noisy-reversible",
+        "schedule_ordinal": 2200,
+        "step_id": 91
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    }
+  ],
+  "checks": {
+    "final_v4_audit_passed": true,
+    "final_audit_matches_canonical_checkpoint": true,
+    "configured_daily_cap_reached": true,
+    "resume_invocation_cap_respected": true,
+    "all_frozen_source_hashes_unchanged": true,
+    "frozen_sources_checked": 56,
+    "historical_public_records_preserved": true,
+    "historical_records_checked": 22,
+    "access_metadata_unchanged": true,
+    "no_unresolved_main_attempts": true,
+    "worker_exited_and_lock_released": true,
+    "fourth_recovery_completed_without_fifth": true,
+    "daily_continuation_active_with_v4_authorities": true,
+    "future_live_power_and_lid_preflight_added_to_continuation": true,
+    "main_performance_analysis_deferred_to_phase7": true
+  },
+  "verified_at_utc": "2026-11-01T13:00:44.277506+00:00"
+}
