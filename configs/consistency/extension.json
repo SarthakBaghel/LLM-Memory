@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "experiment_id": "consistency-v1",
+  "phase80": {
+    "live_dispatch_implemented": false,
+    "allocation_activated": false,
+    "final_execution_freeze_phase": "8.3"
+  },
+  "arms": [
+    "similarity",
+    "consistency_filtered_similarity"
+  ],
+  "benchmark": {
+    "dimension": 6,
+    "bank_size": 24,
+    "retrieval_count": 6,
+    "corrupted_count": 5,
+    "feedback_flip_rate": 0.2,
+    "success_tolerance": 1.0,
+    "input_decimals": 3
+  },
+  "generator": {
+    "schema_version": 1,
+    "generator_version": "regagent-v1",
+    "mixture_centers": [
+      -0.5,
+      0.0,
+      0.5
+    ],
+    "input_std": 1.0,
+    "weight_low": -2.0,
+    "weight_high": 2.0,
+    "corruption_offset_multiplier": 3.0
+  },
+  "seeds": {
+    "mapping": 101,
+    "bank": 202,
+    "queries": 303,
+    "perturbations": 404,
+    "feedback": 505,
+    "policy": 606
+  },
+  "decoding": {
+    "model_id": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "max_output_tokens": 8192
+  },
+  "runtime": {
+    "backoff_base_seconds": 1,
+    "feedback_mode": "stored",
+    "input_token_overhead": 128,
+    "max_attempts_per_episode": 3,
+    "max_backoff_seconds": 15,
+    "max_prompt_bytes": 16000,
+    "thinking_budget": null,
+    "thinking_level": "medium",
+    "timeout_seconds": 60
+  },
+  "sdk_attempts_per_dispatch": 1,
+  "feedback_used_by_arms": false,
+  "filter": {
+    "dtype": "float64",
+    "bank_order": "memory_id_ascending",
+    "rng": "PCG64",
+    "seed_per_bank": 1729,
+    "draws": 128,
+    "subset_size": 6,
+    "replace_within_draw": false,
+    "repeat_subsets_across_draws": true,
+    "max_condition_2norm": 100000000.0,
+    "objective": "median_absolute_residual_all_bank_rows",
+    "tie_break": "first_minimum_in_draw_order",
+    "relative_residual_threshold": 1e-07,
+    "residual_scale": "max(1,max(abs(public_stored_outputs)))",
+    "minimum_inliers": 6,
+    "minimum_consensus_rank": 6,
+    "refit": "least_squares_diagnostic_only_no_mask_expansion",
+    "fallback": "unchanged_similarity_six_original_memories"
+  },
+  "prompt": {
+    "version": "regagent-prompt-v1",
+    "source": "umem/prompts.py",
+    "retrieval_source": "umem/retrieval.py",
+    "demonstrations": 6,
+    "stored_outputs_unchanged": true,
+    "solver_outputs_allowed": false
+  },
+  "scoring": {
+    "source": "umem/evaluator.py",
+    "strict_numeric_parser": true,
+    "inclusive_absolute_error_tolerance": 1,
+    "invalid_completed_output": "failure_no_retry",
+    "success_denominator": "all_planned_queries_per_stream",
+    "paired_mae": "pooled_queries_valid_in_both_arms",
+    "feedback_conditions": 1
+  },
+  "stages": {
+    "development": {
+      "phase": "8.4",
+      "streams": [
+        "development-120",
+        "development-121"
+      ],
+      "generated_queries": 100,
+      "query_start": 0,
+      "evaluated_queries": 50,
+      "logical_predictions": 200,
+      "extra_attempts": 20,
+      "attempt_cap": 220,
+      "schedule": "step_ascending;stream_order_reversed_on_odd_step;arm_order_reversed_on_odd_step"
+    },
+    "confirmation": {
+      "phase": "8.5",
+      "streams": [
+        "evaluation-003",
+        "evaluation-004",
+        "evaluation-005"
+      ],
+      "generated_queries": 100,
+      "query_start": 0,
+      "evaluated_queries": 100,
+      "logical_predictions": 600,
+      "extra_attempts": 30,
+      "attempt_cap": 630,
+      "schedule": "step_ascending;stream_order_rotated_left_by_step_mod_3;arm_order_reversed_on_odd_step"
+    }
+  },
+  "run_id_format": "{experiment_id}-{stage}-{stream_id}-{arm}",
+  "advancement": {
+    "minimum_valid_rate_per_arm": 0.95,
+    "positive_success_effect_every_stream": true,
+    "minimum_mean_success_gain_percentage_points": 5,
+    "candidate_paired_mae_no_worse": true,
+    "maximum_bank_fallbacks": 0,
+    "complete_coverage_and_integrity_required": true,
+    "confirmation_requires_development_pass": true,
+    "retuning_allowed": false
+  },
+  "analysis": {
+    "unit": "independent_paired_stream",
+    "primary": "filtered_minus_similarity_true_success",
+    "stream_weighting": "equal",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 777,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "percentile_method": "linear",
+    "inference": "exploratory_n3",
+    "development_and_confirmation_pooled": false
+  },
+  "accounting": {
+    "original_ledger": "runs/experiment-ledger.sqlite3",
+    "original_attempts": 1944,
+    "global_limit": 3000,
+    "extension_attempt_cap": 850,
+    "maximum_attempts_per_episode": 3,
+    "fourth_attempt_exceptions": [],
+    "unused_extras_transferable": false,
+    "cache_savings_reallocated": false,
+    "count_all_reservations": true,
+    "original_prefix_must_remain_immutable": true
+  },
+  "quotas": {
+    "requests_per_pacific_day": 450,
+    "requests_per_minute": 3,
+    "bounded_input_tokens_per_minute": 12000,
+    "timezone": "America/Los_Angeles",
+    "prior_usage_included": true,
+    "provider_daily_quota": "checkpoint_and_pause_no_probe"
+  },
+  "paths": {
+    "source": "umem/consistency",
+    "scripts": "scripts/consistency",
+    "tests": "tests/consistency",
+    "configuration": "configs/consistency",
+    "reports": "reports/consistency",
+    "public_manifests": "manifests/consistency",
+    "private_state": "runs/consistency",
+    "extension_journal": "runs/consistency/extension-ledger.sqlite3",
+    "original_worker_lock": "runs/phase6-worker.lock",
+    "original_episode_lock": "runs/runner.lock",
+    "extension_worker_lock": "runs/consistency/worker.lock"
+  }
+}

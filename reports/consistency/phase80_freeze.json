@@ -1,0 +1,26 @@
+{
+  "version": "consistency-phase80-scientific-freeze-v1",
+  "phase": "8.0",
+  "scope": "Protocol and baseline only; final execution source freeze belongs to Phase 8.3",
+  "sha256": {
+    "configs/consistency/extension.json": "a7cfdc7f3e01287546923f0967185a961b6f83af0033a4320d6e6dc7500042fd",
+    "docs/consistency_protocol.md": "4d7b47454e64ba5102b8886a161d1149093cec5e1e5265968f1c59bb40c7bd87",
+    "umem/consistency/__init__.py": "93c7e0b11678b0b2ca59ea6a6b2266cdb542e59d30e2f5fed1ad85247baaefdf",
+    "umem/consistency/preparation.py": "dca413c0949002a6e16990525295f00080c4399cd5b87c6f7b2a50d1b36a0259",
+    "scripts/consistency/phase80.py": "212e4c5679a5285417746515f935737b2a453291dfebb507070084165a576e4a",
+    "tests/consistency/test_preparation.py": "fefdad8708e0372ffc59d581852006e6599bbad040e82894e7cc2bb6b5780965",
+    "tests/consistency/README.md": "c646818bb322e6c440e568642e9a9a4475b007fbecef1c53b1d1a44e95117fcb",
+    "docs/consistency_retrieval_test_plan.md": "c8ff45777af64d2b83c93c92c4b9dc9b15b3c1009886637a9f479503f1f587bd",
+    "docs/consistency_retrieval_execution_phases.md": "26c6b68b6fb7a9193c076231517314f0b8fd45f753757444d9d284fea6f82661"
+  },
+  "baseline_sha256": "10d95b504b9ba17610af8b1b0bec3b03d209f6c66c351b89f25c786fc7245f3a",
+  "stream_inventory_sha256": "4db61e007b5179a4548050f4b1665d29ec44a60bc0854188befa941c0d088f67",
+  "private_inventory_sha256": "290cf97ba870c93dfd4bbae62b127ea820a984ed9a28d1891b48c4ac6690694f",
+  "allocation_activated": false,
+  "model_requests_added": 0,
+  "next_phase": "8.1",
+  "live_phases": [
+    "8.4",
+    "8.5"
+  ]
+}

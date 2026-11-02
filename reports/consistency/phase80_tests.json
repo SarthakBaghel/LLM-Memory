@@ -1,0 +1,135 @@
+{
+  "phase": "8.0",
+  "status": "passed",
+  "command": ".venv/bin/python -m pytest -q tests/consistency",
+  "tests": 24,
+  "passed": 24,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "Preparation guardrails only; no selector or live executor implemented",
+  "raw_junit_retained_privately": true,
+  "raw_junit_sha256": "bc58e2d59c7276386366622825f2c655bb91d78a36fb98ff97d4788f73c52c7d",
+  "cases": [
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field0-another-model]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field1-low]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field2-851]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field3-4]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field4-True]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field5-1730]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field6-0]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field7-True]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_config_accepts_frozen_settings_and_rejects_unrecognized_live_switch",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_ambiguous_json[{\"x\":1,\"x\":2}]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_ambiguous_json[{\"x\":NaN}]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_ambiguous_json[{\"x\":Infinity}]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_paths_cannot_escape_by_parent_absolute_or_symlink",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_stream_inventory_excludes_all_previously_seen_streams",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_stream_collision_in_private_or_extension_manifests_is_not_ignored[manifests/consistency/private/evaluation-003.sidecar.json]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_stream_collision_in_private_or_extension_manifests_is_not_ignored[runs/streams/evaluation/evaluation-003/evaluator.json]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_readonly_snapshot_detects_same_count_attempt_tampering",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_readonly_missing_ledger_is_never_created",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_existing_original_worker_blocks_preparation",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_private_access_is_inventoried_without_reading_contents",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_preparation_never_overwrites_partial_baseline",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_write_once_inventory_is_private_and_refuses_replacement",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_network_audit_hook_refuses_socket_events",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_cli_cannot_accept_live_execution",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    }
+  ]
+}

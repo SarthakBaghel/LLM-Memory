@@ -1,0 +1,16 @@
+{
+  "phase": "8.0",
+  "status": "passed",
+  "default_verifier_passed": true,
+  "repeated_prepare_verifies_without_replacing_records": true,
+  "default_and_repeated_prepare_results_identical": true,
+  "baseline_freeze_checkpoint_and_ledger_hashes_and_mtimes_unchanged": true,
+  "protected_identity_count": 6,
+  "private_inventory_mode": "0o600",
+  "private_inventory_and_future_execution_state_ignored": true,
+  "historical_report_writers_rerun": false,
+  "model_requests_added": 0,
+  "captured_original_database_matches_saved_phase7_fingerprints": true,
+  "saved_phase7_full_replay_audit_passed": true,
+  "saved_phase7_audit_sha256": "255eb70ca9e961fcb86b800dcdae53a4b26c3674315e0ea44565ab9b8d58ae62"
+}
