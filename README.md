@@ -2,7 +2,7 @@
 
 Project documents: [final scope](PROJECT_SCOPE.md) and [phased implementation plan](IMPLEMENTATION_PLAN.md).
 
-Phases 0–5 are complete. Phase 6 is implemented and verified offline, and the main experiment is running in quota-bounded batches. The selected model remains `gemini-3.5-flash-lite` with medium thinking. See [current Phase 6 coverage and verification](reports/phase6_verification.md), the [execution protocol](docs/phase6_protocol.md), and the [frozen scientific protocol](reports/protocol_freeze.json). Pilot-end consumption was 341 requests; current totals are in the Phase 6 report and canonical ledger. The [initial failed results](reports/feasibility.md) remain unchanged.
+Phases 0–6 are complete: [all 24 main runs reached 100 predictions](reports/phase6_completion.md), using 1,944 cumulative requests. Phase 7 provides offline analysis and public replay; see the [final report](reports/final_report.md), [analysis definitions](docs/phase7_protocol.md), and [reproduction verification](reports/phase7_verification.json). The selected model remains `gemini-3.5-flash-lite` with medium thinking. The [frozen scientific protocol](reports/protocol_freeze.json), original failed results, and historical phase reports remain unchanged. No new model requests are needed for Phase 7.
 
 ## Local setup and offline verification
 
@@ -120,10 +120,7 @@ Progress is checkpointed in `runs/phase5-progress.json` and the canonical ledger
 The implemented grid contains 24 independent runs: four policies × three sealed evaluation streams × exact/noisy feedback, each with 100 queries. A frozen rotating schedule advances every run by one query before the next query index. The unchanged local controls allow at most 3 RPM, 12,000 bounded input TPM, and 450 requests per Pacific day. A quota pause retains the exact next slot; daily resumption preserves each policy's state and the shared cache.
 
 ```bash
-.venv/bin/python scripts/continue_phase6_v3.py                            # check all three recorded amendments; zero requests
-caffeinate -is .venv/bin/python scripts/continue_phase6_v3.py --live       # current Mac quota batch, temporary sleep assertions
-.venv/bin/python scripts/verify_phase6_recovery3.py                       # offline amended current-coverage audit
-.venv/bin/python scripts/verify_phase6_recovery3.py --require-complete    # requires all 2400 predictions
+.venv/bin/python scripts/verify_phase6_recovery4.py --require-complete    # completed 2400-prediction integrity gate
 ```
 
 The original runner supports `--prefix N` and `--max-new-attempts N`; the amendment-aware continuation above resumes the full frozen schedule until its next quota pause, terminal stop, or completion. Neither path resets the run or budget. Two workers cannot own the main grid concurrently. The original full offline mock covers all 2,400 steps, simulated daily resets, failures, ambiguous crashes, cache replay, invalid text, allocation boundaries, and independent exact/noisy state. Its 262-test checkpoint is retained in [phase6_tests.xml](reports/phase6_tests.xml); the recovery expansion passes 275 tests in [phase6_recovery_tests.xml](reports/phase6_recovery_tests.xml).
@@ -131,6 +128,10 @@ The original runner supports `--prefix N` and `--max-new-attempts N`; the amendm
 The persisted main allocation is at most 2,400 first attempts plus 100 shared extra attempts, with three attempts per episode and the original 3,000 cumulative cap. Main performance comparisons are deferred to Phase 7; current reports expose coverage, parsing and integrity. **An integrity-passing partial batch is incomplete.** Only all 24 × 100 verified episode records complete Phase 6.
 
 Keep the earlier `reports/protocol_freeze.json` and `reports/phase5_verification.json` as historical frozen snapshots. After Phase 6 starts, use its own verifier rather than rerunning prior-phase report writers: those writers include current ledger totals and could rewrite a frozen input. The Phase 5 freeze's `main_inference_executed: false` describes its creation time; current execution status is in `runs/phase6-progress.json` and the Phase 6 verification report.
+
+### Historical execution checkpoints
+
+The following dated records describe earlier checkpoints. The final state is [2,400/2,400 verified predictions](reports/phase6_completion.md), with four individually authorized retry amendments, including [query 92](docs/phase6_recovery4.md). The Phase 6 recurring follow-up was deleted after completion.
 
 On 30 October, execution stopped at 429 predictions after three timeouts for evaluation-001 / exact / utility-UCB, query 18. The user authorized one delayed additional attempt for that query alone. It succeeded, adding one valid prediction and one request (571 → 572 cumulative). The other 429 saved records, original three charges, and all frozen source/manifests/settings remain intact. See the [bounded amendment](docs/phase6_recovery.md), [recorded authority](reports/phase6_recovery_amendment.json), and [recovery verification](reports/phase6_recovery.md). All other queries retain three attempts; there is no fifth attempt or general retry relaxation. The original verifier remains unchanged and flags that documented fourth attempt; use the amendment-aware commands above. That recovery checkpoint passed **275 tests**; its source and authority remain preserved below the later amendments.
 
@@ -165,3 +166,16 @@ python3 scripts/configure_gemini_secret.py --replace
 ```
 
 Cleanup was limited to this local project folder. Remote Colab and Google Drive files were not cleared.
+
+## Phase 7 analysis and reproduction
+
+```bash
+.venv/bin/python scripts/summarize_results.py
+.venv/bin/python scripts/verify_phase7.py
+# To verify using a separately installed pinned environment:
+.venv/bin/python scripts/verify_phase7.py --python /absolute/path/to/fresh-venv/bin/python
+```
+
+Analysis first requires the complete four-amendment Phase 6 audit, then independently regenerates streams and replays parsed predictions, selections, scores, feedback, events and states offline. The primary noisy-feedback reversible-minus-UCB contrast uses three paired streams and the frozen 10,000-resample, seed-777 exploratory bootstrap. Invalid text remains failure, MAE excludes invalid outputs with denominators retained, and unrestored suppression episodes remain censored. No API key or model call is used.
+
+Outputs include `reports/main_results.csv`, all paired effects, five PNG/SVG figures, `reports/final_report.md`, a sanitized replay input, and `reports/phase7_reproducibility.tar.gz`. The archive excludes the ledger, credentials, local quotas, raw response caches, and evaluator sidecars. See `REPRODUCE.md` inside it for standalone commands. The verification report records byte-identical artifact replay and the isolated mock-provider restart test. Phase 8 extensions remain outside the completed core study.

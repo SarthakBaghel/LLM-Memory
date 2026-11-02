@@ -1,0 +1,165 @@
+[
+  {
+    "stage": "feasibility",
+    "physical_attempts": 32,
+    "succeeded": 30,
+    "failed": 2,
+    "input_tokens": {
+      "known_sum": 9610,
+      "unknown_attempts": 2,
+      "known_count": 30,
+      "known_mean": 320.3333333333333,
+      "known_median": 479.0,
+      "known_p95": 483.0
+    },
+    "output_tokens": {
+      "known_sum": 298,
+      "unknown_attempts": 2,
+      "known_count": 30,
+      "known_mean": 9.933333333333334,
+      "known_median": 9.0,
+      "known_p95": 19.0
+    },
+    "thinking_tokens": {
+      "known_sum": 21819,
+      "unknown_attempts": 23,
+      "known_count": 9,
+      "known_mean": 2424.3333333333335,
+      "known_median": 3105,
+      "known_p95": 3891.4
+    },
+    "total_tokens": {
+      "known_sum": 31727,
+      "unknown_attempts": 2,
+      "known_count": 30,
+      "known_mean": 1057.5666666666666,
+      "known_median": 498.5,
+      "known_p95": 4209.799999999999
+    },
+    "latency_ms": {
+      "known_sum": 224163.564914983,
+      "unknown_attempts": 2,
+      "known_count": 30,
+      "known_mean": 7472.118830499433,
+      "known_median": 2087.5990624917904,
+      "known_p95": 24010.71461844112
+    },
+    "wall_seconds": {
+      "known_sum": 280.676282,
+      "unknown_attempts": 0,
+      "known_count": 32,
+      "known_mean": 8.7711338125,
+      "known_median": 2.38327,
+      "known_p95": 25.56391155
+    }
+  },
+  {
+    "stage": "main",
+    "physical_attempts": 1603,
+    "succeeded": 1559,
+    "ambiguous": 42,
+    "failed": 2,
+    "input_tokens": {
+      "known_sum": 749742,
+      "unknown_attempts": 44,
+      "known_count": 1559,
+      "known_mean": 480.91212315586915,
+      "known_median": 481,
+      "known_p95": 483.0
+    },
+    "output_tokens": {
+      "known_sum": 17697,
+      "unknown_attempts": 44,
+      "known_count": 1559,
+      "known_mean": 11.351507376523413,
+      "known_median": 10,
+      "known_p95": 19.0
+    },
+    "thinking_tokens": {
+      "known_sum": 5545945,
+      "unknown_attempts": 44,
+      "known_count": 1559,
+      "known_mean": 3557.3733162283515,
+      "known_median": 3474,
+      "known_p95": 4961.5
+    },
+    "total_tokens": {
+      "known_sum": 6313384,
+      "unknown_attempts": 44,
+      "known_count": 1559,
+      "known_mean": 4049.636946760744,
+      "known_median": 3966,
+      "known_p95": 5448.1
+    },
+    "latency_ms": {
+      "known_sum": 16535408.530952206,
+      "unknown_attempts": 44,
+      "known_count": 1559,
+      "known_mean": 10606.419840251574,
+      "known_median": 9392.965959006688,
+      "known_p95": 18478.1837749877
+    },
+    "wall_seconds": {
+      "known_sum": 89662.37440100001,
+      "unknown_attempts": 0,
+      "known_count": 1603,
+      "known_mean": 55.93410754897068,
+      "known_median": 9.491801,
+      "known_p95": 28.249102699999977
+    }
+  },
+  {
+    "stage": "pilot",
+    "physical_attempts": 309,
+    "succeeded": 308,
+    "failed": 1,
+    "input_tokens": {
+      "known_sum": 145963,
+      "unknown_attempts": 1,
+      "known_count": 308,
+      "known_mean": 473.90584415584414,
+      "known_median": 481.0,
+      "known_p95": 484.0
+    },
+    "output_tokens": {
+      "known_sum": 3437,
+      "unknown_attempts": 1,
+      "known_count": 308,
+      "known_mean": 11.159090909090908,
+      "known_median": 10.0,
+      "known_p95": 19.0
+    },
+    "thinking_tokens": {
+      "known_sum": 1060995,
+      "unknown_attempts": 1,
+      "known_count": 308,
+      "known_mean": 3444.788961038961,
+      "known_median": 3392.0,
+      "known_p95": 4829.25
+    },
+    "total_tokens": {
+      "known_sum": 1210395,
+      "unknown_attempts": 1,
+      "known_count": 308,
+      "known_mean": 3929.853896103896,
+      "known_median": 3884.5,
+      "known_p95": 5323.049999999999
+    },
+    "latency_ms": {
+      "known_sum": 5655638.2925960645,
+      "unknown_attempts": 1,
+      "known_count": 308,
+      "known_mean": 18362.46198894826,
+      "known_median": 18108.677208510926,
+      "known_p95": 34691.5578851942
+    },
+    "wall_seconds": {
+      "known_sum": 5659.78953,
+      "unknown_attempts": 0,
+      "known_count": 309,
+      "known_mean": 18.316470970873787,
+      "known_median": 18.112389,
+      "known_p95": 34.687654599999995
+    }
+  }
+]

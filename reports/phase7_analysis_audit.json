@@ -1,0 +1,11 @@
+{
+  "integrity_passed": true,
+  "phase6_completion_gate_passed": true,
+  "all_2400_selections_scores_events_states_replayed": true,
+  "production_ledger_unchanged": true,
+  "production_ledger_fingerprints": {
+    "database": "456cae88b6309060f0e446ed6b983bcb5419d5b1e34f8165f23fe559e38e39cb"
+  },
+  "model_requests_added": 0,
+  "raw_response_text_exported": false
+}
