@@ -1,0 +1,17 @@
+{
+  "phase": "8.2",
+  "version": "consistency-phase82-milestone-v1",
+  "scope": "Accounting implementation only; no production allocation activation",
+  "phase80_freeze_sha256": "41ac59e30b08253a4be2ab868e2d30337d89afc12d7978831728da46f5099ad0",
+  "phase81_manifest_sha256": "02c8ffb39c2f1f8a8cd88123af1f7a94704f416e17580f7de2ae2ab73db66b14",
+  "sha256": {
+    "umem/consistency/accounting.py": "f5813e5741542064ab8429b5342e6510669c626fb34cd638502f138ea9afabcc",
+    "umem/consistency/accounting_audit.py": "ddefae3399715dbaa48a6ad546376977d98652fbc2ddf13a74365277a65208bb",
+    "umem/consistency/accounting_mock.py": "8d3da17854e18bb8e5b31a5afedbd02f3051b02ffd66e540dc1449f3ef6a457b",
+    "scripts/consistency/phase82.py": "6f2cc36aac7d31f970f11fb6c4bf1d483f4537a819017ef4605b27dd757c1cf0",
+    "tests/consistency/test_accounting.py": "b8e80a943f33bcea6cc849b3d421f77ef0d225025b65e69d0422da7f386c4fab",
+    "tests/consistency/test_accounting_allocations.py": "090ce027043873773b2d0148acc25d20556372bc701e6c8d6efcc438edbb5de4",
+    "docs/consistency_accounting.md": "60493449d515e7f4c9990b99c41fbcc93e69fb7d139b281a7036db62762437e2"
+  },
+  "smoke_sha256": "59177202a30e10c2739c8c34394af990eeb40cc893532c2ab6b1a890245ad887"
+}

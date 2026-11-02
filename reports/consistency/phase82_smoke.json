@@ -1,0 +1,14 @@
+{
+  "phase": "8.2",
+  "scope": "Temporary mock fixture only; these are not project model requests",
+  "integrity_passed": true,
+  "mock_calls": 3,
+  "mock_charged_attempts": 3,
+  "mock_committed_predictions": 3,
+  "mock_cache_reuses": 1,
+  "new_mock_calls_after_restart": 0,
+  "mock_shared_extras_used": 1,
+  "mock_failed_attempts_retained": 1,
+  "model_requests_added": 0,
+  "production_journal_created": false
+}

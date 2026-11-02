@@ -1,0 +1,19 @@
+{
+  "phase": "8.2",
+  "status": "passed",
+  "phase80_gate_passed_before_and_after": true,
+  "phase81_sources_and_diagnostic_preserved": true,
+  "mock_smoke_passed": true,
+  "manifest_sha256": "374f500f3902e3a6d4c80a5e09da18f3502b06c3b9671596fe566c46b487dfdc",
+  "smoke_sha256": "59177202a30e10c2739c8c34394af990eeb40cc893532c2ab6b1a890245ad887",
+  "original_frozen_sources_checked": 56,
+  "original_records_preserved": 139,
+  "canonical_charged_attempts": 1944,
+  "original_committed_predictions": 2400,
+  "fresh_reserved_streams_generated": 0,
+  "production_journal_created": false,
+  "model_requests_added": 0,
+  "network_disabled": true,
+  "allocation_activated": false,
+  "next_phase": "8.3"
+}

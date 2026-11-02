@@ -1,6 +1,6 @@
 # Consistency retrieval extension status
 
-**Phases 8.0 and 8.1 are implemented and verified.** Phases 8.2–8.6 have not started. The already-seen development 100–119 were regenerated in memory for the Phase 8.1 CPU diagnostic. No fresh reserved stream, real extension attempt, allocation activation, or continuation has been created.
+**Phases 8.0–8.2 are implemented and verified.** Phases 8.3–8.6 have not started. The already-seen development 100–119 were regenerated in memory for the Phase 8.1 CPU diagnostic. Phase 8.2 accounting checks use temporary synthetic journals. No fresh reserved stream, production extension journal, real extension attempt, allocation activation, or continuation has been created.
 
 - [Implemented protocol and commands](../../docs/consistency_protocol.md)
 - [Executable phase guide](../../docs/consistency_retrieval_execution_phases.md)
@@ -14,5 +14,9 @@
 - [Phase 8.1 diagnostic](phase81_diagnostic.json) and [milestone identities](phase81_manifest.json)
 - [Phase 8.1 verification](phase81_verification.json), [53 passed extension tests](phase81_tests.json), and [preservation checks](phase81_preservation.json)
 - [Phase 8.1 implementation record](phase81_implementation.md)
+- [Linked accounting and recovery](../../docs/consistency_accounting.md)
+- [Phase 8.2 mock smoke](phase82_smoke.json) and [milestone identities](phase82_manifest.json)
+- [Phase 8.2 verification](phase82_verification.json), [100 passed extension tests](phase82_tests.json), and [preservation checks](phase82_preservation.json)
+- [Phase 8.2 implementation record](phase82_implementation.md)
 
-The original phase guide remains a historical planning snapshot. These stage-specific records describe current implementation status. The next milestone is Phase 8.2; model execution starts only in Phase 8.4 after all offline prerequisites pass.
+The original phase guide remains a historical planning snapshot. These stage-specific records describe current implementation status. The next milestone is Phase 8.3; model execution starts only in Phase 8.4 after all offline prerequisites pass.
