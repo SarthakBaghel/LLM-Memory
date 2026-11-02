@@ -1,0 +1,149 @@
+{
+  "status": "completed",
+  "phase6_complete": true,
+  "completion_verified_at_utc": "2026-11-02T15:08:53.031478+00:00",
+  "completion_verified_at_ist": "2026-11-02T20:38:53.031478+05:30",
+  "completed_runs": 24,
+  "predictions_per_run": 100,
+  "planned_predictions": 2400,
+  "committed_predictions": 2400,
+  "missing_predictions": 0,
+  "completion_command": ".venv/bin/python scripts/verify_phase6_recovery4.py --require-complete",
+  "completion_verifier_exit_code": 0,
+  "integrity_passed": true,
+  "final_daily_batch": {
+    "quota_day_pacific": "2026-11-02",
+    "starting_committed": 2305,
+    "ending_committed": 2400,
+    "new_committed_predictions": 95,
+    "new_physical_attempts": 66,
+    "attempt_status_delta": {
+      "succeeded": 66,
+      "ambiguous": 0,
+      "failed": 0
+    },
+    "additional_predictions_without_new_responses": 29,
+    "quota_used": 66,
+    "quota_limit": 450,
+    "quota_unused": 384,
+    "new_parse_failures": 0
+  },
+  "cumulative_requests": 1944,
+  "global_limit": 3000,
+  "global_remaining": 1056,
+  "main_attempts": {
+    "first_attempts": 1559,
+    "extra_attempts": 44,
+    "physical_attempts": 1603,
+    "unlinked_attempts": 0
+  },
+  "main_physical_limit": 2500,
+  "main_first_attempt_limit": 2400,
+  "main_extra_attempt_limit": 100,
+  "attempt_statuses": {
+    "succeeded": 1559,
+    "ambiguous": 42,
+    "failed": 2
+  },
+  "parse_failures": 4,
+  "limits": {
+    "requests_per_pacific_day": 450,
+    "requests_per_minute": 3,
+    "bounded_input_tokens_per_minute": 12000,
+    "ordinary_episode_attempts": 3,
+    "named_authorized_episode_attempts": 4
+  },
+  "recovery_amendments": [
+    {
+      "identity": "bb61177a53b3e5e555a855ea804b40d6607d80d041a0df5c772856ccd8d78b48",
+      "target": {
+        "run_id": "main-v1-evaluation-001-exact-utility_ucb",
+        "schedule_ordinal": 429,
+        "step_id": 17
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "dd2a2301871414b3de798289d2c304f4c07ef7bf4ff17fd7c8bb69e2da1b8ceb",
+      "target": {
+        "run_id": "main-v1-evaluation-000-exact-reversible",
+        "schedule_ordinal": 1009,
+        "step_id": 42
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "44d2382100c0caec642d424b0e435ea80aef17232d4890154ee66fe731ad432d",
+      "target": {
+        "run_id": "main-v1-evaluation-002-exact-reversible",
+        "schedule_ordinal": 1244,
+        "step_id": 51
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    },
+    {
+      "identity": "f7d5cfe1be4163151ad76b998de7453682a150a8e8ad2c2b39c22cbf3d8ced03",
+      "target": {
+        "run_id": "main-v1-evaluation-000-noisy-reversible",
+        "schedule_ordinal": 2200,
+        "step_id": 91
+      },
+      "ordinary_attempt_limit": 3,
+      "target_attempt_limit": 4,
+      "authorized_extra_attempt_present": true,
+      "outcome": "completed",
+      "all_other_original_checks_retained": true
+    }
+  ],
+  "checks": {
+    "full_completion_gate_passed": true,
+    "all_24_independent_runs_have_100_commits": true,
+    "full_replay_and_accounting_integrity_passed": true,
+    "canonical_checkpoint_matches_verification": true,
+    "no_unresolved_main_attempts": true,
+    "no_unlinked_main_attempts": true,
+    "all_frozen_source_hashes_match": true,
+    "frozen_sources_checked": 56,
+    "all_prior_tracked_public_reports_preserved": true,
+    "historical_public_reports_checked": 74,
+    "four_authorized_exceptions_only": true,
+    "all_failed_ambiguous_and_invalid_outputs_retained": true,
+    "retained_access_files_present": 7,
+    "sensitive_access_files_owner_only": true,
+    "access_metadata_unchanged_since_in_run_capture": true,
+    "worker_exited_and_lock_released": true,
+    "no_budget_counter_reset_or_enlargement": true,
+    "no_persistent_power_settings_changed": true
+  },
+  "access_metadata_note": {
+    "in_run_capture_at_utc": "2026-11-02T14:54:35.527078+00:00",
+    "original_temporary_snapshot_available": false,
+    "comparison_scope": "The seven retained files match the private 2 November in-run metadata capture. The earlier temporary snapshot expired, so no cross-day metadata equality claim is made."
+  },
+  "saved_recovery_regression_tests": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "recurring_followup": {
+    "automation_id": "complete-phase-6-daily-batches",
+    "status": "deleted",
+    "reason": "Phase 6 is fully completed and verified."
+  },
+  "performance_analysis_deferred_to_phase7": true,
+  "phase7_started": false,
+  "chat_archived": false
+}

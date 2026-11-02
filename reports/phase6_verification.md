@@ -1,41 +1,41 @@
 # Phase 6 main-experiment verification
 
-Status: **incomplete**; integrity checks passed: **True**.
+Status: **completed**; integrity checks passed: **True**.
 
-Coverage: **2305/2400** committed predictions across 24 independently initialized runs. Missing: 95. Performance analysis is deferred to Phase 7.
+Coverage: **2400/2400** committed predictions across 24 independently initialized runs. Missing: 0. Performance analysis is deferred to Phase 7.
 
 | Run | Committed / planned | Parse failures | State | Replay errors |
 |---|---:|---:|---|---|
-| main-v1-evaluation-000-exact-similarity | 97/100 | 0 | paused | [] |
-| main-v1-evaluation-000-exact-history_delete | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-000-exact-utility_ucb | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-000-exact-reversible | 96/100 | 1 | paused | [] |
-| main-v1-evaluation-000-noisy-similarity | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-000-noisy-history_delete | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-000-noisy-utility_ucb | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-000-noisy-reversible | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-001-exact-similarity | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-001-exact-history_delete | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-001-exact-utility_ucb | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-001-exact-reversible | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-001-noisy-similarity | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-001-noisy-history_delete | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-001-noisy-utility_ucb | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-001-noisy-reversible | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-002-exact-similarity | 96/100 | 1 | paused | [] |
-| main-v1-evaluation-002-exact-history_delete | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-002-exact-utility_ucb | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-002-exact-reversible | 96/100 | 1 | paused | [] |
-| main-v1-evaluation-002-noisy-similarity | 96/100 | 1 | paused | [] |
-| main-v1-evaluation-002-noisy-history_delete | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-002-noisy-utility_ucb | 96/100 | 0 | paused | [] |
-| main-v1-evaluation-002-noisy-reversible | 96/100 | 0 | paused | [] |
+| main-v1-evaluation-000-exact-similarity | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-000-exact-history_delete | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-000-exact-utility_ucb | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-000-exact-reversible | 100/100 | 1 | completed | [] |
+| main-v1-evaluation-000-noisy-similarity | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-000-noisy-history_delete | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-000-noisy-utility_ucb | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-000-noisy-reversible | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-001-exact-similarity | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-001-exact-history_delete | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-001-exact-utility_ucb | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-001-exact-reversible | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-001-noisy-similarity | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-001-noisy-history_delete | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-001-noisy-utility_ucb | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-001-noisy-reversible | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-002-exact-similarity | 100/100 | 1 | completed | [] |
+| main-v1-evaluation-002-exact-history_delete | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-002-exact-utility_ucb | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-002-exact-reversible | 100/100 | 1 | completed | [] |
+| main-v1-evaluation-002-noisy-similarity | 100/100 | 1 | completed | [] |
+| main-v1-evaluation-002-noisy-history_delete | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-002-noisy-utility_ucb | 100/100 | 0 | completed | [] |
+| main-v1-evaluation-002-noisy-reversible | 100/100 | 0 | completed | [] |
 
 Global errors: `[]`.
 
-Cumulative requests: 1878/3000; remaining: 1122. Main first/extra/total attempts: `{'first_attempts': 1493, 'extra_attempts': 44, 'physical_attempts': 1537, 'unlinked_attempts': 0}`. States: `{'succeeded': 1493, 'ambiguous': 42, 'failed': 2}`.
+Cumulative requests: 1944/3000; remaining: 1056. Main first/extra/total attempts: `{'first_attempts': 1559, 'extra_attempts': 44, 'physical_attempts': 1603, 'unlinked_attempts': 0}`. States: `{'succeeded': 1559, 'ambiguous': 42, 'failed': 2}`.
 
-Recorded project/model daily dispatches (Pacific): `{'2026-10-29': 230, '2026-10-30': 407, '2026-10-31': 450, '2026-11-01': 450}`.
+Recorded project/model daily dispatches (Pacific): `{'2026-10-29': 230, '2026-10-30': 407, '2026-10-31': 450, '2026-11-01': 450, '2026-11-02': 66}`.
 
 Source/dependency checks, evaluation regeneration and seals, manifest identities, ordered schedule coverage, every saved prompt/selection/score/feedback/event and final state, attempt linkage, daily/minute quotas, and cumulative subcaps are checked offline. The policy receives public memory and observed feedback only. Invalid completed answers remain failures; failed/ambiguous requests remain charged.
 
@@ -45,11 +45,11 @@ Current checkpoint:
 
 ```json
 {
-  "status": "paused",
-  "reason": "daily_quota",
-  "wake_at_unix": 1793606400.0,
-  "balanced_prefix": 96,
-  "furthest_prefix": 97
+  "status": "completed",
+  "reason": null,
+  "wake_at_unix": null,
+  "balanced_prefix": 100,
+  "furthest_prefix": 100
 }
 ```
 
