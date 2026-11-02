@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "scope": "Executable phase guide consistency review only; no extension implementation or live run performed",
+  "review_date": "2026-11-03",
+  "guide_path": "docs/consistency_retrieval_execution_phases.md",
+  "guide_sha256": "26c6b68b6fb7a9193c076231517314f0b8fd45f753757444d9d284fea6f82661",
+  "scientific_authority_path": "docs/consistency_retrieval_test_plan.md",
+  "scientific_authority_sha256": "c8ff45777af64d2b83c93c92c4b9dc9b15b3c1009886637a9f479503f1f587bd",
+  "original_bounded_plan_unchanged": true,
+  "phases_checked": [
+    "8.0",
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.5",
+    "8.6"
+  ],
+  "each_phase_has_verification_deliverable_and_completion_gate": true,
+  "live_phases": [
+    "8.4",
+    "8.5"
+  ],
+  "confirmation_requires_completed_screen_and_all_scientific_gates": true,
+  "screen_failure_routes_to_closeout_with_confirmation_not_run": true,
+  "development_planned_predictions": 200,
+  "development_attempt_cap": 220,
+  "confirmation_planned_predictions": 600,
+  "confirmation_attempt_cap": 630,
+  "maximum_additional_charged_attempts": 850,
+  "canonical_charged_attempts": 1944,
+  "global_limit": 3000,
+  "worst_case_cumulative_attempts": 2794,
+  "unallocated_reserve": 206,
+  "original_frozen_source_hashes_checked": 44,
+  "original_protocol_hash_matches": true,
+  "saved_original_completion_and_reproduction_evidence_checked": true,
+  "historical_report_writers_or_experiments_rerun": false,
+  "relative_links_and_whitespace_checked": true,
+  "model_requests_added": 0,
+  "allocation_activated": false
+}
