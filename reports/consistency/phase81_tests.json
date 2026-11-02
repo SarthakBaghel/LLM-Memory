@@ -1,0 +1,281 @@
+{
+  "phase": "8.1",
+  "status": "passed",
+  "command": ".venv/bin/python -m pytest -q tests/consistency",
+  "tests": 53,
+  "passed": 53,
+  "phase80_regression_cases": 24,
+  "phase81_cases": 29,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "raw_junit_retained_privately": true,
+  "raw_junit_sha256": "1f6c3b4f0a7dfdefc8e5fcabf9bffe02fb8cec7940069d60acaff7ef779043a5",
+  "cases": [
+    {
+      "name": "test_reproduces_all_seen_banks_without_testing_a_model",
+      "class": "tests.consistency.test_diagnostic",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_hidden_mapping_labels_targets_and_feedback_do_not_change_prompts",
+      "class": "tests.consistency.test_diagnostic",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_public_diagnostic_contains_no_targets_predictions_or_regression_weights",
+      "class": "tests.consistency.test_diagnostic",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_phase81_cli_rejects_live_mode",
+      "class": "tests.consistency.test_diagnostic",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field0-another-model]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field1-low]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field2-851]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field3-4]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field4-True]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field5-1730]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field6-0]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_scientific_budget_or_activation_drift[field7-True]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_config_accepts_frozen_settings_and_rejects_unrecognized_live_switch",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_ambiguous_json[{\"x\":1,\"x\":2}]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_ambiguous_json[{\"x\":NaN}]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rejects_ambiguous_json[{\"x\":Infinity}]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_paths_cannot_escape_by_parent_absolute_or_symlink",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_stream_inventory_excludes_all_previously_seen_streams",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_stream_collision_in_private_or_extension_manifests_is_not_ignored[manifests/consistency/private/evaluation-003.sidecar.json]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_stream_collision_in_private_or_extension_manifests_is_not_ignored[runs/streams/evaluation/evaluation-003/evaluator.json]",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_readonly_snapshot_detects_same_count_attempt_tampering",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_readonly_missing_ledger_is_never_created",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_existing_original_worker_blocks_preparation",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_private_access_is_inventoried_without_reading_contents",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_preparation_never_overwrites_partial_baseline",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_write_once_inventory_is_private_and_refuses_replacement",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_network_audit_hook_refuses_socket_events",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_cli_cannot_accept_live_execution",
+      "class": "tests.consistency.test_preparation",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_detection_is_not_forced_to_a_known_corruption_count[0]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_detection_is_not_forced_to_a_known_corruption_count[1]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_detection_is_not_forced_to_a_known_corruption_count[3]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_detection_is_not_forced_to_a_known_corruption_count[5]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_bank_order_is_irrelevant_and_repeated_runs_are_deterministic",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_fit_runs_once_per_selector_and_does_not_use_global_rng",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_all_128_draws_are_kept_and_equal_scores_keep_first_draw",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_singular_bank_falls_back_without_changing_count_or_values",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_condition_cutoff_is_inclusive",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_bad_subset_computations_do_not_escape_or_enter_prompts[solve_error]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_bad_subset_computations_do_not_escape_or_enter_prompts[nonfinite_weights]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_bad_subset_computations_do_not_escape_or_enter_prompts[nonfinite_score]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_insufficient_consensus_uses_all_original_entries",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_rank_deficient_consensus_falls_back",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_bad_refit_falls_back[error-refit_failed]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_bad_refit_falls_back[nonfinite-nonfinite_refit]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_residual_cutoff_is_inclusive_and_refit_cannot_expand_mask",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_selection_uses_cosine_and_id_order_without_diversity_optimization",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_original_stored_outputs_are_rendered_even_on_fallback",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_prompt_and_audit_cannot_contain_regression_or_evaluator_outputs",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_evaluator_records_cannot_be_used_as_bank_or_query[private0]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_evaluator_records_cannot_be_used_as_bank_or_query[private1]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_evaluator_records_cannot_be_used_as_bank_or_query[private2]",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_malformed_bank_shape_is_a_contract_error_not_silent_fallback",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    },
+    {
+      "name": "test_selector_has_no_evaluator_generator_or_provider_imports",
+      "class": "tests.consistency.test_selector",
+      "outcome": "passed"
+    }
+  ]
+}

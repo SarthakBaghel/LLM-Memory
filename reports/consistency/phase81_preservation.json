@@ -1,0 +1,13 @@
+{
+  "phase": "8.1",
+  "status": "passed",
+  "offline_diagnostic_replay_passed": true,
+  "baseline_config_original_ledger_and_phase81_report_hashes_and_mtimes_unchanged": true,
+  "protected_identity_count": 10,
+  "canonical_charged_attempts": 1944,
+  "original_phase80_gate_passed_before_and_after": true,
+  "fresh_reserved_streams_generated": 0,
+  "extension_journal_created": false,
+  "historical_report_writers_rerun": false,
+  "model_requests_added": 0
+}

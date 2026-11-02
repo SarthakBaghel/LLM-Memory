@@ -1,0 +1,17 @@
+{
+  "phase": "8.1",
+  "version": "consistency-phase81-milestone-v1",
+  "scope": "Implementation milestone identities; final experiment execution freeze remains Phase 8.3",
+  "config_sha256": "a7cfdc7f3e01287546923f0967185a961b6f83af0033a4320d6e6dc7500042fd",
+  "phase80_freeze_sha256": "41ac59e30b08253a4be2ab868e2d30337d89afc12d7978831728da46f5099ad0",
+  "sha256": {
+    "umem/consistency/selector.py": "5a630e0136de0bcb61e227f3cc68c937226f1c6662adc28aa4d0a207141bf6ba",
+    "umem/consistency/diagnostic.py": "d9d99e4146904bd3a2d4fcbeb2060ecd69a24d8816929dd98b151ccb4fb3bace",
+    "scripts/consistency/phase81.py": "db9271e1bd530ce93d4c8dbba50b91fff21b446e346e47971d6054907d9b6a5d",
+    "tests/consistency/test_selector.py": "32a7e83760cab0c09f4ff47e994e4985548461c52b735eb927aefb5b2ba0ac23",
+    "tests/consistency/test_diagnostic.py": "f8a5e715a7e8ecd6d313934e00f5fa8f6aca1379cc1c142f08aff062e318c514",
+    "docs/consistency_selector.md": "959e69fd686784bbc8d9b16238f9757c59acf8f7923b620476fb36e37f68929e"
+  },
+  "diagnostic_sha256": "b55424a1c142c2739fdbcb2264387a5da7db064b688e28877159d3f434542ea9",
+  "model_requests_added": 0
+}
