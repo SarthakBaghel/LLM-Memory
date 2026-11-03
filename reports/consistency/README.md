@@ -1,6 +1,6 @@
 # Consistency retrieval extension status
 
-**Phases 8.0–8.2 are implemented and verified.** Phases 8.3–8.6 have not started. The already-seen development 100–119 were regenerated in memory for the Phase 8.1 CPU diagnostic. Phase 8.2 accounting checks use temporary synthetic journals. No fresh reserved stream, production extension journal, real extension attempt, allocation activation, or continuation has been created.
+**Phases 8.0–8.3 are implemented and verified.** The five reserved streams are sealed, and the linked production journal has zero attempts. The scientific mock replay covered both stages.
 
 - [Implemented protocol and commands](../../docs/consistency_protocol.md)
 - [Executable phase guide](../../docs/consistency_retrieval_execution_phases.md)
@@ -19,4 +19,7 @@
 - [Phase 8.2 verification](phase82_verification.json), [100 passed extension tests](phase82_tests.json), and [preservation checks](phase82_preservation.json)
 - [Phase 8.2 implementation record](phase82_implementation.md)
 
-The original phase guide remains a historical planning snapshot. These stage-specific records describe current implementation status. The next milestone is Phase 8.3; model execution starts only in Phase 8.4 after all offline prerequisites pass.
+- [Phase 8.3 implementation and verification](phase83_implementation.md)
+- [Execution guide](../../docs/consistency_execution.md)
+
+The original phase guide remains a historical planning snapshot. These stage-specific records describe current implementation status. The next milestone is the Phase 8.4 development screen.

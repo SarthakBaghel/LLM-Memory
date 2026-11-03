@@ -1,0 +1,47 @@
+{
+  "integrity_passed": true,
+  "errors": [],
+  "extension_charged_attempts": 734,
+  "original_charged_attempts": 1944,
+  "aggregate_charged_attempts": 2678,
+  "stages": {
+    "confirmation": {
+      "charged": 555,
+      "firsts": 555,
+      "extras": 0
+    },
+    "development": {
+      "charged": 179,
+      "firsts": 177,
+      "extras": 2
+    }
+  },
+  "committed_predictions": 800,
+  "saved_responses": 732,
+  "status": "ready",
+  "status_counts": {
+    "failed": 1,
+    "succeeded": 732,
+    "ambiguous": 1
+  },
+  "cache_reuses": 68,
+  "events_checked": 6004,
+  "unresolved_attempts": 0,
+  "coverage_complete": true,
+  "scientific_truth_rescore_included": true,
+  "development_committed": 200,
+  "confirmation_committed": 600,
+  "mock_calls": 734,
+  "invalid_predictions": 1,
+  "crash_points": [
+    "after_response_persist"
+  ],
+  "pause_reasons": [
+    "provider_daily_quota",
+    "pacing",
+    "timeout",
+    "daily_quota"
+  ],
+  "model_requests_added": 0,
+  "fixture": "Seen development 100\u2013104, relabeled in memory with synthetic responses"
+}

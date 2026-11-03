@@ -1,0 +1,14 @@
+{
+  "phase": "8.3",
+  "status": "passed",
+  "mock_report_sha256": "7968e3899db16d027a44d16afcd2d222e13ef7c60925644256d458d0a18aef7b",
+  "execution_sha256": "fd61deae54c0b8ff254541b1c3fe47ec09873c2777e21603b165598967fc0590",
+  "sealed_streams": 5,
+  "mock_predictions": 800,
+  "mock_attempts": 734,
+  "canonical_charged_attempts": 1944,
+  "original_frozen_sources_checked": 56,
+  "model_requests_added": 0,
+  "production_journal_attempts": 0,
+  "live_stage_started": false
+}

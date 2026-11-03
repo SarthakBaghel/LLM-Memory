@@ -1,0 +1,34 @@
+{
+  "phase": "8.3",
+  "source_seal_sha256": "c6afba9e7a01126f747705cbc5c42accbcd11c9328357589c0499d034aacaf8a",
+  "stream_files_sha256": {
+    "manifests/consistency/development-120.json": "566a51667b5f20e11dc7e0efc6a8b2dc3266c282a66ea770bc8d9a860163b9a8",
+    "runs/consistency/streams/development-120/evaluator.json": "3b28b5f2a9afd6b8234af3f1e5761f12d18fbe8107c67c678d5da0dbff4ec2f0",
+    "manifests/consistency/development-121.json": "0bb2426bed02c035615d1195daf7a402f509965c7deaf7e9f131509d5263a31b",
+    "runs/consistency/streams/development-121/evaluator.json": "4bb6db97b8a219ebd9936dc6c75f7165be143a57aaa7d90d70eb14cbde6e8cf1",
+    "manifests/consistency/evaluation-003.json": "ed862baf4d072a67b2335aa5795e31e8270b6e0ff830bf6f50a668e5984d90d5",
+    "runs/consistency/streams/evaluation-003/evaluator.json": "5d1b34492a9529eebc1cdb341d1d4ab3fc26cee775d979f418b8812f6e059f3f",
+    "manifests/consistency/evaluation-004.json": "15d0a55c8ee13cd43ae419a5debe494aada759e9154abbb161a2896ab563cf03",
+    "runs/consistency/streams/evaluation-004/evaluator.json": "37c85f906ec7ca68cead7602c841f946f0c2d626498f551a10f7dfe6f986dfc5",
+    "manifests/consistency/evaluation-005.json": "9e6c3f25cada123ebd0ba0bb188d90e284c7342da8c2c8b3f7381bbead9ca371",
+    "runs/consistency/streams/evaluation-005/evaluator.json": "c27e495bb7eb351c1a7717eb3c0d60d84e7ef6f677835a28a0bbff5cc1bb793f"
+  },
+  "stream_ids": [
+    "development-120",
+    "development-121",
+    "evaluation-003",
+    "evaluation-004",
+    "evaluation-005"
+  ],
+  "schedule_sha256": {
+    "development": "a3737ac04398271fa36da1dac7b3fd03ccda65170caf2442989a7e6bf7d56f4e",
+    "confirmation": "847b225b826cc749d60eee7ee85e0b2b42b9fe27b1ed46b8deadbd22c6b58046"
+  },
+  "allocation": {
+    "development": 220,
+    "confirmation": 630,
+    "extension": 850,
+    "global": 3000
+  },
+  "namespace": "gemini-developer-v1beta:google-genai-2.33.0:adapter-v1"
+}
