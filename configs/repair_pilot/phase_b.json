@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "thinking_level": "medium",
+  "max_output_tokens": 8192,
+  "timeout_seconds": 60,
+  "demonstrations": 3,
+  "max_demonstration_bytes": 4096,
+  "max_patch_bytes": 4096,
+  "calibration_tasks": 20,
+  "held_out_tasks": 30,
+  "first_attempts": 130,
+  "shared_extra_attempts": 20,
+  "maximum_attempts": 150,
+  "allocation_active": false
+}
