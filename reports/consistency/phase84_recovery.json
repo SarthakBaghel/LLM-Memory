@@ -1,0 +1,24 @@
+{
+  "phase": "8.4",
+  "recovery": "single recorded timestamp discrepancy",
+  "authorization": "User requested retry after the documented integrity interruption",
+  "stopped_snapshot_sha256": "61167a1791b802f21e04d78cf9b589fbe3a27d2f51c5b64f2c3251a3da2d27e0",
+  "amendment_sha256": "c96b4f9fe5e1a76f60b8e3b10b481fcee4e5c10d1868de3deff80bacbba63cc1",
+  "source_sha256": {
+    "scripts/consistency/recover_phase84.py": "6c4a45f7ff782fb98123b53fc7048db1a78f682e9f05c6a7e235221da0dc7358",
+    "umem/consistency/recovery84.py": "d053ce86dac316f6c39580ff8e7ae61469fda6a42eb0abae2ac7511abeb412fb",
+    "umem/consistency/recovery84_audit.py": "24dc8ac904f49a56765556d4b89167309ef4dc40d687e3deba0bb589e6ee724d",
+    "umem/consistency/recovery84_replay.py": "2fcf2a70d83351f6d481087de02cdfaeab12ded9114bc18a5f0ba18eafdb09d1"
+  },
+  "advancing_wall_clock_copy_test_passed": true,
+  "later_permanent_stop_test_passed": true,
+  "retained_ambiguous_attempts": 1,
+  "global_charged_before_resume": 1945,
+  "limits": {
+    "development": 220,
+    "development_extras": 20,
+    "per_episode": 3,
+    "global": 3000
+  },
+  "model_requests_added_by_preparation": 0
+}
