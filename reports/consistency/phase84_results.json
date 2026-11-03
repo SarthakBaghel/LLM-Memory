@@ -1,0 +1,102 @@
+{
+  "phase": "8.4",
+  "execution_status": "completed",
+  "scientific_gate": "failed",
+  "confirmation_authorized": false,
+  "audit": {
+    "integrity_passed": true,
+    "errors": [],
+    "extension_charged_attempts": 178,
+    "original_charged_attempts": 1944,
+    "aggregate_charged_attempts": 2122,
+    "stages": {
+      "confirmation": {
+        "charged": 0,
+        "firsts": 0,
+        "extras": 0
+      },
+      "development": {
+        "charged": 178,
+        "firsts": 177,
+        "extras": 1
+      }
+    },
+    "committed_predictions": 200,
+    "saved_responses": 177,
+    "status": "ready",
+    "status_counts": {
+      "ambiguous": 1,
+      "succeeded": 177
+    },
+    "cache_reuses": 23,
+    "events_checked": 1462,
+    "unresolved_attempts": 0,
+    "coverage_complete": false,
+    "scientific_truth_rescore_included": true,
+    "development_committed": 200,
+    "confirmation_committed": 0
+  },
+  "decision": {
+    "passed": false,
+    "checks": {
+      "complete": true,
+      "valid": true,
+      "positive_every_stream": false,
+      "mean_gain": false,
+      "paired_mae_no_worse": false,
+      "no_fallback": true
+    },
+    "valid_counts": {
+      "similarity": 100,
+      "consistency_filtered_similarity": 100
+    },
+    "effects": [
+      -0.08,
+      0.04
+    ],
+    "paired_valid_queries": 100,
+    "baseline_paired_mae": "1.5829517353520518893",
+    "candidate_paired_mae": "1.7420981585552654166"
+  },
+  "individual_metrics": {
+    "development-120-similarity": {
+      "planned": 50,
+      "valid": 50,
+      "successes": 17,
+      "individual_valid_mae": "1.815267819084376911"
+    },
+    "development-121-similarity": {
+      "planned": 50,
+      "valid": 50,
+      "successes": 20,
+      "individual_valid_mae": "1.3506356516197268676"
+    },
+    "pooled-similarity": {
+      "planned": 100,
+      "valid": 100,
+      "successes": 37,
+      "individual_valid_mae": "1.5829517353520518893"
+    },
+    "development-120-consistency_filtered_similarity": {
+      "planned": 50,
+      "valid": 50,
+      "successes": 13,
+      "individual_valid_mae": "2.3288713894913174766"
+    },
+    "development-121-consistency_filtered_similarity": {
+      "planned": 50,
+      "valid": 50,
+      "successes": 22,
+      "individual_valid_mae": "1.1553249276192133566"
+    },
+    "pooled-consistency_filtered_similarity": {
+      "planned": 100,
+      "valid": 100,
+      "successes": 35,
+      "individual_valid_mae": "1.7420981585552654166"
+    }
+  },
+  "extension_dispatches_by_pacific_day": {
+    "2026-11-03": 178
+  }
+}

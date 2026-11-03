@@ -22,4 +22,4 @@
 - [Phase 8.3 implementation and verification](phase83_implementation.md)
 - [Execution guide](../../docs/consistency_execution.md)
 
-The original phase guide remains a historical planning snapshot. These stage-specific records describe current implementation status. The [Phase 8.4 interruption](phase84_interruption.md) records the permanent integrity stop and retained charge. Confirmation remains locked.
+The original phase guide remains a historical planning snapshot. These stage-specific records describe current implementation status. The [Phase 8.4 interruption](phase84_interruption.md) records the original integrity stop. The [timestamp recovery](../../docs/phase84_timestamp_recovery.md) retained the charge and allowed the frozen screen to finish. The [Phase 8.4 results](phase84_results.md) show complete coverage and a failed advancement gate. Phase 8.5 remains locked.
