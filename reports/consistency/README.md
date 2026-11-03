@@ -1,6 +1,6 @@
 # Consistency retrieval extension status
 
-**Phases 8.0–8.3 are implemented and verified.** The five reserved streams are sealed, and the linked production journal has zero attempts. The scientific mock replay covered both stages.
+**Phases 8.0–8.3 are implemented and verified.** The five reserved streams are sealed, and the linked production journal was initialized. The scientific mock replay covered both stages.
 
 - [Implemented protocol and commands](../../docs/consistency_protocol.md)
 - [Executable phase guide](../../docs/consistency_retrieval_execution_phases.md)
@@ -22,4 +22,4 @@
 - [Phase 8.3 implementation and verification](phase83_implementation.md)
 - [Execution guide](../../docs/consistency_execution.md)
 
-The original phase guide remains a historical planning snapshot. These stage-specific records describe current implementation status. The next milestone is the Phase 8.4 development screen.
+The original phase guide remains a historical planning snapshot. These stage-specific records describe current implementation status. The [Phase 8.4 interruption](phase84_interruption.md) records the permanent integrity stop and retained charge. Confirmation remains locked.

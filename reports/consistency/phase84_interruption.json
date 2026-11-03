@@ -1,0 +1,43 @@
+{
+  "phase": "8.4",
+  "status": "interrupted",
+  "stop_reason": "integrity_failure",
+  "development_decision": null,
+  "planned_development_predictions": 200,
+  "confirmation_authorized": false,
+  "claim_timestamp_difference_microseconds": 190.02,
+  "first_attempt_category": "network",
+  "resume_dispatches": 0,
+  "audit": {
+    "integrity_passed": false,
+    "errors": [
+      "actual_claim_time"
+    ],
+    "extension_charged_attempts": 1,
+    "original_charged_attempts": 1944,
+    "aggregate_charged_attempts": 1945,
+    "stages": {
+      "confirmation": {
+        "charged": 0,
+        "firsts": 0,
+        "extras": 0
+      },
+      "development": {
+        "charged": 1,
+        "firsts": 1,
+        "extras": 0
+      }
+    },
+    "committed_predictions": 0,
+    "saved_responses": 0,
+    "status": "stopped",
+    "status_counts": {
+      "ambiguous": 1
+    },
+    "cache_reuses": 0,
+    "events_checked": 8,
+    "unresolved_attempts": 0,
+    "coverage_complete": false,
+    "scientific_truth_rescore_included": false
+  }
+}
