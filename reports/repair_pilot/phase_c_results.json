@@ -1,0 +1,322 @@
+{
+  "phase": "C",
+  "status": "completed",
+  "calibration_pairs": [
+    {
+      "task": "count_interval-02",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-03",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-04",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-05",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-06",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-07",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-08",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-09",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-10",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "count_interval-11",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-02",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-03",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-04",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-05",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-06",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-07",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-08",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-09",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-10",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    },
+    {
+      "task": "first_multiple-11",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 8,
+        "total": 8
+      },
+      "delta": 0.0
+    }
+  ],
+  "charged_attempts": 40,
+  "shared_extras_used": 0,
+  "aggregate_charges": 2162,
+  "selector": {
+    "features": [
+      "relevance_delta",
+      "description_similarity_delta",
+      "buggy_code_similarity_delta",
+      "incoming_relevance",
+      "position"
+    ],
+    "mean": [
+      -0.1349399636600521,
+      -0.3131360800516522,
+      -0.08481214845277545,
+      0.675701924030321,
+      0.625
+    ],
+    "scale": [
+      0.07042405828471629,
+      0.09600491958394378,
+      0.07735292470456252,
+      0.03257835932274912,
+      0.3832427429188973
+    ],
+    "weights": [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "intercept": 0.0,
+    "ridge_penalty": 1,
+    "decision": "Take the eligible swap with largest strictly positive predicted delta"
+  }
+}
