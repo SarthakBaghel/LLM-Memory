@@ -1,0 +1,581 @@
+{
+  "calibration_cap": 60,
+  "first_attempts": 40,
+  "global_cap": 3000,
+  "namespace": "gemini-developer-v1beta:google-genai-2.33.0:adapter-v1",
+  "pairs": [
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.035820576949689875,
+        -0.2108450217080188,
+        0.016442170235004272,
+        0.7027283689263065,
+        1.0
+      ],
+      "prompt_bytes": [
+        1007,
+        1004
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "sum_threshold-03"
+      ],
+      "slot": 2,
+      "task": "count_interval-02"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.035820576949689875,
+        -0.2108450217080188,
+        0.016442170235004272,
+        0.7027283689263065,
+        1.0
+      ],
+      "prompt_bytes": [
+        1007,
+        1004
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "sum_threshold-03"
+      ],
+      "slot": 2,
+      "task": "count_interval-03"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.035820576949689875,
+        -0.2108450217080188,
+        0.016442170235004272,
+        0.7027283689263065,
+        1.0
+      ],
+      "prompt_bytes": [
+        1007,
+        1004
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "sum_threshold-04"
+      ],
+      "slot": 2,
+      "task": "count_interval-04"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.1227086587403956,
+        -0.22906560818215638,
+        -0.037541184781530235,
+        0.6158402871356008,
+        1.0
+      ],
+      "prompt_bytes": [
+        1007,
+        1007
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "upper_clip-02"
+      ],
+      "slot": 2,
+      "task": "count_interval-05"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.035820576949689875,
+        -0.2108450217080188,
+        0.016442170235004272,
+        0.7027283689263065,
+        1.0
+      ],
+      "prompt_bytes": [
+        1007,
+        1004
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "sum_threshold-04"
+      ],
+      "slot": 2,
+      "task": "count_interval-06"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.13552625672046914,
+        -0.22081080437270426,
+        -0.13374568206152337,
+        0.6030226891555273,
+        0.5
+      ],
+      "prompt_bytes": [
+        1007,
+        1060
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "last_match-04",
+        "count_nonmultiples-04"
+      ],
+      "slot": 1,
+      "task": "count_interval-07"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.1227086587403956,
+        -0.22906560818215638,
+        -0.037541184781530235,
+        0.6158402871356008,
+        1.0
+      ],
+      "prompt_bytes": [
+        1007,
+        1007
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "upper_clip-04"
+      ],
+      "slot": 2,
+      "task": "count_interval-08"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.1227086587403956,
+        -0.22906560818215638,
+        -0.037541184781530235,
+        0.6158402871356008,
+        1.0
+      ],
+      "prompt_bytes": [
+        1007,
+        1007
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "upper_clip-02"
+      ],
+      "slot": 2,
+      "task": "count_interval-09"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.035820576949689875,
+        -0.2108450217080188,
+        0.016442170235004272,
+        0.7027283689263065,
+        0.5
+      ],
+      "prompt_bytes": [
+        1011,
+        1008
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "sum_threshold-02",
+        "count_nonmultiples-04"
+      ],
+      "slot": 1,
+      "task": "count_interval-10"
+    },
+    {
+      "baseline_ids": [
+        "count_nonmultiples-02",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "family": "count_interval",
+      "features": [
+        -0.035820576949689875,
+        -0.2108450217080188,
+        0.016442170235004272,
+        0.7027283689263065,
+        0.0
+      ],
+      "prompt_bytes": [
+        1011,
+        1008
+      ],
+      "replacement_ids": [
+        "sum_threshold-04",
+        "count_nonmultiples-03",
+        "count_nonmultiples-04"
+      ],
+      "slot": 0,
+      "task": "count_interval-11"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        0.5
+      ],
+      "prompt_bytes": [
+        1195,
+        1142
+      ],
+      "replacement_ids": [
+        "last_match-02",
+        "count_nonmultiples-03",
+        "last_match-04"
+      ],
+      "slot": 1,
+      "task": "first_multiple-02"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        0.5
+      ],
+      "prompt_bytes": [
+        1195,
+        1142
+      ],
+      "replacement_ids": [
+        "last_match-02",
+        "count_nonmultiples-02",
+        "last_match-04"
+      ],
+      "slot": 1,
+      "task": "first_multiple-03"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        0.0
+      ],
+      "prompt_bytes": [
+        1195,
+        1142
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-04",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "slot": 0,
+      "task": "first_multiple-04"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        0.5
+      ],
+      "prompt_bytes": [
+        1195,
+        1142
+      ],
+      "replacement_ids": [
+        "last_match-02",
+        "count_nonmultiples-03",
+        "last_match-04"
+      ],
+      "slot": 1,
+      "task": "first_multiple-05"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        0.5
+      ],
+      "prompt_bytes": [
+        1195,
+        1142
+      ],
+      "replacement_ids": [
+        "last_match-02",
+        "count_nonmultiples-04",
+        "last_match-04"
+      ],
+      "slot": 1,
+      "task": "first_multiple-06"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        1.0
+      ],
+      "prompt_bytes": [
+        1195,
+        1142
+      ],
+      "replacement_ids": [
+        "last_match-02",
+        "last_match-03",
+        "count_nonmultiples-04"
+      ],
+      "slot": 2,
+      "task": "first_multiple-07"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        0.0
+      ],
+      "prompt_bytes": [
+        1195,
+        1142
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "slot": 0,
+      "task": "first_multiple-08"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        0.5
+      ],
+      "prompt_bytes": [
+        1195,
+        1142
+      ],
+      "replacement_ids": [
+        "last_match-02",
+        "count_nonmultiples-03",
+        "last_match-04"
+      ],
+      "slot": 1,
+      "task": "first_multiple-09"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        0.0
+      ],
+      "prompt_bytes": [
+        1197,
+        1144
+      ],
+      "replacement_ids": [
+        "count_nonmultiples-03",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "slot": 0,
+      "task": "first_multiple-10"
+    },
+    {
+      "baseline_ids": [
+        "last_match-02",
+        "last_match-03",
+        "last_match-04"
+      ],
+      "family": "first_multiple",
+      "features": [
+        -0.19802235785612465,
+        -0.4089643841865756,
+        -0.15485267540594205,
+        0.6847124716486248,
+        1.0
+      ],
+      "prompt_bytes": [
+        1197,
+        1144
+      ],
+      "replacement_ids": [
+        "last_match-02",
+        "last_match-03",
+        "count_nonmultiples-03"
+      ],
+      "slot": 2,
+      "task": "first_multiple-11"
+    }
+  ],
+  "phase": "C",
+  "pilot_cap": 150,
+  "prior_charges": 2122,
+  "prior_journal_sha256": "1093a9946368dac3d4ee8127da8205d4b3c594aa2965008be4a652471c5c6574",
+  "request_keys": [
+    "8aabc94e3dae954b1c450be506cfd92cfea1ce4d9b55effc4b612d93006b339b",
+    "3efd70462aea5987b2766b3a5e8bd8b93a8db3faf50fe0e24672901c90163885",
+    "2c8a626ab29fbec2a01e88e35863a673b39d87393d0847893b1b31f0d9bc7194",
+    "0b217d24b8df21529d73ae08e79627d43847378e0674b61cc9e0038cb6ad759b",
+    "90f12e926c1cb65910c0ce7447fb093f84c656d927d313b8dd15b71155d6329f",
+    "24d04cffaa6e8c870f1388efc31cf097c92d6d5d10edfa258c41e1223f3f5e13",
+    "7d7ef3fe88f4a30b7719856c12523d656d27e566c21b5177fa7a0c6c80afbf8d",
+    "f2f6b7dce9f2b80367498db43b28e81ae30ecc78217880795e0b6ed0f2b85583",
+    "0d81826b7fabf317bca59d484a307abeb2fdd80dbdd7ec07614e15a27bfd838c",
+    "85cb32e34fcc207c723f5c156135ec324997aa4d707b3e44a2ba35a8642c7569",
+    "24ce6fb740787a9829f0aa479da50734bdd90d0e700cc1d422769764a95ea506",
+    "9e40d6f0c9d79d20f59b86108a96e88ef5fc312abb0475bd219b4fb6b795ada6",
+    "38d7906b3282904a2c9a7676d7133b04a981405e44c062f0af71eabf56fda19a",
+    "25170a1b6d82b453926a344bcca8a7c6acf9167e10ae8ba5a0c531994a97300f",
+    "d285cb7b44b983a3c7d2ad427372e16ba56b0e3866b66a6f363ae6f2d5979888",
+    "f04d7778e864a1246ebab7f91539fcc0b477aa9eb827dde20cb11980eae38afa",
+    "8a88ea23ae043f4805930a17f7b62fc5a8bbd10f04a5836db7cfef5a011852b7",
+    "d64677779603b07009aa497f58b8dec36acb05a91c16b1f22c852ed9e4ec8602",
+    "14fef78a3a7975a695c6325de96581ca166ce295d1d1d06ca962a061393f5cc0",
+    "da4a1a1cf05922cd5d849d0dc3bf192400c88a6974f89c33fe0f526433247eb2",
+    "dc78575081644938eba86563ef16adff1487dd7e6bcc7162360b11344d05f3a6",
+    "c191919156597f7aceece129cc8f0ac3ba9b05a82fc2fc90701ae2593edcc4c1",
+    "f6ece20718a4265f8417acd57dee1f6e55bf6ce195350a7debf438938d5d63ce",
+    "248f5d972c28c540e83754f7bc734e4a1b99985030ecce39342a2a0511bd0fea",
+    "a0d43404e82d6050f0fb81579597214c49f464229c2640c7aea65ee2f9371d69",
+    "db9ea5ff726aad78c4240b469f13c26395d96cb8b77eb97daba4297a2db43657",
+    "a4c99de3ac80c98014fbf4d63929bd9d8c8574175c00a9e72a951e33a6631aa1",
+    "8cac7f0f861f0b322d909d705287bba9841a6d6684cc31c92745881b7b37c812",
+    "61a325eb0a26d0395d717066e503e6066df2d99294905c0cb73be0e32374dd4c",
+    "3d4adff98a87045846e7ad3ba0db2b1e05723402ed050c7aeb5ef88be6c16d5a",
+    "03b531445f0626268bcaeeec860658015e61dd7698584d025cae86e8caa700d2",
+    "51d44cab196e852a6209bc7f7b9095fc1dec98958d9aad7bd61dcda550f0aca0",
+    "77f357c80e56834753a4a41f304abddbb8aba31e5b97a951fcfcbc82e687ff68",
+    "ac8f8fd0b6d611152d15cc6dcac62a65853869ee9ffbea872b1f8ff0908eb85e",
+    "e18b6af7c046912695b21a456b35bb0fa1e1e96b52fecb1bdb4f842d6c5d507e",
+    "7d030088f46c5fe2869cdf853789855d4a4d01117293105fb798409bc80855d0",
+    "fdf14f26ac74fb0c395821de74c125b3b8d89ddcda9a33201204ad27793888a8",
+    "ca1203299180bca3063d7af6707d922e0a38e2d012112cee331bd933ba8f54a9",
+    "ff13f8de55741b0a438c69d4465e98168be1f5e255fe7775a99dd47b50d0eedf",
+    "cf4cc959d343c0bfb63c414cea43f344265745ef5b893c9d0f26d60dd135429e"
+  ],
+  "shared_pilot_extras": 20,
+  "source_sha256": {
+    "configs/repair_pilot/phase_b.json": "919b865a41eae49f629311cb5cb8fdcbaf2ec39696b444d8a3ac93506c1fe0ba",
+    "reports/repair_pilot/phase_b_verification.json": "770155387416629c9685c8ec41c9c55184e321806dc8778a9985502d422a8ffd",
+    "scripts/repair_pilot/phase_c.py": "00b0af5cb6979ff40c02b9e7786319bf17f616c2ad0c84a1d8d4c574dae790a1",
+    "umem/repair_pilot/calibration.py": "b043706c8f129fb2e67004dc0bb0b520886f8e4d12f2bbeb60303333533ca988"
+  }
+}
