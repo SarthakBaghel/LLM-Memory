@@ -1,0 +1,197 @@
+{
+  "status": "completed",
+  "development_gate_passed": false,
+  "valid_patches": {
+    "baseline": 12,
+    "swap": 12
+  },
+  "baseline_solved": 12,
+  "swap_solved": 12,
+  "changed_pairs": 0,
+  "changed_families": [],
+  "pairs": [
+    {
+      "task": "deferred_credit-03",
+      "family": "deferred_credit",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "deferred_credit-04",
+      "family": "deferred_credit",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "deferred_credit-05",
+      "family": "deferred_credit",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "deferred_credit-06",
+      "family": "deferred_credit",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "bounded_pair-02",
+      "family": "bounded_pair",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "bounded_pair-03",
+      "family": "bounded_pair",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "bounded_pair-04",
+      "family": "bounded_pair",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "bounded_pair-05",
+      "family": "bounded_pair",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "window_with_descent-02",
+      "family": "window_with_descent",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "window_with_descent-03",
+      "family": "window_with_descent",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "window_with_descent-04",
+      "family": "window_with_descent",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    },
+    {
+      "task": "window_with_descent-05",
+      "family": "window_with_descent",
+      "baseline": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "swap": {
+        "valid_patch": true,
+        "passed": 12,
+        "total": 12
+      },
+      "test_delta": 0
+    }
+  ],
+  "charged_attempts": 24,
+  "extras_used": 0,
+  "aggregate_charges": 2186
+}
