@@ -1,0 +1,371 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[conference,letterpaper]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Reversible Memory Suppression under Noisy Feedback in LLM Regression Tasks},
+  pdfsubject={U-Mem experimental study},
+  pdfkeywords={memory retrieval, noisy feedback, in-context learning}
+}
+
+\graphicspath{{figures/}}
+\newcommand{\pp}{\,\text{pp}}
+\newcommand{\success}{\mathbf{1}}
+\hyphenation{Gem-ini re-con-sid-er-a-tion}
+
+\title{Reversible Memory Suppression under Noisy Feedback in LLM Regression Tasks}
+
+% Replace this author block once author names and affiliations are confirmed.
+\author{\IEEEauthorblockN{Anonymous Authors}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Memory retrieval systems can use task outcomes to update the estimated utility of every example in a prompt. When a prompt contains several examples, the shared outcome can penalize correct memories, especially when feedback is imperfect. We study a reversible controller that temporarily excludes low-utility memories and periodically gives them a chance to return. Four retrieval policies were evaluated across three paired streams of sequential linear prediction tasks under exact feedback and under a condition with 20 of 100 feedback bits flipped per stream. Gemini 3.5 Flash-Lite completed 2,400 predictions from six-example contexts drawn from fixed banks with five corrupted entries out of 24. In the prespecified noisy-feedback comparison, reversible suppression achieved 37.33\% true success against 42.33\% for utility with upper confidence bound exploration. All three stream differences favored the exploration baseline. The reversible controller suppressed 27 of 57 correct memory entries under noisy feedback and restored eligibility in two of 31 suppression episodes before the streams ended. In a separate development study, structural filtering removed all 126 corrupted demonstration slots. Success rose from 41\% to 100\% for a least-squares reader, while Gemini success changed from 37\% to 35\%. These results distinguish memory correctness, eligibility recovery, and a reader's ability to use the selected examples. The conclusions apply to the tested reader and three-stream design.
+\end{abstract}
+
+\begin{IEEEkeywords}
+large language models, memory retrieval, noisy feedback, in-context learning, credit assignment, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+When a language model receives six worked examples and predicts the wrong answer, the task outcome alone gives little information about which example contributed to the error. A retrieval controller can still attach that outcome to all six entries and use it to change eligibility. The resulting memory state depends on which examples were retrieved, how the reader used them, and whether feedback accurately reflected the result. Once an entry is excluded, additional evidence about its utility becomes harder to obtain.
+
+Experience-following studies observe that retrieved cases can influence later decisions even when the cases contain errors or are a poor fit for the query \cite{xiong2026memory}. Utility and exploration offer a way to adapt retrieval with repeated use \cite{zhang2026retroagent}. We ask whether a policy that can suppress and restore memories improves sequential prediction relative to a utility-based exploration policy when both receive the same type of potentially noisy, shared credit. Reconsideration uses an existing prompt slot, so it can run at a fixed demonstration budget.
+
+The comparison uses a RegAgent-inspired environment with known linear targets. It isolates eligibility changes by keeping the memory bank and model weights fixed. Paired streams share queries and exogenous perturbations across policies. We also ask, in a separate development study, whether mechanically removing corrupted examples improves the information recoverable by a solver and the performance of the language model that reads the prompt.
+
+The study completed the frozen paired comparison of four policies and measured exclusion and restoration under exact and noisy feedback. A separately gated development study quantified the difference between numerical recoverability and model success on the same demonstration sets. The released replay inputs and scripts reproduce the analysis offline.
+
+\section{Related Work}
+\textbf{Agent memory maintenance.}
+Xiong \emph{et al.} study experience following, error propagation, and history-based deletion, including a six-dimensional regression task \cite{xiong2026memory}. We use smaller fixed banks and shorter streams, inject discrete label perturbations, and manipulate the binary feedback mask separately. The history comparator uses a three-exposure minimum and a six-entry floor. The original RegAgent study describes a five-exposure minimum and a larger starting bank.
+
+\textbf{Memory utility and credit.}
+RetroAgent's SimUtil-UCB combines relevance, historical utility, and exploration inside a reinforcement learning system \cite{zhang2026retroagent}. Our retrieval baseline uses smoothed counts and a fixed candidate pool. Memory Worth formalizes the association between an entry's selection and success under specified conditions \cite{simsek2026forget}. EvoGraph-Mem uses evidence to govern editable graph memories \cite{qian2026evograph}. MeClear uses leave-one-out screening and sampled cooperative attribution to address interactions between memories \cite{yang2026meclear}. Shared credit in our experiment is an association within a selected context. It estimates neither an individual removal effect nor a cooperative attribution.
+
+\textbf{Recoverability from demonstrations.}
+Controlled work on in-context learning uses linear functions and least squares to compare predictions with accessible task structure \cite{garg2022context}. Our follow-up uses subset fitting in the tradition of robust model estimation \cite{fischler1981ransac,rousseeuw1984lms}. The filter scores candidate fits by median absolute residual. A separate solver, applied to the six examples that each reader sees, measures numerical recoverability.
+
+\section{Task and Feedback}
+\label{sec:task}
+
+\subsection{Stream construction}
+Each stream has a hidden vector $w\in\mathbb{R}^{6}$ with independent coordinates sampled uniformly from $[-2,2)$. For each input, draw a center $\mu$ uniformly from $\{-0.5,0,0.5\}$, then sample $x\mid\mu\sim\mathcal{N}(\mu\mathbf{1},I_6)$. Round every coordinate to three decimals before computing any target. Duplicate displayed inputs are rejected across the bank and query sequence. The target is
+\begin{equation}
+    y(x)=w^\top x .
+    \label{eq:target}
+\end{equation}
+There is no intercept or additive noise in query targets. The initial bank contains 24 input-output pairs. For a uniformly sampled subset of five entries, the generator independently adds $+3$ or $-3$ to their stored outputs. The remaining 19 entries agree with \eqref{eq:target}. The model and retrieval code see stored inputs and outputs. Hidden weights, clean labels, corruption identities, and flip masks are reserved for scoring and auditing.
+
+\subsection{Prediction and scoring}
+A policy selects six entries and the renderer presents them in decreasing cosine similarity, breaking ties by entry ID. Stored outputs are printed with up to 17 significant digits. The prompt describes a fixed linear rule, warns that some example outputs may be inaccurate, and requests one finite number. The reader is \texttt{gemini-3.5-flash-lite} at temperature zero, with medium thinking, a generation cap of 8,192 tokens including thinking, and a 60-second request timeout.
+
+Let $a_t$ be the parsed answer for query $t$. When the response is valid, the true success bit is $z_t=\success\{|a_t-y_t|\leq1\}$. The parser accepts a single finite decimal or scientific-notation number and the scorer evaluates the inclusive threshold using decimal arithmetic. A completed invalid answer yields $z_t=0$ and receives no automatic regeneration. The feedback delivered to the policy is
+\begin{equation}
+    b_t=z_t\oplus f_t ,
+    \label{eq:feedback}
+\end{equation}
+where $f_t=0$ at every exact-feedback step. In the noisy condition, $f_t=1$ at 20 positions chosen without replacement from the 100 queries. The flip mask is shared across policies within a stream. All selected entries receive $b_t$ once, including probationary entries. A true success remains a success for evaluation even if it produces a negative update. Fig.~\ref{fig:loop} shows the feedback boundary.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{prediction-loop.pdf}
+    \caption{A task evaluation yields a shared policy update. The query target is used by the evaluator. The retrieval policy receives only the exact or flipped bit.}
+    \label{fig:loop}
+\end{figure}
+
+\section{Retrieval Policies}
+\label{sec:policies}
+
+Let $S_{it}=(1+\cos(x_i,x_t))/2$, with $S_{it}=0.5$ when either vector is zero. For memory $i$, let $s_i$ and $f_i^{\mathrm{mem}}$ be the success and failure counts in its current evidence period and $n_i=s_i+f_i^{\mathrm{mem}}$. A $\operatorname{Beta}(1,1)$ prior gives
+\begin{align}
+    \widehat p_i &= \frac{1+s_i}{2+n_i}, \\
+    Q_{it} &= S_{it}+0.2(2\widehat p_i-1).
+    \label{eq:utility}
+\end{align}
+We rank at most 24 active candidates. Score ties use cosine similarity and then entry ID. Table~\ref{tab:policies} summarizes the policies.
+
+\begin{table}[!t]
+\caption{Selection and Eligibility Rules}
+\label{tab:policies}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Policy & Rule \\
+\midrule
+Similarity & Rank by $S_{it}$ and retain all entries. \\
+History deletion & Rank by $S_{it}$. Permanently exclude eligible entries below the empirical success threshold. \\
+Utility-UCB & Rank by \eqref{eq:ucb} and retain all entries. \\
+Reversible & Rank active entries by $Q_{it}$. Suppress after repeated failures and periodically reconsider eligible entries. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Similarity and history deletion}
+Similarity ranks by $S_{it}$ regardless of feedback. History deletion uses the same score and excludes an ordinarily selected entry when $n_i\geq3$ and $s_i/n_i<0.5$. Both history deletion and reversible suppression keep at least six entries active. If multiple entries qualify for exclusion, process them in increasing empirical success fraction, then decreasing exposure, then ID. An exclusion changes eligibility in that run without modifying the underlying bank.
+
+\subsection{Utility with exploration}
+Let $N=\sum_i n_i$ be the number of completed memory exposures for the UCB policy. Its score is
+\begin{equation}
+    Q_{it}+0.2\sqrt{\frac{\log(1+N)}{\max(n_i,1)}}.
+    \label{eq:ucb}
+\end{equation}
+All entries remain eligible. The utility correction is bounded by $0.2$ in magnitude. Exploration is zero at initialization and tends to favor less-exposed entries as $N$ grows.
+
+\subsection{Reversible eligibility}
+The reversible policy uses \eqref{eq:utility} for ordinary ranking. It checks three transitions.
+
+\textit{Suppression.}
+After an ordinary exposure, an entry qualifies when $n_i\geq4$ and $\Pr(p_i<0.5\mid s_i,f_i^{\mathrm{mem}})\geq0.95$ under the Beta posterior. Four failures and zero successes give posterior probability $31/32$ and qualify if the floor allows exclusion.
+
+\textit{Reconsideration.}
+Every fifth step, a suppressed entry among the original bank's 12 nearest neighbors can replace the lowest-ranked ordinary selection. Preference goes to the entry with the fewest probation exposures since it was suppressed, with a seeded, deterministic tie break. The selected set is then reordered by similarity for presentation. This consumes one ordinary example slot.
+
+\textit{Restoration.}
+Given probation successes $s'_i$ and failures $f'_i$, a fresh $\operatorname{Beta}(1+s'_i,1+f'_i)$ posterior is tested. Restoration requires at least two probation observations and $\Pr(p'_i>0.5)\geq0.8$. Two successes yield $7/8$. The controller archives old evidence and resets active counters on restoration. Subsequent exposures can suppress the same entry again.
+
+These posterior probabilities are decision heuristics. The selected entries share outcomes and face different query mixes. A high posterior probability can reflect persistent reader errors or difficult queries, even with exact feedback. The primary comparison evaluates two complete policies, so it also changes the exploration rule.
+
+\section{Experimental Design}
+\label{sec:design}
+
+\subsection{Development and protocol freeze}
+The first live feasibility check found essentially identical mean absolute error (MAE) with no examples and with clean examples (both approximately 3.595 on six queries). A separate recovery on three new queries with medium thinking found MAE 1.426 without memory, 0.557 with clean memory, and 0.984 with corrupted memory. The stream and inference settings changed together. A second candidate reader failed to return a usable result during feasibility.
+
+The subsequent development pilot ran four policies for 50 queries on each of two noisy streams. Similarity, history deletion, utility-UCB, and reversible retrieval solved 35, 25, 33, and 34 of 100 queries, respectively. All 400 outputs parsed. The reversible controller showed three suppressions, five reconsiderations, and zero restorations. On a small six-query memory control, MAE was 1.286 with no examples, 0.944 with clean examples, and 1.200 with corrupted examples. Both prespecified MAE margins of 0.25 were met. Coverage, exposure, transition, and relative-performance thresholds also passed. The pilot met the criteria for the main comparison, which retained these parameters.
+
+\subsection{Main comparison and estimands}
+The freeze specified four policies, two feedback conditions, and three new matched streams (evaluation-000--002). Each run starts with fresh policy state and proceeds through 100 queries. Within a stream, all eight runs share the hidden map, bank, and queries. The noisy runs share the flip positions. A rotating schedule advances each run one step before proceeding to the next query index.
+
+For policy $p$, stream $j$, and feedback condition $c$, define true task success rate $R_{pjc}=\frac{1}{100}\sum_{t=1}^{100}z_{pjct}$. The paired effect is
+\begin{equation}
+    D_{jc}=100\bigl(R_{\mathrm{rev},jc}-R_{\mathrm{ucb},jc}\bigr).
+    \label{eq:effect}
+\end{equation}
+The primary outcome is the mean of $D_{j,\mathrm{noisy}}$ over the three streams, expressed in percentage points. Secondary contrasts use exact feedback and the within-stream interaction $D_{j,\mathrm{noisy}}-D_{j,\mathrm{exact}}$. The scientific protocol was frozen before main inference. The detailed analysis definitions were recorded after collection and before computing the main results. The bootstrap uses the 2.5th and 97.5th percentiles of 10,000 resamples of the three paired streams with replacement, seed 777. With three streams, the intervals are exploratory. Chronological tasks carry adaptive state and identical prompt requests sometimes share responses. The independent replication unit is the stream.
+
+All planned predictions enter the success denominator. Error summaries pool valid outputs only and report the valid count. A demonstration slot is corrupted if its bank entry received a label perturbation. For suppression measurements, each memory and evidence period contributes a separate episode. A relevant opportunity occurs when that entry is in the original 12 nearest neighbors of a later query, independently of eligibility. We count opportunities through restoration, including the restoring step. Episodes that have yet to restore at query 100 are right-censored, including any with zero observed opportunities.
+
+\begin{table*}[!t]
+\caption{Main Comparison Across Three Streams}
+\label{tab:main}
+\centering
+\small
+\begin{tabular}{@{}llrrrcrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{True successes per 100} & & & & & & \\
+\cmidrule(lr){3-5}
+Feedback & Policy & 000 & 001 & 002 & Successes/300 & Success & Valid & MAE & Median error & Corrupted/1,800 \\
+\midrule
+Noisy & Similarity       & 46 & 43 & 45 & 134/300 & 44.67\% & 299 & 1.5706 & 1.1433 & 355 \\
+      & History deletion & 29 & 41 & 23 &  93/300 & 31.00\% & 300 & 2.2827 & 1.8212 & 494 \\
+      & Utility-UCB      & 43 & 43 & 41 & 127/300 & 42.33\% & 300 & 1.5594 & 1.2171 & 360 \\
+      & Reversible       & 37 & 41 & 34 & 112/300 & 37.33\% & 300 & 1.7679 & 1.4623 & 410 \\
+\midrule
+Exact & Similarity       & 46 & 43 & 45 & 134/300 & 44.67\% & 299 & 1.5706 & 1.1433 & 355 \\
+      & History deletion & 15 & 32 & 22 &  69/300 & 23.00\% & 300 & 2.5111 & 2.0161 & 483 \\
+      & Utility-UCB      & 45 & 47 & 40 & 132/300 & 44.00\% & 300 & 1.4741 & 1.1497 & 379 \\
+      & Reversible       & 31 & 38 & 37 & 106/300 & 35.33\% & 298 & 1.8953 & 1.5084 & 350 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Main Results}
+\label{sec:results}
+
+\subsection{Task performance}
+All 24 runs reached 100 committed predictions. Reversible retrieval solved 112 of 300 noisy-feedback tasks and utility-UCB solved 127, a difference of $-5.00\pp$. The three paired differences were $-6$, $-2$, and $-7\pp$, with an exploratory interval of $[-7,-2]\pp$. Under exact feedback, the differences were $-14$, $-9$, and $-3\pp$, giving mean $-8.67\pp$ and interval $[-14,-3]\pp$. The interaction averaged $+3.67\pp$ with interval $[-4,8]\pp$ and varied in direction across streams. Fig.~\ref{fig:paired} shows the underlying paired observations. Three streams give only 27 possible ordered resamples of size three. The negative interval endpoints provide weak evidence about uncertainty beyond these streams.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{paired-effects.pdf}
+    \caption{Paired differences in true success. Open circles show the three stream effects, diamonds show their means, and whiskers show exploratory 95\% bootstrap intervals. The interaction is noisy minus exact within stream.}
+    \label{fig:paired}
+\end{figure}
+
+Similarity achieved the highest observed success in each condition (Table~\ref{tab:main}). Its selections ignore the feedback bit, and exact request reuse gives identical answers across exact and noisy runs. Utility-UCB gave the lowest pooled valid-output MAE in both settings. Threshold accuracy and absolute error rank methods differently because reducing an error matters to MAE even when the answer stays outside tolerance. Fig.~\ref{fig:trajectories} reports descriptive cumulative performance.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{success-trajectories.pdf}
+    \caption{Mean cumulative true success over the three streams, shown from query 10. Each run's denominator is its completed query count.}
+    \label{fig:trajectories}
+\end{figure*}
+
+A descriptive query-level breakdown in the noisy condition gives 79 joint successes for reversible and UCB, 33 reversible-only successes, 48 UCB-only successes, and 140 joint misses. Raw observed positive feedback was 128 for reversible and 133 for UCB. The corresponding true counts were 112 and 127. Using observed feedback as the endpoint would obscure part of the performance difference.
+
+\subsection{Suppression, deletion, and recovery}
+\begin{table}[!t]
+\caption{Memory State and Recovery Counts}
+\label{tab:memory}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+Measure & Noisy & Exact \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Reversible suppression}} \\
+Correct entries ever suppressed & 27/57 & 35/57 \\
+Corrupted entries ever suppressed & 4/15 & 9/15 \\
+Correct opportunities spent suppressed & 24.13\% & 32.17\% \\
+Suppression episodes & 31 & 45 \\
+Probation slots used & 47/60 & 51/60 \\
+Restored episodes & 2 & 2 \\
+Right-censored episodes & 29 & 43 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{History deletion}} \\
+Correct entries permanently excluded & 44/57 & 44/57 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Under noisy feedback, reversible retrieval suppressed 47.37\% of correct entries and 26.67\% of corrupted entries (Table~\ref{tab:memory}). The reported opportunity fraction is computed per bank over relevant correct-entry opportunities and then averaged across streams. The 98 used probation slots across both conditions produced four restorations in 76 total episodes. All four restored entries had correct stored outputs. These took 7, 8, 11, and 18 relevant opportunities. One exact-feedback entry was suppressed again after restoration. Fig.~\ref{fig:restoration} shows all endpoints, including the 72 censored cases.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{restoration-opportunities.pdf}
+    \caption{Relevant opportunities from suppression to restoration or stream end. Each horizontal line represents one episode. The four circles mark observed restorations. Triangle endpoints mark right-censoring, including the episode with zero opportunities.}
+    \label{fig:restoration}
+\end{figure*}
+
+The event log records concrete instances of misleading credit. In noisy stream 001 at query 21, a true success with absolute error 0.6561 was flipped to negative feedback, and the controller suppressed a correct entry. Three correct-entry suppressions occurred immediately after a flipped true success across the noisy runs. In noisy stream 000, a correct entry was suppressed after query 23, tried again on queries 30 and 55, and restored after two observed successes. These traces demonstrate the update and recovery rules in operation. An effect on later task success would require matched contexts with and without the entry.
+
+History deletion permanently excluded 18 entries in each run. Every run reached the six-entry floor by query 18, after which each remaining entry appeared on every task. The resulting loss of retrieval choice is consistent with low performance in this design. Its causal contribution is unresolved because the floor and threshold were held fixed. Reversible retrieval selected 50 more corrupted slots than UCB under noisy feedback. Under exact feedback it selected 29 fewer corrupted slots while solving 26 fewer tasks. Exposure to corrupted labels and prediction success capture different aspects of context quality.
+
+\section{Development Study on Cleaner Contexts}
+\label{sec:filter}
+
+\subsection{Consistency filter}
+The follow-up tests whether a solver and the language model benefit from cleaner demonstrations under the known task structure. A fixed filter fits the 24 public input-output pairs once per bank. In ascending entry ID order, it forms the matrix $X$ and stored output vector $\widetilde y$, then draws 128 six-row subsets using PCG64 seed 1729. Each draw uses six distinct rows. Fits with condition number above $10^8$ or nonfinite values are rejected. For usable fits $\widehat w_j$, choose the first minimizer of
+\begin{equation}
+   \underset{1\le i\le 24}{\operatorname{median}}
+   \left|x_i^\top \widehat w_j-\widetilde y_i\right|.
+   \label{eq:residual}
+\end{equation}
+Retain entries with residual at most $10^{-7}\max(1,\max_i|\widetilde y_i|)$. Eligibility requires at least six retained rows, rank six, and a finite least-squares refit. The refit does not expand the mask or change stored outputs. If filtering fails, retrieval falls back to ordinary similarity.
+
+The two arms retrieve six examples by cosine similarity, with the filtered arm restricted to retained entries. Both arms use original stored outputs and the same prompt. The filter can inspect all 24 entries. The model receives six entries and no fitted parameters. Neither arm adapts to feedback. On 20 previously inspected development banks, the mask removed exactly the five corrupted entries per bank, reducing corrupted selections from 2,555 of 12,000 slots to zero. A numerical solver succeeded on all 2,000 filtered cases.
+
+\subsection{Live development screen}
+The live screen evaluated the first 50 queries of each of two fresh development streams. The advancement gate required complete verified coverage, at least 95\% valid outputs per arm, no fallback, a positive success effect on both streams, a mean gain of at least $5\pp$, and paired MAE no worse than baseline. The filtered arm met the execution requirements. Its success effects were $-8$ and $+4\pp$, and its pooled MAE was higher (Table~\ref{tab:screen}). The development screen completed and met the protocol's stopping condition. Its negative pooled effect closed the study arm at screening. The reserved confirmation set remained unused under the conditional design.
+
+\begin{table}[!t]
+\caption{Live Consistency Filter Development Screen}
+\label{tab:screen}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Gemini successes} & \multicolumn{2}{c}{Gemini MAE} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Stream & Similarity & Filtered & Similarity & Filtered \\
+\midrule
+Dev-120 & 17/50 & 13/50 & 1.8153 & 2.3289 \\
+Dev-121 & 20/50 & 22/50 & 1.3506 & 1.1553 \\
+Combined & 37/100 & 35/100 & 1.5830 & 1.7421 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reader comparison on the same examples}
+The offline comparison fits least squares on exactly the six stored input-output pairs presented to Gemini. Query targets are used only to score the resulting predictions. All 200 prompt matrices had rank six. A full-rank clean context therefore determines the linear target, up to numerical error. A corrupted set of six outputs can also admit an exact fit on those rows and still imply an inaccurate prediction for a new query.
+
+The filtered arm removed all 126 corrupted slots out of 600 baseline slots. Least-squares success rose from 41 of 100 to 100 of 100, and MAE fell from 24.6544 to $4.76\times 10^{-15}$. Gemini went from 37 to 35 of 100 correct (Fig.~\ref{fig:readers}). Of the paired prompts, 77 changed. In that subset, least squares gained 59 successes (18 to 77) and Gemini lost two (28 to 26). The 23 unchanged pairs reused identical Gemini responses, with nine successes, and yielded 23 solver successes per arm. Example identities and label quality changed together in the filtered arm. The comparison demonstrates recoverability for the known linear family. It cannot isolate how Gemini responds to individual label changes.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{reader-comparison.pdf}
+    \caption{Development success by reader and retrieval rule. Each bar uses 100 query predictions. Least squares uses the six displayed rows and their stored labels as input.}
+    \label{fig:readers}
+\end{figure}
+
+\section{Discussion and Limitations}
+
+\textbf{Shared credit and reversible eligibility.}
+All policies achieved pooled success below 50\%. The reversible policy tests its entry-level success signal against an absolute 50\% threshold. A general reader difficulty can push these signals below threshold even while many stored labels are correct. Eligibility changes can also concentrate future selections and make recovery scarce. Confirming the mechanism would require controlled retrieval interventions or comparisons with alternative thresholds. In the completed comparison, similarity had the highest success rate and utility-UCB had the lowest MAE.
+
+\textbf{Main comparison and scope.}
+Reversible suppression differs from utility-UCB in both eligibility and exploration. The main grid did not include utility without UCB or suppression without reconsideration, so the results cannot isolate those components. The exact-feedback gap was also negative, and the noise interaction varied across streams. The data therefore give limited evidence about how feedback noise changes the relative effect. Three independent streams, one reader configuration, fixed banks, and a known synthetic function family restrict generalization. The experiment varies feedback corruption while holding the fraction of corrupted memories fixed.
+
+\textbf{Recovery and context quality.}
+Restoration in four episodes illustrates that the mechanism can work. Censoring leaves eventual recovery unresolved, and the evidence does not identify the task-level benefit of restored entries. The consistency filter exploits an assumed noiseless linear structure and access to the full public bank. Its results on two development streams cannot establish general memory cleaning or the expected effect for another reader. Different example identities, matrix conditions, and stored labels can affect a reader in different ways.
+
+\section{Reproducibility and Resource Accounting}
+\label{sec:reproduction}
+
+The runner persists every physical reservation before dispatch, saves received responses, and commits each result and policy update once. A restart resumes the first unfinished slot. Exact request matches reuse stored responses across runs, so logical predictions and physical attempts differ. The main experiment used 1,603 physical attempts, including 1,559 saved responses, 42 ambiguous attempts, and two failed attempts. The 841 exact cross-run reuses account for the remaining main predictions. Four logical outcomes failed numeric parsing and were retained as task failures.
+
+The recorded main total of 6,313,384 known tokens comprises 749,742 input, 17,697 output, and 5,545,945 thinking tokens. Token and provider latency measurements were available for 1,559 of 1,603 main attempts. The measured median provider latency was 9.39 seconds and the 95th percentile was 18.48 seconds. These measurements describe completed provider responses. The cumulative project count covers all charged attempts.
+
+\begin{table}[!t]
+\caption{Charged Attempts by Stage}
+\label{tab:costs}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+Stage & Attempts & Cumulative \\
+\midrule
+Feasibility and recovery & 32 & 32 \\
+Development pilot and controls & 309 & 341 \\
+Main experiment & 1,603 & 1,944 \\
+Consistency development screen & 178 & 2,122 \\
+Offline reader comparison & 0 & 2,122 \\
+Repair calibration & 40 & 2,162 \\
+Harder repair screen & 24 & 2,186 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Four main episodes exhausted three charged timeouts each and were granted a fourth attempt under recorded, episode-specific amendments. These were evaluation-001 exact UCB query 18, evaluation-000 exact reversible query 43, evaluation-002 exact reversible query 52, and evaluation-000 noisy reversible query 92. Each fourth attempt returned a valid response and the earlier charges were retained. The consistency screen separately stopped at zero commits after an ambiguous attempt and a timestamp audit discrepancy. The recovery retained that attempt and the original event data, then used one clock reading per operation. The development resource total includes that charge. Table~\ref{tab:costs} records the stage totals under the project ceiling of 3,000 attempts.
+
+The accompanying repository contains the frozen protocol, per-run results, event and censoring logs, sanitized resource data, and the Phase 7 replay archive in the reports directory. The archive includes frozen source, pinned dependencies, normalized answers and parse statuses, and expected analysis files. It reconstructs evaluator truth from seeds and replays saved decisions and updates with network access disabled. An extracted replay reproduced all 20 expected Phase 7 artifacts byte for byte from the 2,400 saved predictions. The archive supports replay of the original study on the verified macOS environment. The follow-up studies retain separate development records.
+
+\section{Conclusion}
+The completed 2,400-prediction study found that reversible suppression trailed utility-UCB by five percentage points under noisy feedback and excluded 27 of 57 correct memories. Scheduled reconsideration returned four suppressed entries across both feedback conditions. The consistency screen produced fully recoverable linear contexts for least squares, yet Gemini's pooled success fell two percentage points and the screen reached its prespecified stop. The separate repair pilot established a ceiling for both tested task sets. Taken together, these outcomes show why example correctness, recovery opportunities, and downstream reader performance require distinct measurements in this setting.
+
+\appendices
+\section{Generator and Prompt Details}
+\label{app:prompt}
+
+The base seeds for mapping, bank, queries, perturbations, feedback, and policy randomness were 101, 202, 303, 404, 505, and 606, respectively. The generator derives stream-specific PCG64 random sequences. Development and evaluation streams thus use distinct generators even when their indices coincide. The main policy floor, six-example budget, corruption count, tolerance, and reader settings stayed fixed across the four policies.
+
+The following schematic reproduces the instruction wording with symbols standing in for rendered inputs and outputs. The renderer emits six example rows, rounds each input to three decimal places, and appends the actual query.
+
+\begin{quote}
+\small
+Predict the output of a fixed linear mapping from the numerical examples below.\par
+Some example outputs may be inaccurate. Infer the mapping as well as you can.\par
+Return exactly one finite number, with no explanation or formatting.\par
+\medskip
+Examples:\par
+\texttt{input=}[$x_{1,1},\ldots,x_{1,6}$] \texttt{output=}$\widetilde y_1$\par
+\hspace*{1em}$\vdots$\par
+\texttt{input=}[$x_{6,1},\ldots,x_{6,6}$] \texttt{output=}$\widetilde y_6$\par
+\medskip
+\texttt{Query input=}[$x_{t,1},\ldots,x_{t,6}$]\par
+\texttt{Output:}
+\end{quote}
+
+\section{Code Repair Pilot and Difficulty Check}
+\label{app:repair}
+
+A separate synthetic Python repair pilot tested whether a controlled demonstration swap could produce a measurable learning signal for retrieval. The intended split contained 12 worked repairs from four memory families, 20 calibration tasks from two families, and 30 held-out tasks from three additional families. There were eight checks per task. The model received a specification, buggy function, and three worked examples under a 4,096-byte demonstration ceiling. A restricted local evaluator ran the proposed function on tests withheld from the prompt.
+
+For each calibration pair the baseline selected three examples by cosine similarity of description and buggy-code token counts. The matched arm replaced one example at the same position while keeping the other two. The relevance difference was bounded by 0.25 and the size difference by 80 bytes. A deterministic hash selected from eligible swaps and arm order alternated. Standardized ridge regression with penalty one used differences in overall, description, and code similarity, incoming relevance, and position to predict the fraction-of-tests-passed difference.
+
+Both arms solved all 20 calibration tasks and passed all 160 checks per arm. Zero paired differences yielded zero fitted coefficients and intercept. The frozen selector required a positive predicted improvement and thus kept the baseline set. This closed calibration with a selector identical to the baseline. The 30 held-out tasks remained reserved and received zero model requests.
+
+A harder prospective development screen used four variants per family and introduced deferred credit, bounded closest pair, and window with descent. Each arm solved all 12 tasks and passed all 144 tests. The prespecified development gate required between 3 and 10 baseline solves, at least 11 valid patches per arm, and test-count differences in at least three pairs across two families. The screen closed at the difficulty and variation gate. The two completed repair evaluations establish that these fixtures provided no measurable swap signal under the tested configuration.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
